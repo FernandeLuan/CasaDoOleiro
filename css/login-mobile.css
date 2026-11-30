@@ -155,3 +155,18 @@
   .clay-stage{display:none!important}
   .login-card{padding-top:18px!important}
 }
+
+
+/* Login v2 mobile — remove o fundo verde integral e preserva a base creme. */
+@media(max-width:760px){
+  html,body[data-root="index.html"]{background:#f8f7f2!important}
+  .login-shell{background:#f8f7f2!important}
+  .login-experience{background:linear-gradient(150deg,#f8f7f2,#f2f4ed)!important}
+  .login-card{background:#fffefa!important}
+  .login-story{background:transparent!important}
+  .login-card-intro{margin:4px 0 16px!important}
+  .social-login{gap:9px!important}
+  .social-btn,.email-toggle{height:48px!important}
+  .separator{margin:13px 0!important}
+  .login-trust{color:#929b92!important}
+}
