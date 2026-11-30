@@ -205,7 +205,7 @@
     if(tab==='plan'){
       try{await hydrateAdminPlanPage(p,pageIndex(p));if(modalRoot.dataset.personId===String(p.id)&&modalRoot.dataset.personTab==='plan')renderPersonModal(candidateById(p.id)||p,'plan')}catch(error){console.error(error);if(modalRoot.dataset.personId===String(p.id)&&modalRoot.dataset.personTab==='plan')renderPersonModal(candidateById(p.id)||p,'plan');showToast('Não foi possível carregar o planejamento.')}
     }else{
-      try{await ensureAccountData(p);if(modalRoot.dataset.personId===String(p.id)&&modalRoot.dataset.personTab==='account')renderPersonModal(candidateById(p.id)||p,'account')}catch(error){console.error(error);showToast('Não foi possível atualizar os dados da conta.')}
+      try{await ensureAccountData(p,{force:true});if(modalRoot.dataset.personId===String(p.id)&&modalRoot.dataset.personTab==='account')renderPersonModal(candidateById(p.id)||p,'account')}catch(error){console.error(error);showToast('Não foi possível atualizar os dados da conta.')}
     }
   };
   window.retryAdminPlanning=async function(encodedId){const id=decodeURIComponent(encodedId),p=candidateById(id);if(!p)return;delete (state.adminPlanErrors||{})[String(id)];renderPersonModal(p,'plan');try{await hydrateAdminPlanPage(p,pageIndex(p),{force:true})}catch(error){console.error(error)}finally{if(modalRoot.dataset.personId===String(id)&&modalRoot.dataset.personTab==='plan')renderPersonModal(candidateById(id)||p,'plan')}};
