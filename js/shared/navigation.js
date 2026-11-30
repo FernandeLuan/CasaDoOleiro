@@ -3,31 +3,42 @@ function scrollPageTop(){
   const reset=()=>{window.scrollTo({top:0,left:0,behavior:'auto'});document.documentElement.scrollTop=0;document.body.scrollTop=0;const page=document.querySelector('.page');if(page){page.scrollTop=0;page.scrollLeft=0;typeof page.scrollTo==='function'&&page.scrollTo({top:0,left:0,behavior:'auto'})}};
   reset();
 }
+function transitionContentRoot(){
+  return document.querySelector('.admin-content-r62 > main.page, #app main.page, #app .page')||document.getElementById('app');
+}
 function renderWithPageTransition(){
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true;
-  if(!reduced&&typeof document.startViewTransition==='function'){
+  if(reduced){render();return}
+  if(typeof document.startViewTransition==='function'){
     try{document.startViewTransition(()=>render());return}catch(error){console.warn('Transição de tela indisponível; usando fallback.',error)}
   }
-  render();
-  if(reduced)return;
-  const page=document.querySelector('.admin-content-r62 > main.page, #app main.page, #app .page')||document.getElementById('app');
-  if(!page)return;
-  page.classList.remove('oleiro-page-enter');
-  void page.offsetWidth;
-  page.classList.add('oleiro-page-enter');
+  const previous=transitionContentRoot();
+  if(!previous){render();return}
+  previous.classList.remove('oleiro-page-enter','oleiro-page-leave');
+  previous.classList.add('oleiro-page-leave');
+  window.setTimeout(()=>{
+    render();
+    const next=transitionContentRoot();
+    if(!next)return;
+    next.classList.remove('oleiro-page-leave','oleiro-page-enter');
+    void next.offsetWidth;
+    next.classList.add('oleiro-page-enter');
+    window.setTimeout(()=>next.classList.remove('oleiro-page-enter'),460);
+  },140);
 }
 function installPageTransitionStyles(){
   if(document.getElementById('oleiroPageTransitionStyles'))return;
   const style=document.createElement('style');style.id='oleiroPageTransitionStyles';
   style.textContent=`
-    @keyframes oleiroPageEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-    .oleiro-page-enter{animation:oleiroPageEnter 260ms cubic-bezier(.22,1,.36,1) both}
-    ::view-transition-group(root){animation-duration:260ms}
-    ::view-transition-old(root){animation:oleiroPageOut 160ms ease-in both}
-    ::view-transition-new(root){animation:oleiroPageIn 260ms cubic-bezier(.22,1,.36,1) both}
-    @keyframes oleiroPageOut{to{opacity:0}}
-    @keyframes oleiroPageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-    @media(prefers-reduced-motion:reduce){.oleiro-page-enter,::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+    .oleiro-page-leave{opacity:0!important;transform:translateY(-5px);transition:opacity 140ms ease-in,transform 140ms ease-in;pointer-events:none}
+    @keyframes oleiroPageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .oleiro-page-enter{animation:oleiroPageEnter 420ms cubic-bezier(.2,.75,.25,1) both}
+    ::view-transition-group(root){animation-duration:420ms}
+    ::view-transition-old(root){animation:oleiroPageOut 180ms ease-in both}
+    ::view-transition-new(root){animation:oleiroPageIn 420ms cubic-bezier(.2,.75,.25,1) both}
+    @keyframes oleiroPageOut{to{opacity:0;transform:translateY(-5px)}}
+    @keyframes oleiroPageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.oleiro-page-leave,.oleiro-page-enter,::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important;transform:none!important}}
   `;
   document.head.appendChild(style);
 }
