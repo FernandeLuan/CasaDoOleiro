@@ -199,7 +199,7 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
   document.getElementById('password')?.addEventListener('input',clearInvalid);
 
   destinationFor=function(role){if(role==='manager')return 'admin/';if(role==='volunteer')return 'portal/';return 'index.html'};
-  startLoginTransition=function(role){if(loginTransitionTimer)return;const overlay=document.getElementById('loginLoading'),button=document.getElementById('loginButton');if(button)button.disabled=true;if(overlay)overlay.hidden=false;loginTransitionTimer=setTimeout(()=>{location.href=destinationFor(role)},120)};
+  startLoginTransition=function(role){if(loginTransitionTimer)return;const overlay=document.getElementById('loginLoading'),button=document.getElementById('loginButton');if(button)button.disabled=true;if(overlay)overlay.hidden=false;loginTransitionTimer=setTimeout(()=>{location.href=destinationFor(role)},520)};
 
   showLoginMessage=function(text,options={}){const el=document.getElementById('loginMessage');if(!el)return;el.textContent=tr(text);el.hidden=false;el.classList.toggle('login-error',options.error===true)};
 
@@ -314,3 +314,5 @@ function prepareGoogleLinkFallback(email){
     }
   };
 })();
+
+setTimeout(()=>document.getElementById('loginSplash')?.classList.add('is-hidden'),650);
