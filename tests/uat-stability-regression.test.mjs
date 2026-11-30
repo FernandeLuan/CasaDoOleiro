@@ -336,5 +336,5 @@ test('successful logins record lastLoginAt for volunteers and managers and expos
   assert.match(account, /Último acesso:/);
   assert.doesNotMatch(account, /Primeiro acesso realizado/);
   assert.match(access, /Último acesso:/);
-  assert.match(admins, /last\.toLocaleString\('pt-BR'/);
+  assert.match(admins, /date\.toLocaleString\('pt-BR'/);
 });
