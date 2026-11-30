@@ -2,9 +2,10 @@
 (function refinementsR19Admin(){
   function safe(value){return encodeURIComponent(String(value??''))}
   function httpUrl(value){try{const url=new URL(String(value||'').trim());return ['http:','https:'].includes(url.protocol)?url.toString():''}catch{return ''}}
+  function whatsappPhone(value){let digits=String(value||'').replace(/\\D/g,'');if(digits.startsWith('00'))digits=digits.slice(2);if(digits.length===10||digits.length===11)digits='55'+digits;if(!digits.startsWith('55')||digits.length<12||digits.length>13)return null;const local=digits.slice(2),ddd=local.slice(0,2),number=local.slice(2),formatted=number.length===9?number.replace(/(\\d{5})(\\d{4})/,'$1-$2'):number.replace(/(\\d{4})(\\d{4})/,'$1-$2');return {digits,display:'+55 ('+ddd+') '+formatted}}
   function genderLabel(value){return value==='female'?'Feminino':value==='male'?'Masculino':'Não informado'}
   function participantGender(p,index){const genders=Array.isArray(p?.participantGenders)?p.participantGenders:[];return genders[index]||(index===0?p?.gender:'')||''}
-  if(!document.getElementById('accountWhatsappLinkStyles')){const style=document.createElement('style');style.id='accountWhatsappLinkStyles';style.textContent='.account-whatsapp-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin-top:7px;padding:7px 10px;border:1px solid #25D366;border-radius:9px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.68rem;font-weight:700;text-decoration:none}.account-whatsapp-link i{font-size:.9rem}.account-whatsapp-link:focus-visible{outline:2px solid #168A45;outline-offset:2px}.account-phone-inline-r71{display:inline-flex!important;align-items:center;gap:7px}.account-whatsapp-icon-link{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:color-mix(in srgb,#25D366 12%,var(--surface));color:#168A45;text-decoration:none;vertical-align:middle}.account-whatsapp-icon-link i{font-size:1rem}.account-whatsapp-icon-link:focus-visible{outline:2px solid #168A45;outline-offset:2px}';document.head.appendChild(style)}
+  if(!document.getElementById('accountWhatsappLinkStyles')){const style=document.createElement('style');style.id='accountWhatsappLinkStyles';style.textContent='.account-whatsapp-pill-r74{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:7px;width:max-content;max-width:100%;margin:4px 0 0;padding:7px 10px;border:1px solid #25D366;border-radius:10px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.68rem;font-weight:700;text-decoration:none;white-space:nowrap}.account-whatsapp-pill-r74 i{font-size:1rem}.account-whatsapp-pill-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px}.account-person-main-r74{display:grid!important;justify-items:start;gap:3px}.account-phone-pill-row-r74{display:grid;justify-items:start;gap:2px}';document.head.appendChild(style)}
 
   /* Cadastro: gênero por participante e link administrativo do perfil no Worldpackers. */
   const baseCandidateParticipantFields=candidateParticipantFields;
@@ -76,13 +77,10 @@
         if(!detail.querySelector('.account-person-gender')){const gender=participantGender(p,index);detail.insertAdjacentHTML('beforeend',`<div class="account-person-gender"><span>Gênero: ${escapeHtml(genderLabel(gender))}</span><button class="account-inline-edit" type="button" onclick="openVolunteerGenderEditor('${safe(p.id)}',${index})">Editar</button></div>`)}
         {
           const phones=Array.isArray(p.participantPhones)&&p.participantPhones.length?p.participantPhones:String(p.phone||'').split('/').map(v=>v.trim()).filter(Boolean);
-          let phone=String(phones[index]||'').replace(/\\D/g,'');if(phone.startsWith('00'))phone=phone.slice(2);if(phone.length===10||phone.length===11)phone='55'+phone;
-          const phoneNode=[...detail.querySelectorAll('span')].find(node=>String(node.textContent||'').trim()===String(phones[index]||'').trim());
-          if(phoneNode&&phone.length>=12&&phone.length<=15&&!phoneNode.querySelector('.account-whatsapp-icon-link')){
-            phoneNode.classList.add('account-phone-inline-r71');
-            phoneNode.insertAdjacentHTML('beforeend',` <a class="account-whatsapp-icon-link" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.querySelector('strong')?.textContent||'voluntário')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>`);
-          }
+          const phone=whatsappPhone(phones[index]),phoneNode=[...detail.querySelectorAll('span')].find(node=>String(node.textContent||'').trim()===String(phones[index]||'').trim());
+          if(phoneNode&&phone){phoneNode.outerHTML=`<span class="account-phone-pill-row-r74"><a class="account-whatsapp-pill-r74" href="https://wa.me/${phone.digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.querySelector('strong')?.textContent||'voluntário')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>${phone.display}</span></a></span>`;detail.classList.add('account-person-main-r74')}
           detail.querySelector('.account-whatsapp-link')?.remove();
+          detail.querySelector('.account-phone-inline-r71')?.classList.remove('account-phone-inline-r71');
         }
       });
       if(!modalRoot.querySelector('.account-registration-card')){
