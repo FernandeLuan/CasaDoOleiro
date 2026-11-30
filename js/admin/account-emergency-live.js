@@ -6,10 +6,11 @@
 
   if(!document.getElementById('accountEmergencyWhatsappStylesR73')){
     const style=document.createElement('style');style.id='accountEmergencyWhatsappStylesR73';
-    style.textContent='.account-emergency-whatsapp-r73{display:inline-flex;align-items:center;gap:5px;width:max-content;margin:3px 0 0;padding:5px 8px;border:1px solid #25D366;border-radius:8px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.58rem;font-weight:700;text-decoration:none}.account-emergency-whatsapp-r73 i{font-size:.78rem}.account-emergency-whatsapp-r73:focus-visible{outline:2px solid #168A45;outline-offset:2px}';
+    style.textContent='.account-emergency-whatsapp-r74{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin:4px 0 0;padding:7px 10px;border:1px solid #25D366;border-radius:10px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.68rem;font-weight:700;text-decoration:none;white-space:nowrap}.account-emergency-whatsapp-r74 i{font-size:1rem}.account-emergency-whatsapp-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px}';
     document.head.appendChild(style);
   }
 
+  function whatsappPhone(value){let digits=String(value||'').replace(/\\D/g,'');if(digits.startsWith('00'))digits=digits.slice(2);if(digits.length===10||digits.length===11)digits='55'+digits;if(!digits.startsWith('55')||digits.length<12||digits.length>13)return null;const local=digits.slice(2),ddd=local.slice(0,2),number=local.slice(2),formatted=number.length===9?number.replace(/(\\d{5})(\\d{4})/,'$1-$2'):number.replace(/(\\d{4})(\\d{4})/,'$1-$2');return {digits,display:'+55 ('+ddd+') '+formatted}}
   const inflight=new Map();
   const profileCache=new Map();
   const safe=value=>encodeURIComponent(String(value??''));
@@ -75,9 +76,9 @@
     if(row.name)parts.push(`<strong>${escapeHtml(row.name)}</strong>`);
     if(row.relationship)parts.push(`<span>${escapeHtml(row.relationship)}</span>`);
     if(row.phone){
-      parts.push(`<span>${escapeHtml(row.phone)}</span>`);
-      let phone=String(row.phone).replace(/\\D/g,'');if(phone.startsWith('00'))phone=phone.slice(2);if(phone.length===10||phone.length===11)phone='55'+phone;
-      if(phone.length>=12&&phone.length<=15)parts.push(`<a class="account-emergency-whatsapp-r73" href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com o contato de emergência pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>`);
+      const phone=whatsappPhone(row.phone);
+      if(phone)parts.push(`<a class="account-emergency-whatsapp-r74" href="https://wa.me/${phone.digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com o contato de emergência pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>${phone.display}</span></a>`);
+      else parts.push(`<span>${escapeHtml(row.phone)}</span>`);
     }
     return parts.join('');
   }
