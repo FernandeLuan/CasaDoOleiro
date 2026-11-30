@@ -6,7 +6,7 @@
 
   if(!document.getElementById('accountEmergencyWhatsappStylesR73')){
     const style=document.createElement('style');style.id='accountEmergencyWhatsappStylesR73';
-    style.textContent='.account-emergency-whatsapp-r74{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin:4px 0 0;padding:7px 10px;border:1px solid #25D366;border-radius:10px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.68rem;font-weight:700;text-decoration:none;white-space:nowrap}.account-emergency-whatsapp-r74 i{font-size:1rem}.account-emergency-whatsapp-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px}';
+    style.textContent='.account-emergency-whatsapp-r74{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin:4px 0 0;padding:5px 8px;border:1px solid #25D366;border-radius:10px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.62rem;font-weight:700;text-decoration:none;white-space:nowrap}.account-emergency-whatsapp-r74 i{font-size:.88rem}.account-emergency-whatsapp-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px}';
     document.head.appendChild(style);
   }
 
