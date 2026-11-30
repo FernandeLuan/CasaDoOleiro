@@ -47,3 +47,20 @@ test('volunteer account exposes System, Light and Dark appearance controls', () 
   assert.match(theme, /prefers-color-scheme: dark/);
   assert.ok(portalCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
 });
+
+test('admin and volunteer keep a full-page startup skeleton until initial hydration finishes', () => {
+  for (const path of ['../admin/index.html', '../portal/index.html']) {
+    const html = read(path);
+    assert.match(html, /id="startupLoading" class="startup-loading"/);
+    assert.match(html, /Preparando seu espaço/);
+    assert.match(html, /loading\.css\?v=startup-screen-2/);
+  }
+  const admin = read('../js/admin/app.js');
+  const portal = read('../js/portal/app.js');
+  const guard = read('../js/services/auth-guard.js');
+  assert.match(admin, /finishManagerStartup\(\)/);
+  assert.ok(admin.indexOf('scheduleManagerBackgroundWarmup();') < admin.indexOf('finishManagerStartup();'));
+  assert.match(portal, /await Promise\.allSettled\(\[hydrateVolunteerPlanning/);
+  assert.ok(portal.indexOf('render();finishVolunteerStartup();') > portal.indexOf('await Promise.allSettled'));
+  assert.match(guard, /startup\.hidden=true/);
+});
