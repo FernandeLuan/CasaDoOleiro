@@ -93,11 +93,16 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
 (async function resumeAuthenticatedSession(){
   if(!window.OleiroAuth||typeof window.OleiroAuth.currentSession!=='function')return;
   try{
+    const redirected=typeof window.OleiroAuth.completeGoogleRedirect==='function'
+      ?await window.OleiroAuth.completeGoogleRedirect():null;
+    if(redirected?.role){startLoginTransition(redirected.role);return}
     const session=await window.OleiroAuth.currentSession();
     if(!session?.role)return;
     location.replace(destinationFor(session.role));
   }catch(error){
-    if(error?.code==='oleiro/offline'||error?.code==='oleiro/timeout')showLoginMessage(error.message,{error:true});
+    if(error?.code==='oleiro/google-link-required')prepareGoogleLinkFallback(error.email);
+    if(error?.code==='oleiro/offline'||error?.code==='oleiro/timeout'||String(error?.code||'').startsWith('auth/')||['oleiro/not-released','oleiro/inactive','oleiro/homologation-domain','oleiro/google-link-required'].includes(error?.code))
+      showLoginMessage(error?.message||'Não foi possível concluir o acesso.',{error:true});
   }
 })();
 
@@ -194,7 +199,7 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
   document.getElementById('password')?.addEventListener('input',clearInvalid);
 
   destinationFor=function(role){if(role==='manager')return 'admin/';if(role==='volunteer')return 'portal/';return 'index.html'};
-  startLoginTransition=function(role){if(loginTransitionTimer)return;const overlay=document.getElementById('loginLoading'),button=document.getElementById('loginButton');if(button)button.disabled=true;if(overlay)overlay.hidden=false;loginTransitionTimer=setTimeout(()=>{location.href=destinationFor(role)},120)};
+  startLoginTransition=function(role){if(loginTransitionTimer)return;const overlay=document.getElementById('loginLoading'),button=document.getElementById('loginButton');if(button)button.disabled=true;if(overlay)overlay.hidden=false;loginTransitionTimer=setTimeout(()=>{location.href=destinationFor(role)},520)};
 
   showLoginMessage=function(text,options={}){const el=document.getElementById('loginMessage');if(!el)return;el.textContent=tr(text);el.hidden=false;el.classList.toggle('login-error',options.error===true)};
 
@@ -266,3 +271,48 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
     }
   };
 })();
+
+function prepareGoogleLinkFallback(email){
+  const form=document.getElementById('emailLoginForm'),toggle=document.getElementById('emailLoginToggle'),input=document.getElementById('email');
+  if(form)form.hidden=false;
+  if(toggle){toggle.setAttribute('aria-expanded','true');toggle.textContent='Vincular Google com senha'}
+  if(input&&email){input.value=email;input.readOnly=true}
+  document.getElementById('password')?.focus({preventScroll:true});
+}
+
+/* Login Google e expansão do acesso por e-mail. */
+(function googleFirstLogin(){
+  const googleButton=document.getElementById('googleLoginButton');
+  const emailToggle=document.getElementById('emailLoginToggle');
+  const emailForm=document.getElementById('emailLoginForm');
+  if(emailToggle&&emailForm){
+    emailToggle.addEventListener('click',()=>{
+      const opening=emailForm.hidden;
+      emailForm.hidden=!opening;
+      emailToggle.setAttribute('aria-expanded',String(opening));
+      emailToggle.textContent=opening?'Ocultar acesso por e-mail':'Continuar com e-mail';
+      if(opening)document.getElementById('email')?.focus({preventScroll:true});
+    });
+  }
+  window.handleGoogleLogin=async function(){
+    if(!window.OleiroAuth||typeof window.OleiroAuth.signInWithGoogle!=='function')
+      return showLoginMessage('Autenticação Google indisponível. Atualize a página e tente novamente.',{error:true});
+    if(googleButton){googleButton.disabled=true;googleButton.classList.add('is-loading');googleButton.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i><span>Conectando ao Google...</span>'}
+    try{
+      const session=await window.OleiroAuth.signInWithGoogle();
+      if(session?.redirecting)return;
+      if(!session?.role)throw new Error('Não foi possível validar seu acesso.');
+      return startLoginTransition(session.role);
+    }catch(error){
+      if(error?.code==='oleiro/google-link-required')prepareGoogleLinkFallback(error.email);
+      showLoginMessage(error?.message||'Não foi possível entrar com Google.',{error:true});
+    }finally{
+      if(googleButton&&!loginTransitionTimer){
+        googleButton.disabled=false;googleButton.classList.remove('is-loading');
+        googleButton.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.39 37.93 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.91 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com Google</span>';
+      }
+    }
+  };
+})();
+
+setTimeout(()=>document.getElementById('loginSplash')?.classList.add('is-hidden'),650);

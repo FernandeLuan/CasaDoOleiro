@@ -10,7 +10,7 @@ async function prepare(page){
 async function login(page,email,password,target){
   await prepare(page);await page.goto('/?emulator=1');
   await page.waitForFunction(async()=>{try{const context=await window.OleiroFirebase?.ready;return !!context?.configured&&typeof window.OleiroAuth?.signIn==='function'}catch{return false}},undefined,{timeout:30_000});
-  await page.locator('#email').fill(email);await page.locator('#password').fill(password);await page.locator('#loginButton').click();await expect(page).toHaveURL(new RegExp(`/${target}/`),{timeout:30_000});await page.waitForFunction(targetName=>typeof window.render==='function'&&(targetName==='portal'?typeof window.navigateVolunteer==='function':targetName==='admin'?typeof window.navigateManager==='function':true),target,{timeout:20_000});await expect(page.getByRole('navigation').getByRole('button',{name:/Planejamento/})).toBeVisible({timeout:30_000});
+  await (async()=>{const toggle=page.locator('#emailLoginToggle');const form=page.locator('#emailLoginForm');if(await toggle.isVisible()&&!(await form.isVisible()))await toggle.click();await expect(form).toBeVisible()})();await page.locator('#email').fill(email);await page.locator('#password').fill(password);await page.locator('#loginButton').click();await expect(page).toHaveURL(new RegExp(`/${target}/`),{timeout:30_000});await page.waitForFunction(targetName=>typeof window.render==='function'&&(targetName==='portal'?typeof window.navigateVolunteer==='function':targetName==='admin'?typeof window.navigateManager==='function':true),target,{timeout:20_000});await expect(page.getByRole('navigation').getByRole('button',{name:/Planejamento/})).toBeVisible({timeout:30_000});
 }
 async function waitForPortalNavigation(page){await expect(page.getByRole('navigation').getByRole('button',{name:/Planejamento/})).toBeVisible({timeout:30_000});const dismiss=page.getByRole('button',{name:'Agora não',exact:true});if(await dismiss.isVisible().catch(()=>false))await dismiss.press('Enter')}
 async function relogin(page,email,password,target){await page.evaluate(()=>window.OleiroAuth?.signOut?.());await login(page,email,password,target)}
@@ -97,7 +97,12 @@ test('analysis remains editable; requested adjustment can add new drafts and res
 
   // Reload proves that the draft remains recognized from persisted timestamps, not only
   // from temporary in-memory state.
-  await page.reload({waitUntil:'domcontentloaded'});await expect(page).toHaveURL(/\/portal\//,{timeout:30_000});await waitForPortalNavigation(page);await page.waitForFunction(()=>state.role==='volunteer'&&state.currentApplication?.id&&state.volunteerPlanningLoadedFor===String(state.currentApplication.id),undefined,{timeout:30_000});await navAction(page,'Planejamento').click();
+  await page.reload({waitUntil:'domcontentloaded'});await expect(page).toHaveURL(/\/portal\//,{timeout:30_000});await waitForPortalNavigation(page);await page.waitForFunction(()=>state.role==='volunteer'&&state.currentApplication?.id&&state.volunteerPlanningLoadedFor===String(state.currentApplication.id),undefined,{timeout:30_000});
+  // Safari/WebKit can restore the authenticated portal before the planning collection is
+  // refreshed. Force a server read so this assertion checks persisted data, not partial UI state.
+  await page.evaluate(async()=>{await hydrateVolunteerPlanning(state.currentApplication,{force:true});render()});
+  await expect.poll(()=>page.evaluate(()=>state.sessions.some(row=>row.activityName==='Nova no reajuste E2E')),{timeout:20_000}).toBe(true);
+  await navAction(page,'Planejamento').click();
   fresh=page.locator('.activity-card').filter({hasText:'Nova no reajuste E2E'});await expect(fresh).toContainText('Nova atividade',{timeout:20_000});await expect(fresh.getByRole('button',{name:/Editar/})).toBeVisible();await expect(page.locator('.activity-card').filter({hasText:'Atividade antiga E2E'}).locator('.activity-actions')).toHaveCount(0);
 
   await page.locator('.activity-card').filter({hasText:'Oficina candidato E2E'}).getByRole('button',{name:/Ajustar atividade/}).click();await page.locator('#r31ActPeriod').selectOption('Noite');await page.locator('#r31VolunteerAdjustSave').click();

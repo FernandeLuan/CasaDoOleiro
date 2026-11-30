@@ -22,10 +22,11 @@
   <link rel="stylesheet" href="css/i18n.css?v=20260904-login-clay2">
   <link rel="stylesheet" href="css/login-foundation.css?v=canonical">
   <link rel="stylesheet" href="css/login-workflow.css?v=canonical">
-  <link rel="stylesheet" href="css/login.css?v=20260904-login-clay2">
-  <link rel="stylesheet" href="css/login-mobile.css?v=20260904-login-mobile1">
+  <link rel="stylesheet" href="css/login.css?v=google-login-2">
+  <link rel="stylesheet" href="css/login-mobile.css?v=google-login-2">
 <link rel="stylesheet" href="css/form-editing-compat.css?v=ios-editing-1"></head>
 <body data-root="index.html">
+  <div id="loginSplash" class="login-splash" aria-label="Casa do Oleiro"><div class="login-splash-inner"><span class="login-splash-mark"><i class="fa-solid fa-seedling"></i></span><strong>Casa do Oleiro</strong><small>Voluntariado com propósito</small><span class="login-splash-dots"><i></i><i></i><i></i></span></div></div>
   <main class="login-shell">
     <section class="login-experience" aria-label="Acesso à Casa do Oleiro">
       <aside class="login-story">
@@ -71,7 +72,17 @@
           <div><small>CASA DO OLEIRO</small><h2>Bem-vindo</h2></div>
         </div>
 
-        <div class="form-grid login-form">
+        <p class="login-card-intro">Entre com sua conta autorizada para continuar.</p>
+
+        <div class="social-login">
+          <button id="googleLoginButton" class="social-btn google-login-button" type="button" onclick="handleGoogleLogin()">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.39 37.93 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.91 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Continuar com Google</span>
+          </button>
+          <button id="emailLoginToggle" class="email-toggle" type="button" aria-expanded="false" aria-controls="emailLoginForm">Continuar com e-mail</button>
+        </div>
+        <div class="separator"><span></span>ou<span></span></div>
+        <div id="emailLoginForm" class="form-grid login-form email-form" hidden>
           <div class="field">
             <label for="email">Email</label>
             <div class="login-input-shell">
@@ -92,8 +103,8 @@
             <span>Entrar</span><i class="fa-solid fa-arrow-right"></i>
           </button>
           <button id="forgotPasswordButton" class="login-forgot" type="button" onclick="handleForgotPassword()">Esqueci minha senha</button>
-          <div id="loginMessage" class="notice" hidden></div>
         </div>
+        <div id="loginMessage" class="notice" hidden></div>
 
         <div class="login-trust">
           <span><i class="fa-solid fa-shield-halved"></i>Acesso protegido</span>
@@ -103,12 +114,7 @@
     </section>
   </main>
 
-  <div id="loginLoading" class="login-loading" hidden>
-    <div class="login-loading-inner">
-      <div class="loading-pulse"><span class="loading-ring ring-a"></span><span class="loading-ring ring-b"></span><img src="icons/icon-180.png?v=20260904-login-clay2" alt="" aria-hidden="true"></div>
-      <strong>Entrando...</strong><span>Carregando informações</span>
-    </div>
-  </div>
+  <div id="loginLoading" class="login-loading login-skeleton" hidden><div class="skeleton-preview"><header><span class="sk sk-brand"></span><span class="sk sk-avatar"></span></header><section><span class="sk sk-eyebrow"></span><span class="sk sk-title"></span><span class="sk sk-subtitle"></span><span class="sk sk-hero"></span><span class="sk sk-section"></span><div class="sk-grid"><span class="sk sk-card"></span><span class="sk sk-card"></span><span class="sk sk-card"></span></div><span class="sk sk-section second"></span><span class="sk sk-row"></span><span class="sk sk-row"></span></section><p>Preparando seu espaço...</p></div></div>
 
   <script src="js/shared/monitoring-config.js?v=20260901-r43"></script>
   <script src="js/shared/monitoring.js?v=20260901-r43"></script>
@@ -118,7 +124,7 @@
   <script src="js/shared/i18n-onboarding.js?v=20260904-login-clay2"></script>
   <script src="js/firebase/firebase-config.js?v=20260904-login-clay2"></script>
   <script src="js/firebase/firebase-client.js?v=auth-deadline-1"></script>
-  <script src="js/services/auth-service.js?v=auth-deadline-1"></script>
-  <script src="js/login.js?v=auth-deadline-1"></script>
+  <script src="js/services/auth-service.js?v=google-login-2"></script>
+  <script src="js/login.js?v=google-login-2"></script>
 </body>
 </html>
