@@ -21,7 +21,7 @@ test('coordinator screens query only assigned-unit records',async({page})=>{
   await page.waitForFunction(async()=>{
     try{return !!(await window.OleiroFirebase?.ready)?.configured&&typeof window.OleiroAuth?.signIn==='function'}catch{return false}
   },undefined,{timeout:30_000});
-  await page.locator('#email').fill('coordinator@oleiro.test');
+  await (async()=>{const toggle=page.locator('#emailLoginToggle');const form=page.locator('#emailLoginForm');if(await toggle.isVisible()&&!(await form.isVisible()))await toggle.click();await expect(form).toBeVisible()})();await page.locator('#email').fill('coordinator@oleiro.test');
   await page.locator('#password').fill('Coordinator123!');
   await page.locator('#loginButton').click();
   await expect(page).toHaveURL(url=>url.pathname.startsWith('/admin/'),{timeout:30_000});
@@ -75,7 +75,7 @@ test('unassigned activity assistant cannot reuse cached occupancy from another s
   await page.waitForFunction(async()=>{
     try{return !!(await window.OleiroFirebase?.ready)?.configured&&typeof window.OleiroAuth?.signIn==='function'}catch{return false}
   },undefined,{timeout:30_000});
-  await page.locator('#email').fill('assistant@oleiro.test');
+  await (async()=>{const toggle=page.locator('#emailLoginToggle');const form=page.locator('#emailLoginForm');if(await toggle.isVisible()&&!(await form.isVisible()))await toggle.click();await expect(form).toBeVisible()})();await page.locator('#email').fill('assistant@oleiro.test');
   await page.locator('#password').fill('Assistant123!');
   await page.locator('#loginButton').click();
   await expect(page).toHaveURL(url=>url.pathname.startsWith('/admin/'),{timeout:30_000});
