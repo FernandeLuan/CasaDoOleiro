@@ -10,7 +10,7 @@
     document.head.appendChild(style);
   }
 
-  function whatsappPhone(value){let digits=String(value||'').replace(/\\D/g,'');if(digits.startsWith('00'))digits=digits.slice(2);if(digits.length===10||digits.length===11)digits='55'+digits;if(!digits.startsWith('55')||digits.length<12||digits.length>13)return null;const local=digits.slice(2),ddd=local.slice(0,2),number=local.slice(2),formatted=number.length===9?number.replace(/(\\d{5})(\\d{4})/,'$1-$2'):number.replace(/(\\d{4})(\\d{4})/,'$1-$2');return {digits,display:'+55 ('+ddd+') '+formatted}}
+  function whatsappPhone(value){let digits=String(value||'').replace(/\D/g,'');if(digits.startsWith('00'))digits=digits.slice(2);if(digits.length===10||digits.length===11)digits='55'+digits;if(!digits.startsWith('55')||digits.length<12||digits.length>13)return null;const local=digits.slice(2),ddd=local.slice(0,2),number=local.slice(2),formatted=number.length===9?number.replace(/(\d{5})(\d{4})/,'$1-$2'):number.replace(/(\d{4})(\d{4})/,'$1-$2');return {digits,display:'+55 ('+ddd+') '+formatted}}
   const inflight=new Map();
   const profileCache=new Map();
   const safe=value=>encodeURIComponent(String(value??''));
