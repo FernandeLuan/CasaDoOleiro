@@ -88,7 +88,7 @@ test('Admin inactivation is persisted in History with the actor display name',as
   const historyTab=page.locator('.planning-detail-page .planning-profile-tabs').getByRole('button',{name:'Histórico'});
   await expect(historyTab).toBeVisible({timeout:20_000});
   await historyTab.click();
-  const history=page.locator('.planning-detail-page .planning-history-r71');
+  const history=page.locator('.planning-history-r71');
   await expect(history).toBeVisible({timeout:20_000});
   await expect(history).toContainText('Perfil inativado',{timeout:20_000});
   await expect(history).toContainText('Administrador E2E');
