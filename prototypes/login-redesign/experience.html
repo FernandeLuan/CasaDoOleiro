@@ -43,6 +43,13 @@
 <script>
 const screens=['splash','login','loading','dashboard'];function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id))}
 setTimeout(()=>show('login'),1350);
+document.getElementById('email-toggle').addEventListener('click',()=>{const form=document.getElementById('form');form.hidden=!form.hidden;document.getElementById('email-toggle').textContent=form.hidden?'Continuar com e-mail':'Ocultar acesso por e-mail';if(!form.hidden)document.getElementById('email').focus()});
+function demoProvider(name){const t=document.getElementById('toast');t.textContent='Acesso com '+name+' será ativado na integração real.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+document.getElementById('apple-login').addEventListener('click',()=>demoProvider('Apple'));
+document.getElementById('google-login').addEventListener('click',()=>demoProvider('Google'));
+document.getElementById('terms').addEventListener('click',e=>{e.preventDefault();demoProvider('Termos de uso')});
+document.getElementById('privacy').addEventListener('click',e=>{e.preventDefault();demoProvider('Política de privacidade')});
+
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('email').value.trim();const password=document.getElementById('password').value;if(!email||!password){document.getElementById('message').textContent='Preencha seu e-mail e sua senha.';return}document.getElementById('message').textContent='';show('loading');setTimeout(()=>show('dashboard'),1900)});
 document.getElementById('forgot').addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent='Na versão real, a recuperação será feita pela sua conta.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const t=document.getElementById('toast');t.textContent='Prévia de navegação: '+b.dataset.tab;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}));
