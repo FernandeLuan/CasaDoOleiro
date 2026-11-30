@@ -167,11 +167,19 @@
     state.projectFilter=normalizeProjectFilter(state.projectFilter);
     state.projectUnit=normalizeProjectUnit(state.projectUnit);
     const list=rows(),activeFilter=state.projectFilter!=='all'||state.projectUnit!=='all';
-    return `<section class="section legacy-admin-page legacy-admin-page-clean compact-page-top">
-      <div class="admin-filter-toolbar">
+    return `<section class="section legacy-admin-page legacy-admin-page-clean compact-page-top projects-index-page">
+      <header class="projects-index-head"><div><span class="eyebrow">Projetos</span><h1>Projetos dos voluntários</h1><p>Acompanhe as propostas, analise os envios e consulte o andamento de cada projeto.</p></div></header>
+      <div class="projects-desktop-toolbar" aria-label="Filtros de projetos">
+        <div class="filter-search admin-filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="projectSearchDesktop" class="input" type="search" value="${esc(state.projectSearch||'')}" placeholder="Buscar projeto ou voluntário" oninput="updateLegacyProjectSearch(this.value)"></div>
+        <select class="select" aria-label="Filtrar por status" onchange="setLegacyProjectFilter(this.value)">${PROJECT_STATUS_OPTIONS.map(([id,label])=>`<option value="${id}" ${state.projectFilter===id?'selected':''}>${label}</option>`).join('')}</select>
+        <select class="select" aria-label="Filtrar por unidade" onchange="setLegacyProjectUnit(this.value)">${projectUnitOptions().map(([id,label])=>`<option value="${id}" ${state.projectUnit===id?'selected':''}>${label}</option>`).join('')}</select>
+        <button class="icon-btn" type="button" onclick="clearLegacyProjectFilters()" aria-label="Limpar filtros" title="Limpar filtros"><i class="fa-solid fa-rotate-left"></i></button>
+      </div>
+      <div class="admin-filter-toolbar projects-mobile-toolbar">
         <div class="filter-search admin-filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="projectSearch" class="input" type="search" value="${esc(state.projectSearch||'')}" placeholder="Buscar projeto ou voluntário" oninput="updateLegacyProjectSearch(this.value)"></div>
         <button class="admin-filter-button ${activeFilter?'active':''}" type="button" onclick="openLegacyProjectFilters()" aria-label="Filtros"><i class="fa-solid fa-sliders"></i>${activeFilter?'<span class="filter-dot"></span>':''}</button>
       </div>
+      <div class="projects-index-count">${list.length} projeto(s) encontrado(s)</div>
       <div class="list project-ui-list">${list.length?list.map(projectCard).join(''):`<div class="planning-board-empty project-ui-empty" role="status"><div><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>${activeFilter||projectSearchValue()?'Nenhum projeto corresponde aos filtros. Ajuste ou limpe os filtros para ver outros projetos.':'Os projetos enviados pelos voluntários aparecerão aqui.'}</span>${activeFilter||projectSearchValue()?'<button class="btn btn-outline" type="button" onclick="clearLegacyProjectFilters()">Limpar filtros</button>':''}</div></div>`}</div>
     </section>`;
   };
@@ -188,6 +196,7 @@
   };
   window.clearLegacyProjectFilters=function(){state.projectFilter='all';state.projectUnit='all';state.projectSearch='';closeModal();render();afterNavigation?.()};
   window.setLegacyProjectFilter=function(value){state.projectFilter=normalizeProjectFilter(value);render();afterNavigation?.()};
+  window.setLegacyProjectUnit=function(value){state.projectUnit=normalizeProjectUnit(value);render();afterNavigation?.()};
   window.openLegacyProjectAdmin=function(id){
     const p=(window.OleiroProjects?.list?.()||[]).find(x=>String(x.id)===String(id));if(!p)return;
     const tracking=['in_progress','completed'].includes(p.status);
