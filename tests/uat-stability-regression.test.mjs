@@ -231,7 +231,8 @@ test('Admin Projects uses the Planning empty-state frame and skeleton loading',a
   assert.ok(projects.includes('state.projectLoaded=true'));
   assert.ok(styles.includes('.project-ui-empty{width:100%;min-height:188px!important'));
   assert.ok(styles.includes('.legacy-admin-page-clean{max-width:1180px}'));
-  assert.ok(adminHtml.includes('projects-empty-skeleton-align-1'));
+  assert.ok(adminHtml.includes('projects-heading-size-2'));
+  assert.ok(adminHtml.includes('projects-desktop-toolbar-1'));
 });
 
 
