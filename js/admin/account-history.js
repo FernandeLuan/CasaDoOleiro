@@ -251,10 +251,10 @@
     document.querySelectorAll('.planning-detail-page .planning-profile-tabs button').forEach(button=>{
       if(String(button.textContent||'').trim().toLowerCase()!=='histórico')return;
       button.dataset.r71HistoryTab='1';
-      // O listener delegado em fase de captura é a única fonte do clique.
-      // Assim, o handler continua funcionando mesmo quando o renderer recria as abas. 
-      button.removeAttribute('onclick');
-      button.onclick=null;
+      button.dataset.r71DirectHandler='1';
+      // Fallback direto para compatibilidade; o listener delegado em captura
+      // também intercepta o clique antes de handlers antigos do renderer.
+      button.onclick=()=>openHistory(id);
     });
   }
   document.addEventListener('click',event=>{
