@@ -52,7 +52,7 @@
 
   // Warm-up: Auth/Firestore são necessários no boot do portal/admin.
   // Iniciar agora permite baixar/inicializar o SDK enquanto os demais módulos locais carregam.
-  if(/\/(portal|admin)\//.test(location.pathname)&&hasConfig(window.OLEIRO_FIREBASE_CONFIG)){
+  if(hasConfig(window.OLEIRO_FIREBASE_CONFIG)){
     void window.OleiroFirebase.ready.catch(error=>console.warn('[Firebase] warm-up falhou:',error));
   }
 })();
