@@ -24,7 +24,7 @@
   personTabContent=function(p,tab){let html=basePersonTabContent(p,tab);if(tab==='overview')html+=accessPanel(p);return html};
   openPerson=async function(id,tab='overview'){
     const result=baseOpenPerson(id,tab),p=candidateById(id);
-    if(p&&!accessCache(p.id)){hydrateParticipantAccess(p).then(()=>refreshOpenPersonModal?.(p.id)).catch(error=>console.error('Não foi possível carregar os acessos:',error))}
+    if(p&&!accessCache(p.id)){hydrateParticipantAccess(p,{force:true}).then(()=>refreshOpenPersonModal?.(p.id)).catch(error=>console.error('Não foi possível carregar os acessos:',error))}
     return result;
   };
 
