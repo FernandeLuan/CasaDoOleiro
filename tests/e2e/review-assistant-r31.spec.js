@@ -16,7 +16,7 @@ async function login(page,email,password,target){
 async function relogin(page,email,password,target){await page.evaluate(async()=>{await window.OleiroAuth?.signOut?.()});await login(page,email,password,target)}
 const navAction=(page,label)=>page.locator('.admin-sidebar-r62 button:visible').filter({hasText:label}).or(page.getByRole('navigation').getByRole('button',{name:new RegExp(label)})).first();
 async function openGroupsFromSettings(page){
-  const settingsButton=page.locator('button.admin-sidebar-item-r62:visible').filter({hasText:/^\\s*Configurações\\s*$/}).first();
+  const settingsButton=page.locator('button:has(i.fa-gear):visible').first();
   await expect(settingsButton).toBeVisible({timeout:15_000});
   await settingsButton.click();
   await page.locator('.asc-category-grid .asc-tile').filter({hasText:'Grupos'}).click();
