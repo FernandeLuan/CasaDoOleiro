@@ -97,7 +97,7 @@ test('analysis remains editable; requested adjustment can add new drafts and res
 
   // Reload proves that the draft remains recognized from persisted timestamps, not only
   // from temporary in-memory state.
-  await page.reload({waitUntil:'domcontentloaded'});await expect(page).toHaveURL(/\\/portal\\//,{timeout:30_000});await waitForPortalNavigation(page);await page.waitForFunction(()=>state.role==='volunteer'&&state.currentApplication?.id&&state.volunteerPlanningLoadedFor===String(state.currentApplication.id),undefined,{timeout:30_000});
+  await page.reload({waitUntil:'domcontentloaded'});await expect(page).toHaveURL(/\/portal\//,{timeout:30_000});await waitForPortalNavigation(page);await page.waitForFunction(()=>state.role==='volunteer'&&state.currentApplication?.id&&state.volunteerPlanningLoadedFor===String(state.currentApplication.id),undefined,{timeout:30_000});
   // Safari/WebKit can restore the authenticated portal before the planning collection is
   // refreshed. Force a server read so this assertion checks persisted data, not partial UI state.
   await page.evaluate(async()=>{await hydrateVolunteerPlanning(state.currentApplication,{force:true});render()});
