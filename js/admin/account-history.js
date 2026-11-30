@@ -251,15 +251,15 @@
     document.querySelectorAll('.planning-detail-page .planning-profile-tabs button').forEach(button=>{
       if(String(button.textContent||'').trim().toLowerCase()!=='histórico')return;
       button.dataset.r71HistoryTab='1';
-      button.dataset.r71DirectHandler='1';
-      // Fallback direto para ambientes sem delegação; a captura abaixo é
-      // prioritária e impede dupla execução quando o clique vem do DOM. 
-      button.onclick=()=>openHistory(id);
+      // O listener delegado em fase de captura é a única fonte do clique.
+      // Assim, o handler continua funcionando mesmo quando o renderer recria as abas. 
+      button.removeAttribute('onclick');
+      button.onclick=null;
     });
   }
   document.addEventListener('click',event=>{
     const button=event.target.closest?.('.planning-detail-page .planning-profile-tabs button');
-    if(!button||String(button.textContent||'').trim().toLowerCase()!=='histórico'||button.dataset.r71DirectHandler==='1')return;
+    if(!button||String(button.textContent||'').trim().toLowerCase()!=='histórico')return;
     const detail=document.querySelector('.planning-detail-page');
     let id=String(detail?.dataset.personId||state.managerPlanningPersonId||'');
     if(!id){
