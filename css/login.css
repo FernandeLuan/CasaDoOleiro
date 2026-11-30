@@ -257,3 +257,33 @@ body[data-root="index.html"] *{min-width:0}
 }
 
 @media(prefers-reduced-motion:reduce){.clay-pot,.pot-eye,.loading-ring{animation:none!important}.pot-pupil,.pot-arm{transition:none!important}.loading-ring{opacity:.25;transform:scale(1.25)}}
+
+/* Login v2 — base creme, painel sálvia e autenticação Google prioritária. */
+.login-shell{background:radial-gradient(circle at 12% 8%,rgba(49,91,70,.08),transparent 31%),radial-gradient(circle at 88% 88%,rgba(189,121,88,.07),transparent 28%),#f8f7f2!important}
+.login-story{color:#244536!important;background:linear-gradient(145deg,#e9efe7,#dfe9df)!important}
+.login-story::before{border-color:rgba(49,91,70,.10)!important;box-shadow:0 0 0 86px rgba(49,91,70,.025),0 0 0 172px rgba(49,91,70,.015)!important}
+.login-story::after{border-color:rgba(49,91,70,.025)!important}
+.login-story-mark{background:rgba(49,91,70,.08)!important;border-color:rgba(49,91,70,.10)!important;color:#315b46!important}
+.login-story-brand strong{color:#244536!important}.login-story-brand small{color:#728477!important}
+.login-eyebrow{color:#a86b4e!important}.login-eyebrow::before{background:#bd7958!important}
+.login-story-copy h1{color:#244536!important}.login-story-copy p{color:#66776a!important}
+.clay-caption{color:#66776a!important}
+.login-card{background:#fffefa!important}
+.login-card-mark{background:#e9efe7!important;border-color:#dce7da!important;color:#315b46!important}
+.login-card-brand h2{color:#244536!important}
+.login-card-intro{margin:7px 0 20px!important;color:#78837a!important;font-size:.76rem!important;line-height:1.55}
+.social-login{display:grid;gap:10px;margin-top:0}
+.social-btn,.email-toggle{height:50px;width:100%;border:1px solid #e3e7df;border-radius:12px;background:#fffefa;color:#26362e;font-size:.76rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.social-btn:hover,.email-toggle:hover{border-color:#b8cbb8;background:#f8faf6}
+.social-btn:active,.email-toggle:active{transform:scale(.99)}
+.social-btn svg{width:18px;height:18px;flex:none}
+.email-toggle{background:#f0f4ee;border-color:#e0e8de;color:#315b46}
+.separator{display:flex;align-items:center;gap:12px;color:#9aa198;font-size:.62rem;margin:15px 0}
+.separator span{height:1px;background:#e8e9e1;flex:1}
+.email-form{margin-top:0}
+.email-form[hidden],[hidden]{display:none!important}
+.login-form{gap:12px!important}
+.login-trust{color:#929b92!important}
+.login-trust i{color:#6e8d73!important}
+.google-login-button.is-loading{opacity:.72;cursor:wait}
+@media(prefers-reduced-motion:reduce){.social-btn,.email-toggle{transition:none!important}}
