@@ -27,7 +27,7 @@ async function login(page,email,password,target,language='pt'){
       return !!context?.configured&&typeof window.OleiroAuth?.signIn==='function';
     }catch{return false}
   },undefined,{timeout:30_000});
-  await page.locator('#email').fill(email);
+  await (async()=>{const toggle=page.locator('#emailLoginToggle');const form=page.locator('#emailLoginForm');if(await toggle.isVisible()&&!(await form.isVisible()))await toggle.click();await expect(form).toBeVisible()})();await page.locator('#email').fill(email);
   await page.locator('#password').fill(password);
   await page.locator('#loginButton').click();
   await expect(page).toHaveURL(new RegExp(`/${target}/`),{timeout:30_000});
