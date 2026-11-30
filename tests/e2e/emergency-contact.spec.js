@@ -12,6 +12,10 @@ async function prepare(page){
 async function login(page){
   await prepare(page);await page.goto('/?emulator=1');
   await page.waitForFunction(async()=>{try{const context=await window.OleiroFirebase?.ready;return !!context?.configured&&typeof window.OleiroAuth?.signIn==='function'}catch{return false}},undefined,{timeout:30_000});
+  // The redesigned login keeps email/password collapsed until explicitly requested.
+  const emailToggle=page.locator('#emailLoginToggle');
+  if(await emailToggle.isVisible()) await emailToggle.click();
+  await expect(page.locator('#emailLoginForm')).toBeVisible();
   await page.locator('#email').fill('voluntario@oleiro.test');await page.locator('#password').fill('Volunteer123!');await page.locator('#loginButton').click();await expect(page).toHaveURL(/\/portal\//,{timeout:30_000});
 }
 
