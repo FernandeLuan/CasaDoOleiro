@@ -46,6 +46,24 @@
 @keyframes shimmer{100%{transform:translateX(100%)}}
 @media(max-width:760px){.skeleton-content{padding:27px 17px 80px}.sk-hero{height:118px}.sk-card{height:95px}.sk-cards{gap:9px}}
 @media(prefers-reduced-motion:reduce){.sk:after{animation:none}}
+
+/* Paleta mais leve: verde como acento, com base creme e sálvia. */
+:root{--cream:#f8f7f2;--sage:#e9efe7;--forest:#315b46;--deep:#244536;--clay:#bd7958;--line:#e8e9e1}
+#splash{background:var(--cream);color:var(--deep)}
+#splash:before,#splash:after{border-color:#315b4612;box-shadow:0 0 0 55px #315b4608,0 0 0 110px #315b4605}
+.brand-icon{background:#e8efe6;border:1px solid #dce7da;color:var(--forest);box-shadow:0 12px 30px #244b3b0d}
+.splash-inner p{color:#829084}
+.loader-dots i{background:var(--clay)}
+.story{background:linear-gradient(145deg,#e9efe7,#dfe9df);color:var(--deep)}
+.story:before{border-color:#315b4617;box-shadow:0 0 0 70px #315b4608,0 0 0 140px #315b4605}
+.brand-symbol{background:#315b4610;color:var(--forest)}
+.brand small{color:#728477}
+.eyebrow{color:#a86b4e}
+.story-copy p{color:#66776a}
+.halo{border-color:#315b4620;box-shadow:0 0 0 20px #315b4608}
+.pot{box-shadow:0 18px 24px #52634c24,inset 10px 7px 14px #ffffff22}
+.leaf,.stem{background:#7d9c79}
+@media(max-width:760px){.story{background:linear-gradient(145deg,#e9efe7,#e3ece1)}}
 </style>
 <link rel="stylesheet" href="https://raw.githubusercontent.com/FernandeLuan/CasaDoOleiro/prototype/login-redesign/prototypes/login-redesign/experience.css">
 </head>
