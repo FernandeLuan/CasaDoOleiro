@@ -100,7 +100,8 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
     if(!session?.role)return;
     location.replace(destinationFor(session.role));
   }catch(error){
-    showLoginMessage(error?.message||'Não foi possível concluir o acesso.',{error:true});
+    if(error?.code==='oleiro/offline'||error?.code==='oleiro/timeout'||String(error?.code||'').startsWith('auth/')||['oleiro/not-released','oleiro/inactive','oleiro/homologation-domain'].includes(error?.code))
+      showLoginMessage(error?.message||'Não foi possível concluir o acesso.',{error:true});
   }
 })();
 
