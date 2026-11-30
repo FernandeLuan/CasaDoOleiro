@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b3b">
+  <title>Casa do Oleiro — Prévia do novo acesso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--forest:#244b3b;--forest-deep:#19382d;--forest-soft:#e7eee8;--clay:#c77c59;--cream:#f7f5ef;--paper:#fffefa;--ink:#26362e;--muted:#7b827b;--line:#e7e5dc}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--cream)}
+    body{min-height:100vh;display:grid;place-items:center;padding:34px}
+    button,input{font:inherit}
+    .preview{width:min(1120px,100%);min-height:690px;display:grid;grid-template-columns:1.04fr .96fr;background:var(--paper);border:1px solid rgba(36,75,59,.09);border-radius:28px;overflow:hidden;box-shadow:0 28px 90px rgba(29,53,41,.13)}
+    .story{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:38px 44px 34px;color:#fff;background:linear-gradient(150deg,var(--forest),var(--forest-deep))}
+    .story:before,.story:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+    .story:before{width:540px;height:540px;right:-300px;top:60px;box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.018)}
+    .story:after{width:360px;height:360px;left:-220px;bottom:-220px;box-shadow:0 0 0 48px rgba(255,255,255,.025)}
+    .brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+    .brand-mark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+    .brand-mark svg{width:25px;height:25px}
+    .brand-name{font:800 15px Manrope,sans-serif;letter-spacing:.015em}
+    .brand-sub{margin-top:2px;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .story-copy{margin-top:72px;max-width:470px;position:relative;z-index:1}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:#d7c6a7;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:#d7c6a7}
+    h1{font:700 clamp(38px,4.4vw,58px)/1.04 Manrope,sans-serif;letter-spacing:-.055em;margin:19px 0 16px;color:#fff}
+    .story-copy p{max-width:365px;margin:0;color:rgba(255,255,255,.72);font-size:15px;line-height:1.75}
+    .art{margin:auto auto 0;position:relative;width:100%;height:255px;display:flex;align-items:flex-end;justify-content:center}
+    .halo{position:absolute;width:270px;height:220px;bottom:7px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.018)}
+    .plant{position:absolute;bottom:158px;width:5px;height:85px;background:#a9bd8a;border-radius:10px;transform:rotate(3deg)}
+    .leaf{position:absolute;width:48px;height:25px;background:#a9bd8a;border-radius:100% 0 100% 0}
+    .leaf.one{bottom:204px;left:calc(50% - 52px);transform:rotate(12deg)}
+    .leaf.two{bottom:225px;left:calc(50% + 4px);transform:rotate(75deg) scaleX(-1)}
+    .leaf.three{bottom:178px;left:calc(50% + 10px);transform:rotate(15deg) scale(.8)}
+    .pot{position:relative;width:166px;height:130px;margin-bottom:12px;border-radius:18px 18px 58px 58px;background:linear-gradient(135deg,#df9d77,#bd704e 70%,#98563e);box-shadow:inset 12px 7px 15px rgba(255,255,255,.13),0 24px 28px rgba(0,0,0,.2)}
+    .pot:before{content:"";position:absolute;left:-8px;right:-8px;top:-13px;height:25px;border-radius:50%;background:linear-gradient(180deg,#e4a681,#c77c59);box-shadow:inset 0 3px 3px rgba(255,255,255,.2)}
+    .pot:after{content:"";position:absolute;left:32px;top:35px;width:12px;height:48px;border-radius:50%;background:rgba(255,255,255,.13);transform:rotate(12deg)}
+    .story-note{position:absolute;left:0;bottom:9px;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .form-side{padding:54px clamp(32px,5vw,68px);display:flex;flex-direction:column;justify-content:center}
+    .form-kicker{color:var(--clay);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h2{font:700 31px/1.2 Manrope,sans-serif;letter-spacing:-.04em;margin:12px 0 9px;color:var(--forest-deep)}
+    .intro{margin:0 0 34px;color:var(--muted);font-size:13px;line-height:1.6}
+    .field{margin-bottom:19px}
+    label{display:block;margin-bottom:8px;font-size:12px;font-weight:700;color:#45564b}
+    .input-wrap{position:relative}
+    input[type=email],input[type=password],input[type=text]{width:100%;height:51px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 15px;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+    input:focus{border-color:#6b927b;box-shadow:0 0 0 4px rgba(49,95,72,.09)}
+    input::placeholder{color:#a4aaa3}
+    .password{padding-right:52px!important}
+    .reveal{position:absolute;right:7px;top:7px;width:37px;height:37px;border:0;border-radius:9px;background:transparent;color:#7b887e;cursor:pointer}
+    .reveal:hover{background:var(--forest-soft);color:var(--forest)}
+    .form-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 25px;font-size:11px}
+    .remember{display:flex;align-items:center;gap:8px;color:#657168;cursor:pointer}
+    .remember input{accent-color:var(--forest);width:15px;height:15px}
+    .forgot{border:0;background:none;color:var(--forest);font-weight:700;font-size:11px;text-decoration:none;cursor:pointer;padding:5px 0}
+    .forgot:hover{text-decoration:underline}
+    .submit{height:52px;width:100%;border:0;border-radius:12px;background:var(--forest);color:white;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 9px 20px rgba(36,75,59,.16);transition:transform .2s,background .2s}
+    .submit:hover{background:#193d2e;transform:translateY(-1px)}
+    .submit:active{transform:translateY(0)}
+    .submit svg{width:16px;height:16px}
+    .notice{display:none;margin-top:15px;padding:12px 13px;border-radius:10px;background:#edf3ed;color:#315a40;font-size:11px;line-height:1.5}
+    .notice.show{display:block}
+    .secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:29px;color:#929a91;font-size:10px}
+    .secure svg{width:14px;height:14px;color:#6c8b73}
+    .footer{margin-top:42px;padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#a0a59e;font-size:10px}
+    .footer strong{font-weight:600;color:#788279}
+    @media(max-width:760px){body{padding:0;background:var(--paper)}.preview{min-height:100vh;border:0;border-radius:0;grid-template-columns:1fr;box-shadow:none}.story{min-height:315px;padding:25px 26px 20px}.story-copy{margin-top:37px}.story-copy h1{font-size:37px;max-width:390px;margin:13px 0 10px}.story-copy p{font-size:12px;max-width:330px}.art{position:absolute;right:12px;bottom:4px;width:145px;height:160px;opacity:.95;transform:scale(.68);transform-origin:bottom right}.story-note{display:none}.form-side{padding:36px 27px 26px}.intro{margin-bottom:26px}.footer{margin-top:28px}}
+    @media(max-width:380px){.story{min-height:290px}.story-copy h1{font-size:32px}.art{right:0;transform:scale(.55);opacity:.7}.form-side{padding:30px 22px 24px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="preview" aria-label="Prévia do novo acesso da Casa do Oleiro">
+    <section class="story">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8"/><path d="M12 14c-5 0-7-3-7-7 5 0 7 3 7 7Z"/><path d="M12 11c0-4 2-6 7-6 0 4-2 6-7 6Z"/></svg></span>
+        <span><div class="brand-name">Casa do Oleiro</div><div class="brand-sub">Voluntariado</div></span>
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow">Seu espaço na Casa</div>
+        <h1>Servir começa com cuidado.</h1>
+        <p>Planejamento, estadia e rotina em um único lugar. Tudo organizado para que o cuidado continue acontecendo.</p>
+      </div>
+      <div class="art" aria-hidden="true"><div class="halo"></div><span class="plant"></span><span class="leaf one"></span><span class="leaf two"></span><span class="leaf three"></span><div class="pot"></div></div>
+      <div class="story-note">Cuidado que floresce em comunidade</div>
+    </section>
+    <section class="form-side">
+      <div class="form-kicker">Área restrita</div>
+      <h2>Bem-vindo de volta.</h2>
+      <p class="intro">Entre com seu e-mail e senha para acessar sua conta.</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" placeholder="seuemail@exemplo.com" required></div>
+        <div class="field"><label for="password">Senha</label><div class="input-wrap"><input class="password" id="password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button class="reveal" id="togglePassword" type="button" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="form-options"><label class="remember"><input type="checkbox" checked> Manter conectado</label><button class="forgot" id="forgotPassword" type="button">Esqueci minha senha</button></div>
+        <button class="submit" type="submit">Entrar na plataforma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </form>
+      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Ambiente de acesso protegido</div>
+      <div class="footer"><span><strong>CASA DO OLEIRO</strong> · Portal de gestão</span><span>Prévia de conceito</span></div>
+    </section>
+  </main>
+  <script>
+    const password=document.getElementById('password');
+    const toggle=document.getElementById('togglePassword');
+    const notice=document.getElementById('notice');
+    const showNotice=(message)=>{notice.textContent=message;notice.classList.add('show')};
+    toggle.addEventListener('click',()=>{const showing=password.type==='text';password.type=showing?'password':'text';toggle.setAttribute('aria-label',showing?'Mostrar senha':'Ocultar senha');toggle.title=showing?'Mostrar senha':'Ocultar senha'});
+    document.getElementById('loginForm').addEventListener('submit',event=>{event.preventDefault();const email=document.getElementById('email');if(!email.value.trim()||!password.value){showNotice('Preencha seu e-mail e sua senha para visualizar o estado de validação.');return}showNotice('Demonstração visual: os campos foram preenchidos. Esta prévia não realiza autenticação nem acessa dados reais.')});
+    document.getElementById('forgotPassword').addEventListener('click',()=>{const email=document.getElementById('email');if(!email.value.trim()){showNotice('Digite seu e-mail acima para simular a recuperação de senha.');email.focus();return}showNotice('Demonstração: aqui será apresentado o fluxo de recuperação de senha.')});
+  </script>
+</body>
+</html>
