@@ -135,3 +135,9 @@
   .modal.person-refactor-modal{max-width:1240px!important;width:min(1240px,calc(100vw - 112px))!important}
   .modal.new-candidate-modal{max-width:1180px!important;width:min(1180px,calc(100vw - 112px))!important}
 }
+
+
+@media(min-width:1024px){
+ .projects-index-page{width:100%;max-width:1480px;margin:0 auto}
+ .planning-index-page{max-width:1480px}
+}
