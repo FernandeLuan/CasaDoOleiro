@@ -100,7 +100,8 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
     if(!session?.role)return;
     location.replace(destinationFor(session.role));
   }catch(error){
-    if(error?.code==='oleiro/offline'||error?.code==='oleiro/timeout'||String(error?.code||'').startsWith('auth/')||['oleiro/not-released','oleiro/inactive','oleiro/homologation-domain'].includes(error?.code))
+    if(error?.code==='oleiro/google-link-required')prepareGoogleLinkFallback(error.email);
+    if(error?.code==='oleiro/offline'||error?.code==='oleiro/timeout'||String(error?.code||'').startsWith('auth/')||['oleiro/not-released','oleiro/inactive','oleiro/homologation-domain','oleiro/google-link-required'].includes(error?.code))
       showLoginMessage(error?.message||'Não foi possível concluir o acesso.',{error:true});
   }
 })();
@@ -271,6 +272,14 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
   };
 })();
 
+function prepareGoogleLinkFallback(email){
+  const form=document.getElementById('emailLoginForm'),toggle=document.getElementById('emailLoginToggle'),input=document.getElementById('email');
+  if(form)form.hidden=false;
+  if(toggle){toggle.setAttribute('aria-expanded','true');toggle.textContent='Vincular Google com senha'}
+  if(input&&email){input.value=email;input.readOnly=true}
+  document.getElementById('password')?.focus({preventScroll:true});
+}
+
 /* Login Google e expansão do acesso por e-mail. */
 (function googleFirstLogin(){
   const googleButton=document.getElementById('googleLoginButton');
@@ -295,6 +304,7 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
       if(!session?.role)throw new Error('Não foi possível validar seu acesso.');
       return startLoginTransition(session.role);
     }catch(error){
+      if(error?.code==='oleiro/google-link-required')prepareGoogleLinkFallback(error.email);
       showLoginMessage(error?.message||'Não foi possível entrar com Google.',{error:true});
     }finally{
       if(googleButton&&!loginTransitionTimer){
