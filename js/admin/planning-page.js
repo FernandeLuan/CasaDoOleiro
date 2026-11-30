@@ -15,7 +15,7 @@
   state.managerPlanningOrigin=state.managerPlanningOrigin||'planning';
   state.managerPlanningLoading=false;
 
-  function planningPerson(){return candidateById(state.managerPlanningPersonId)}
+  function planningPerson(){const id=String(state.managerPlanningPersonId||'');return candidateById(id)||(state.candidates||[]).find(row=>String(row?.id||'')===id)||null}
   function isActivityAssistant(){return String(state.currentSession?.user?.role||state.role||'')==='activity_assistant'}
   function personDates(p){const from=String(p?.stayStart||p?.from||'').slice(0,10),to=String(p?.stayEnd||p?.to||'').slice(0,10);return from&&to?`${fmtDate(from,true)} → ${fmtDate(to,true)}`:'Período não informado'}
   function personBadge(p){
