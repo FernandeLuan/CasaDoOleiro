@@ -2766,3 +2766,26 @@ button.project-ui-row{appearance:none}
 
 /* Mantém o contorno tracejado visível no estado vazio de Projetos. */
 .project-ui-empty,.planning-board-empty.project-ui-empty{border:1.5px dashed color-mix(in srgb,var(--muted) 48%,var(--border))!important;background:color-mix(in srgb,var(--surface) 38%,transparent)!important}
+
+
+/* Projetos: mesmo cabeçalho e barra de filtros do quadro de planejamento (desktop). */
+.projects-index-page{width:100%;max-width:1320px;margin:0 auto;display:grid;gap:12px}
+.projects-index-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 2px}
+.projects-index-head .eyebrow{display:block;margin:0 0 3px;color:var(--primary);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.projects-index-head h1{margin:3px 0 4px;font-size:clamp(1.55rem,2vw,2.15rem);line-height:1.15;color:var(--text)}
+.projects-index-head p{margin:0;color:var(--muted);font-size:.76rem;line-height:1.45}
+.projects-desktop-toolbar{display:none}
+.projects-index-count{display:none}
+@media(min-width:1024px){
+ .projects-index-page{max-width:1480px;gap:10px}
+ .projects-desktop-toolbar{display:grid;grid-template-columns:minmax(260px,1.7fr) minmax(180px,.72fr) minmax(180px,.72fr) 44px;gap:10px;align-items:center}
+ .projects-desktop-toolbar .filter-search{min-width:0}
+ .projects-desktop-toolbar .input,.projects-desktop-toolbar .select{height:46px;min-width:0}
+ .projects-desktop-toolbar .icon-btn{width:44px;height:44px;border:1px solid var(--border);background:var(--surface);border-radius:13px}
+ .projects-mobile-toolbar{display:none!important}
+ .projects-index-count{display:flex;justify-content:flex-end;color:var(--muted);font-size:.7rem;margin:0 2px 2px}
+ .projects-index-page .project-ui-empty{min-height:188px!important}
+}
+@media(max-width:1023px){
+ .projects-index-head,.projects-desktop-toolbar,.projects-index-count{display:none!important}
+}
