@@ -2789,3 +2789,7 @@ button.project-ui-row{appearance:none}
 @media(max-width:1023px){
  .projects-index-head,.projects-desktop-toolbar,.projects-index-count{display:none!important}
 }
+
+@media(min-width:1024px){
+ .projects-index-head h1{font-size:1.45rem!important;line-height:1.15!important;letter-spacing:normal!important;margin:3px 0 4px!important}
+}
