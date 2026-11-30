@@ -222,6 +222,20 @@ test('Admin history uses the compatible Firestore reader and surfaces query fail
 });
 
 
+test('volunteer WhatsApp links normalize Brazilian local phone numbers',async()=>{
+  const profile=await read('../js/admin/candidate-profile-details.js');
+  assert.ok(profile.includes("digits='55'+digits"));
+  assert.ok(profile.includes("replace(/\\D/g"));
+  assert.ok(profile.includes('https://wa.me/'));
+});
+
+test('desktop admin shell keeps native vertical page scrolling enabled',async()=>{
+  const shell=await read('../js/admin/admin-shell.js');
+  assert.ok(shell.includes('overflow-y:auto!important'));
+  assert.ok(shell.includes('overflow-y:visible!important'));
+  assert.ok(shell.includes('touch-action:pan-y!important'));
+});
+
 test('page navigation uses smooth transitions and respects reduced motion',async()=>{
   const navigation=await read('../js/shared/navigation.js');
   assert.ok(navigation.includes('document.startViewTransition'));
