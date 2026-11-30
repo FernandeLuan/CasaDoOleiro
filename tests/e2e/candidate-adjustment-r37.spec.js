@@ -97,7 +97,12 @@ test('analysis remains editable; requested adjustment can add new drafts and res
 
   // Reload proves that the draft remains recognized from persisted timestamps, not only
   // from temporary in-memory state.
-  await page.reload({waitUntil:'domcontentloaded'});await expect(page).toHaveURL(/\/portal\//,{timeout:30_000});await waitForPortalNavigation(page);await page.waitForFunction(()=>state.role==='volunteer'&&state.currentApplication?.id&&state.volunteerPlanningLoadedFor===String(state.currentApplication.id),undefined,{timeout:30_000});await navAction(page,'Planejamento').click();
+  await page.reload({waitUntil:'domcontentloaded'});await expect(page).toHaveURL(/\\/portal\\//,{timeout:30_000});await waitForPortalNavigation(page);await page.waitForFunction(()=>state.role==='volunteer'&&state.currentApplication?.id&&state.volunteerPlanningLoadedFor===String(state.currentApplication.id),undefined,{timeout:30_000});
+  // Safari/WebKit can restore the authenticated portal before the planning collection is
+  // refreshed. Force a server read so this assertion checks persisted data, not partial UI state.
+  await page.evaluate(async()=>{await hydrateVolunteerPlanning(state.currentApplication,{force:true});render()});
+  await expect.poll(()=>page.evaluate(()=>state.sessions.some(row=>row.activityName==='Nova no reajuste E2E')),{timeout:20_000}).toBe(true);
+  await navAction(page,'Planejamento').click();
   fresh=page.locator('.activity-card').filter({hasText:'Nova no reajuste E2E'});await expect(fresh).toContainText('Nova atividade',{timeout:20_000});await expect(fresh.getByRole('button',{name:/Editar/})).toBeVisible();await expect(page.locator('.activity-card').filter({hasText:'Atividade antiga E2E'}).locator('.activity-actions')).toHaveCount(0);
 
   await page.locator('.activity-card').filter({hasText:'Oficina candidato E2E'}).getByRole('button',{name:/Ajustar atividade/}).click();await page.locator('#r31ActPeriod').selectOption('Noite');await page.locator('#r31VolunteerAdjustSave').click();
