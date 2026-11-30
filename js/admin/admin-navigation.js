@@ -99,7 +99,8 @@
         sidebarButton(state.managerPage==='home','fa-house','Início',"navigateManager('home')"),
         sidebarButton(state.managerPage==='volunteer','fa-users','Voluntariado',"navigateManager('volunteer')"),
         sidebarButton(state.managerPage==='planning','fa-calendar-check','Planejamento',"navigateManager('planning')"),
-        sidebarButton(state.managerPage==='projects','fa-seedling','Projetos',"navigateManager('projects')")
+        sidebarButton(state.managerPage==='projects','fa-seedling','Projetos',"navigateManager('projects')"),
+        sidebarButton(false,'fa-gear','Configurações','openMyAccount()')
       ].join('');
     }
     const tools=document.querySelector('.admin-sidebar-tools-r62');
@@ -179,7 +180,6 @@
     setTimeout(()=>{if(typeof window.openMyAccount==='function')window.openMyAccount()},0);
   };
 
-  window.openMyAccount=function(){openLanguageModal()};
 
   installStyles();
 

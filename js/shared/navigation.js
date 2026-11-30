@@ -3,10 +3,39 @@ function scrollPageTop(){
   const reset=()=>{window.scrollTo({top:0,left:0,behavior:'auto'});document.documentElement.scrollTop=0;document.body.scrollTop=0;const page=document.querySelector('.page');if(page){page.scrollTop=0;page.scrollLeft=0;typeof page.scrollTo==='function'&&page.scrollTo({top:0,left:0,behavior:'auto'})}};
   reset();
 }
+function renderWithPageTransition(){
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true;
+  if(!reduced&&typeof document.startViewTransition==='function'){
+    try{document.startViewTransition(()=>render());return}catch(error){console.warn('Transição de tela indisponível; usando fallback.',error)}
+  }
+  render();
+  if(reduced)return;
+  const page=document.querySelector('.admin-content-r62 > main.page, #app main.page, #app .page')||document.getElementById('app');
+  if(!page)return;
+  page.classList.remove('oleiro-page-enter');
+  void page.offsetWidth;
+  page.classList.add('oleiro-page-enter');
+}
+function installPageTransitionStyles(){
+  if(document.getElementById('oleiroPageTransitionStyles'))return;
+  const style=document.createElement('style');style.id='oleiroPageTransitionStyles';
+  style.textContent=`
+    @keyframes oleiroPageEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .oleiro-page-enter{animation:oleiroPageEnter 260ms cubic-bezier(.22,1,.36,1) both}
+    ::view-transition-group(root){animation-duration:260ms}
+    ::view-transition-old(root){animation:oleiroPageOut 160ms ease-in both}
+    ::view-transition-new(root){animation:oleiroPageIn 260ms cubic-bezier(.22,1,.36,1) both}
+    @keyframes oleiroPageOut{to{opacity:0}}
+    @keyframes oleiroPageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.oleiro-page-enter,::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+  `;
+  document.head.appendChild(style);
+}
+installPageTransitionStyles();
 function afterNavigation(){if(typeof closeOccupancyDayPopup==='function')closeOccupancyDayPopup();try{document.activeElement?.blur?.()}catch{}scrollPageTop()}
 async function goHome(){
   if((state.role==='manager'&&state.managerPage==='home')||(state.role==='volunteer'&&state.volunteerPage==='home'))return;
-  if(state.role==='manager')state.managerPage='home';else if(state.role==='volunteer')state.volunteerPage='home';render();afterNavigation();
+  if(state.role==='manager')state.managerPage='home';else if(state.role==='volunteer')state.volunteerPage='home';renderWithPageTransition();afterNavigation();
   if(state.role==='manager'){
     if(typeof hydrateManagerSchedule==='function')hydrateManagerSchedule(_oleiroToday,_oleiroToday,{force:false}).then(()=>{if(state.managerPage==='home')render()}).catch(console.error);
     if(typeof hydrateManagerDashboardData==='function')hydrateManagerDashboardData({force:false}).catch(console.error);
@@ -25,7 +54,7 @@ function navigateManager(page){
   if(page==='agenda'){
     if(!state.agendaFrom||!state.agendaTo){state.agendaFrom=_oleiroToday;state.agendaTo=_oleiroToday;state.agendaAnchor=_oleiroToday;state.selectedDate=_oleiroToday;}
   }
-  render();afterNavigation();
+  renderWithPageTransition();afterNavigation();
   if(page==='volunteer'&&typeof refreshManagerApplications==='function')refreshManagerApplications().catch(error=>console.error('Não foi possível atualizar os voluntários:',error));
   if(page==='projects'&&window.OleiroProjects?.loadAll){state.projectLoading=true;state.projectShowSkeleton=false;const skeletonTimer=setTimeout(()=>{if(state.managerPage==='projects'&&state.projectLoading){state.projectShowSkeleton=true;render()}},220);render();window.OleiroProjects.loadAll({force:true}).then(()=>{clearTimeout(skeletonTimer);state.projectLoading=false;state.projectShowSkeleton=false;if(state.managerPage==='projects')render()}).catch(error=>{clearTimeout(skeletonTimer);state.projectLoading=false;state.projectShowSkeleton=false;console.error('Não foi possível carregar os projetos:',error);if(state.managerPage==='projects')render();showToast(error?.message||'Não foi possível carregar os projetos.')})}
   if(page==='groups'&&typeof ensureManagerGroups==='function'&&!state.groupsLoaded)ensureManagerGroups().then(()=>{if(state.managerPage==='groups')render()}).catch(error=>{console.error(error);showToast('Não foi possível carregar os grupos.')});
@@ -36,7 +65,7 @@ function navigateManager(page){
     if(typeof window.hydrateManagerHomeOccupancy==='function')window.hydrateManagerHomeOccupancy({force:false}).catch(console.error);
   }
 }
-function navigateVolunteer(page){page=String(page||'home');if(String(state.volunteerPage||'home')===page)return;state.volunteerPage=page;if(page==='project'&&window.OleiroProjects?.loadOwn){state.projectLoading=true;render();afterNavigation();window.OleiroProjects.loadOwn({force:true}).then(()=>{state.projectLoading=false;if(state.volunteerPage==='project')render()}).catch(error=>{state.projectLoading=false;console.error('Não foi possível atualizar o projeto:',error);if(state.volunteerPage==='project')render();showToast(error?.message||'Não foi possível atualizar o projeto.')});return}render();afterNavigation()}
+function navigateVolunteer(page){page=String(page||'home');if(String(state.volunteerPage||'home')===page)return;state.volunteerPage=page;if(page==='project'&&window.OleiroProjects?.loadOwn){state.projectLoading=true;renderWithPageTransition();afterNavigation();window.OleiroProjects.loadOwn({force:true}).then(()=>{state.projectLoading=false;if(state.volunteerPage==='project')render()}).catch(error=>{state.projectLoading=false;console.error('Não foi possível atualizar o projeto:',error);if(state.volunteerPage==='project')render();showToast(error?.message||'Não foi possível atualizar o projeto.')});return}renderWithPageTransition();afterNavigation()}
 function header(){const volunteer=state.role==='volunteer';return `<header class="app-header simplified-header"><div class="brand-row"><div class="brand" role="button" tabindex="0" aria-label="Ir para a tela inicial" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}"><div class="brand-mark"><i class="fa-solid fa-seedling"></i></div><div class="brand-copy"><strong>Casa do Oleiro</strong></div></div><div class="header-actions">${volunteer?'<button class="icon-btn" type="button" onclick="navigateVolunteer(\'info\')" aria-label="Informações da Casa" title="Informações da Casa"><i class="fa-solid fa-circle-info"></i></button>':`<button class="icon-btn language-button" onclick="openLanguageModal()" aria-label="Idioma"><span class="current-language-code">${typeof currentLanguageCode==='function'?currentLanguageCode():'PT'}</span></button><button class="icon-btn" onclick="toggleTheme()" aria-label="Tema"><i class="fa-solid ${state.theme==='dark'?'fa-sun':'fa-moon'}"></i></button>`}</div></div></header>`;}
 function managerNav(){const items=[['home','fa-house','Início'],['volunteer','fa-users','Voluntariado'],['agenda','fa-calendar-days','Agenda'],['groups','fa-people-group','Grupos'],['menu','fa-bars','Menu']];return `<nav class="bottom-nav">${items.map(([id,ic,tx])=>`<button class="nav-btn ${state.managerPage===id?'active':''}" onclick="navigateManager('${id}')"><i class="fa-solid ${ic}"></i><span>${tx}</span></button>`).join('')}</nav>`;}
 function volunteerNav(){const approved=state.volunteerMode==='approved';const items=approved?[['home','fa-house','Início'],['agenda','fa-calendar-check','Agenda'],['project','fa-seedling','Projeto'],['profile','fa-user','Conta']]:[['home','fa-house','Início'],['plan','fa-calendar-plus','Planejamento'],['project','fa-seedling','Projeto'],['profile','fa-user','Conta']];if(approved&&state.volunteerPage==='plan')state.volunteerPage='agenda';return `<nav class="bottom-nav">${items.map(([id,ic,tx])=>`<button class="nav-btn ${state.volunteerPage===id?'active':''}" onclick="navigateVolunteer('${id}')"><i class="fa-solid ${ic}"></i><span>${tx}</span></button>`).join('')}<button class="nav-btn nav-logout" type="button" onclick="confirmVolunteerLogout()"><i class="fa-solid fa-right-from-bracket"></i><span>Sair</span></button></nav>`;}

@@ -33,6 +33,10 @@
         .admin-content-r62>.page{width:100%;max-width:none!important;padding:18px clamp(18px,1.35vw,28px) 44px!important}
         body:not(.modal-open){overflow-y:auto!important;height:auto!important;max-height:none!important}
         body:not(.modal-open) #app,body:not(.modal-open) .admin-shell-r62,body:not(.modal-open) .admin-content-r62{overflow:visible!important;height:auto!important;max-height:none!important}
+        html{height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important}
+        body:not(.modal-open){position:static!important;display:block!important;overflow-x:hidden!important;overflow-y:auto!important;min-height:100vh!important;height:auto!important;max-height:none!important}
+        body:not(.modal-open) #app,body:not(.modal-open) .admin-shell-r62,body:not(.modal-open) .admin-content-r62,body:not(.modal-open) .admin-content-r62>.page{overflow-x:clip!important;overflow-y:visible!important;height:auto!important;max-height:none!important}
+        body:not(.modal-open) .admin-content-r62>.page{overscroll-behavior-y:auto!important;touch-action:pan-y!important}
 
         .occupancy-page-screen{max-width:1320px;margin:0 auto;display:grid;gap:16px}
         .occupancy-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}

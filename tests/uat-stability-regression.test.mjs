@@ -222,6 +222,36 @@ test('Admin history uses the compatible Firestore reader and surfaces query fail
 });
 
 
+test('volunteer WhatsApp links normalize Brazilian local phone numbers',async()=>{
+  const profile=await read('../js/admin/candidate-profile-details.js');
+  assert.ok(profile.includes("digits='55'+digits"));
+  assert.ok(profile.includes("replace(/\\D/g"));
+  assert.ok(profile.includes('https://wa.me/'));
+});
+
+test('desktop admin shell keeps native vertical page scrolling enabled',async()=>{
+  const shell=await read('../js/admin/admin-shell.js');
+  assert.ok(shell.includes('overflow-y:auto!important'));
+  assert.ok(shell.includes('overflow-y:visible!important'));
+  assert.ok(shell.includes('touch-action:pan-y!important'));
+});
+
+test('page navigation uses smooth transitions and respects reduced motion',async()=>{
+  const navigation=await read('../js/shared/navigation.js');
+  assert.ok(navigation.includes('document.startViewTransition'));
+  assert.ok(navigation.includes('260ms cubic-bezier(.22,1,.36,1)'));
+  assert.ok(navigation.includes('prefers-reduced-motion:reduce'));
+  assert.ok(navigation.includes('renderWithPageTransition()'));
+});
+
+test('admin sidebar exposes the complete settings center',async()=>{
+  const navigation=await read('../js/admin/admin-navigation.js');
+  const settings=await read('../js/admin/admin-settings-center.js');
+  assert.ok(navigation.includes("sidebarButton(false,'fa-gear','Configurações','openMyAccount()')"));
+  assert.ok(settings.includes("['fa-building','Unidades'"));
+  assert.ok(settings.includes("['fa-sliders','Sistema'"));
+});
+
 test('Admin Projects uses the Planning empty-state frame and skeleton loading',async()=>{
   const projects=await read('../js/admin/projects.js');
   const styles=await read('../css/projects.css');
