@@ -36,6 +36,7 @@
       .account-unit-segment button{min-width:0;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
       .account-unit-segment button.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 
+      @media(min-width:1024px){.planning-detail-page .account-overview-r70{width:100%;max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px}.planning-detail-page .account-overview-r70>*{min-width:0}.planning-detail-page .account-contact-card-r70{min-width:0}.planning-detail-page .account-contact-card-r70 .account-person-row{min-width:0;overflow-wrap:anywhere}.planning-detail-page .account-person-sections-r70{grid-template-columns:minmax(0,1fr) minmax(160px,.72fr)}}
       @media(max-width:1050px){.planning-detail-page .account-overview-r70{grid-template-columns:1fr}.planning-detail-page .account-side-r70{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:720px){
         .planning-detail-page .account-person-sections-r70{grid-template-columns:1fr}
