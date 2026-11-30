@@ -9,7 +9,7 @@ async function prepare(page){
 async function signIn(page,email,password,target){
   await prepare(page);await page.goto('/?emulator=1');
   await page.waitForFunction(async()=>{try{const context=await window.OleiroFirebase?.ready;return !!context?.configured&&typeof window.OleiroAuth?.signIn==='function'}catch{return false}},undefined,{timeout:30_000});
-  await page.locator('#email').fill(email);await page.locator('#password').fill(password);await page.locator('#loginButton').click();await expect(page).toHaveURL(new RegExp(`/${target}/`),{timeout:30_000});
+  await (async()=>{const toggle=page.locator('#emailLoginToggle');const form=page.locator('#emailLoginForm');if(await toggle.isVisible()&&!(await form.isVisible()))await toggle.click();await expect(form).toBeVisible()})();await page.locator('#email').fill(email);await page.locator('#password').fill(password);await page.locator('#loginButton').click();await expect(page).toHaveURL(new RegExp(`/${target}/`),{timeout:30_000});
 }
 async function login(page){await signIn(page,'admin@oleiro.test','Admin123!','admin')}
 async function openPlanningBoardVolunteer(page,name){
