@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/login-mobile.css?v=google-login-1">
 <link rel="stylesheet" href="css/form-editing-compat.css?v=ios-editing-1"></head>
 <body data-root="index.html">
+  <div id="loginSplash" class="login-splash" aria-label="Casa do Oleiro"><div class="login-splash-inner"><span class="login-splash-mark"><i class="fa-solid fa-seedling"></i></span><strong>Casa do Oleiro</strong><small>Voluntariado com propósito</small><span class="login-splash-dots"><i></i><i></i><i></i></span></div></div>
   <main class="login-shell">
     <section class="login-experience" aria-label="Acesso à Casa do Oleiro">
       <aside class="login-story">
@@ -113,12 +114,7 @@
     </section>
   </main>
 
-  <div id="loginLoading" class="login-loading" hidden>
-    <div class="login-loading-inner">
-      <div class="loading-pulse"><span class="loading-ring ring-a"></span><span class="loading-ring ring-b"></span><img src="icons/icon-180.png?v=20260904-login-clay2" alt="" aria-hidden="true"></div>
-      <strong>Entrando...</strong><span>Carregando informações</span>
-    </div>
-  </div>
+  <div id="loginLoading" class="login-loading login-skeleton" hidden><div class="skeleton-preview"><header><span class="sk sk-brand"></span><span class="sk sk-avatar"></span></header><section><span class="sk sk-eyebrow"></span><span class="sk sk-title"></span><span class="sk sk-subtitle"></span><span class="sk sk-hero"></span><span class="sk sk-section"></span><div class="sk-grid"><span class="sk sk-card"></span><span class="sk sk-card"></span><span class="sk sk-card"></span></div><span class="sk sk-section second"></span><span class="sk sk-row"></span><span class="sk sk-row"></span></section><p>Preparando seu espaço...</p></div></div>
 
   <script src="js/shared/monitoring-config.js?v=20260901-r43"></script>
   <script src="js/shared/monitoring.js?v=20260901-r43"></script>
