@@ -3,8 +3,10 @@ function renderManager(){
   app.innerHTML=header()+`<main class="page">${pages[state.managerPage]()}</main>`;navRoot.innerHTML=managerNav();if(typeof applyI18n==='function'){applyI18n(app);applyI18n(navRoot)}
 }
 function render(){renderManager()}
+function finishManagerStartup(){const startup=document.getElementById('startupLoading');if(startup)startup.hidden=true}
 async function bootManager(){
-  const session=await window.OleiroAuthGuard?.requireRole('manager');if(!session)return;
+  let session;try{session=await window.OleiroAuthGuard?.requireRole('manager')}catch(error){finishManagerStartup();throw error}
+  if(!session){finishManagerStartup();return;}
   state.role='manager';state.currentSession=session;state.managerPage='home';state.groupsLoaded=false;state.groupsLoading=false;state.groupsUnitId=null;state.groupUnitId=state.groupUnitId||'';state.sessions=[];state.managerTodaySessions=[];state.managerTodayLoaded=false;state.managerDashboardLoaded=false;state.pendingChangeRequests=[];state.candidates=[];state.scheduleFrom=null;state.scheduleTo=null;state.dashboardCounts={analysis:0,adjustments:0};state.dashboardArrivals=[];state.dashboardDepartures=[];state.candidateHasMore=false;state.candidateCursor=null;state.candidateLoading=false;
   const restored=restoreManagerBrowserCache();state.managerTodayLoading=!restored.schedule;state.managerDashboardLoading=!restored.dashboard;render();
   try{
@@ -22,6 +24,7 @@ async function bootManager(){
   state.managerTodayLoading=false;state.managerDashboardLoading=false;
   if(state.managerPage==='home')render();
   scheduleManagerBackgroundWarmup();
+  finishManagerStartup();
 }
 
 document.addEventListener('visibilitychange',()=>{
