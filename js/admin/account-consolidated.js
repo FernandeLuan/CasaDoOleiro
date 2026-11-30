@@ -9,16 +9,16 @@
   function installStyles(){
     if(document.getElementById('accountConsolidatedStyles'))return;
     const style=document.createElement('style');style.id='accountConsolidatedStyles';style.textContent=`
-      .planning-detail-page .admin-account-refactor.account-consolidated-r70{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
-      .planning-detail-page .account-overview-r70{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:18px;align-items:start}
+      .planning-detail-page .admin-account-refactor.account-consolidated-r70{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;width:100%!important;max-width:none!important;min-width:0!important}
+      .planning-detail-page .account-overview-r70{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;align-items:start;width:100%;min-width:0}
       .planning-detail-page .account-side-r70{display:grid;gap:14px;align-content:start}
-      .planning-detail-page .account-contact-card-r70{display:grid;gap:0!important;padding:0!important;overflow:hidden}
+      .planning-detail-page .account-contact-card-r70{display:block!important;width:100%!important;min-width:0!important;gap:0!important;padding:0!important;overflow:hidden}
       .planning-detail-page .account-contact-card-r70 .account-person-row{display:block!important;width:100%!important;padding:14px!important;margin:0!important;border:0!important;text-align:left!important}
       .planning-detail-page .account-contact-card-r70 .account-person-row+.account-person-row{border-top:1px solid var(--border)!important}
       .planning-detail-page .account-contact-card-r70 .account-person-row>.avatar,
       .planning-detail-page .account-emergency-card .avatar,
       .planning-detail-page .emergency-person-row>.avatar{display:none!important}
-      .planning-detail-page .account-contact-card-r70 .account-person-row>div:last-child{display:grid!important;width:100%!important;min-width:0;gap:3px;margin:0!important;padding:0!important;justify-items:start!important;text-align:left!important}
+      .planning-detail-page .account-contact-card-r70 .account-person-row>div:last-child{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;min-width:0!important;gap:3px;margin:0!important;padding:0!important;justify-items:start!important;text-align:left!important;overflow-wrap:anywhere;word-break:normal}
       .planning-detail-page .account-person-sections-r70{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.72fr);gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);width:100%;text-align:left}
       .planning-detail-page .account-person-section-r70{min-width:0;display:grid;gap:4px;align-content:start;justify-items:start;text-align:left}
       .planning-detail-page .account-person-section-head-r70{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px;width:100%;text-align:left}
@@ -36,7 +36,7 @@
       .account-unit-segment button{min-width:0;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}
       .account-unit-segment button.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 
-      @media(min-width:1024px){.planning-detail-page .account-overview-r70{width:100%;max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px}.planning-detail-page .account-overview-r70>*{min-width:0}.planning-detail-page .account-contact-card-r70{min-width:0}.planning-detail-page .account-contact-card-r70 .account-person-row{min-width:0;overflow-wrap:anywhere}.planning-detail-page .account-person-sections-r70{grid-template-columns:minmax(0,1fr) minmax(160px,.72fr)}}
+      @media(min-width:1024px){.planning-detail-page .admin-account-refactor.account-consolidated-r70{grid-template-columns:minmax(0,1fr)!important}.planning-detail-page .account-overview-r70{width:100%;max-width:none;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:16px}.planning-detail-page .account-overview-r70>*{min-width:0;width:100%}.planning-detail-page .account-contact-card-r70{min-width:0}.planning-detail-page .account-contact-card-r70 .account-person-row{min-width:0;overflow-wrap:anywhere}.planning-detail-page .account-person-sections-r70{grid-template-columns:minmax(0,1fr) minmax(160px,.72fr)}}
       @media(max-width:1050px){.planning-detail-page .account-overview-r70{grid-template-columns:1fr}.planning-detail-page .account-side-r70{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:720px){
         .planning-detail-page .account-person-sections-r70{grid-template-columns:1fr}
