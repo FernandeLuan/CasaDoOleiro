@@ -84,6 +84,34 @@
 .form-brand small{display:block;font-size:9px;letter-spacing:.14em;font-weight:700;color:#77857a;margin-bottom:3px}
 .form-brand strong{font:700 24px Manrope;color:#26382e;letter-spacing:-.04em}
 @media(max-width:760px){.language-control{margin:-4px 0 17px}.form-brand-mark{width:43px;height:43px}.form-brand strong{font-size:22px}}
+
+/* Seletor de idioma em bottom sheet nativo */
+.language-control{align-self:flex-end;margin:-2px 0 20px}
+.language-trigger{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #dce5db;border-radius:14px;background:#f0f4ee;color:#315b46;font-size:12px;font-weight:700;box-shadow:0 2px 5px #244b3b08}
+.language-globe{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#e1eadf;font-size:14px}
+.language-chevron{font-size:15px;color:#7a8b7d;margin-left:2px}
+.language-overlay{position:fixed;inset:0;z-index:1000;background:rgba(15,29,22,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.language-overlay.open{opacity:1;visibility:visible}
+.language-sheet{width:100%;max-width:560px;background:#fffefa;border-radius:30px 30px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px #10251a26;transform:translateY(28px);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.language-overlay.open .language-sheet{transform:translateY(0)}
+.sheet-grabber{width:38px;height:4px;border-radius:8px;background:#dce2da;margin:0 auto 21px}
+.sheet-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sheet-heading h2{font:700 23px Manrope;color:#26382e;margin:0;letter-spacing:-.03em}
+.sheet-heading p{font-size:13px;color:#7c887f;margin:6px 0 0}
+.sheet-close{width:48px;height:48px;border:0;border-radius:16px;background:#edf2eb;color:#25392e;font-size:28px;line-height:1}
+.language-options{display:grid;gap:12px}
+.language-option{width:100%;min-height:78px;display:flex;align-items:center;gap:16px;padding:13px 16px;border:1.5px solid #e3e8e2;border-radius:22px;background:#fff;color:#28382f;text-align:left;transition:background .16s,border-color .16s,transform .16s}
+.language-option:active{transform:scale(.99)}
+.language-code{width:52px;height:52px;border-radius:17px;background:#eef3ed;display:grid;place-items:center;font-size:15px;font-weight:800;color:#304b3a}
+.language-name{font-size:16px;font-weight:700;flex:1}
+.language-check{font-size:23px;color:#315f49;opacity:0}
+.language-option.selected{background:#e6efe7;border-color:#37694f;box-shadow:inset 0 0 0 1px #37694f12}
+.language-option.selected .language-code{background:#fff;color:#315f49}
+.language-option.selected .language-name{color:#315f49}
+.language-option.selected .language-check{opacity:1}
+body.language-open{overflow:hidden}
+@media(min-width:600px){.language-overlay{align-items:center;padding:24px}.language-sheet{border-radius:28px;padding:12px 26px 28px}.sheet-grabber{margin-top:5px}}
+@media(max-width:760px){.language-control{margin:-1px 0 18px}.language-sheet{padding-left:20px;padding-right:20px}}
 </style>
 <link rel="stylesheet" href="https://raw.githubusercontent.com/FernandeLuan/CasaDoOleiro/prototype/login-redesign/prototypes/login-redesign/experience.css">
 </head>
@@ -92,11 +120,22 @@
 <section id="login" class="screen"><div class="login-wrap"><aside class="story"><div class="brand"><span class="brand-symbol">🌱</span><span><b>Casa do Oleiro</b><small>VOLUNTARIADO</small></span></div><div class="story-copy"><div class="eyebrow" id="story-eyebrow">UMA COMUNIDADE QUE ACOLHE</div><h2 id="story-title">Cada gesto de cuidado transforma.</h2><p id="story-copy">Este é o seu espaço para viver e acompanhar o voluntariado na Casa do Oleiro — com organização, propósito e comunidade.</p></div><div class="illustration"><div class="halo"></div><span class="stem"></span><i class="leaf l1"></i><i class="leaf l2"></i><div class="pot"><span class="mascot-eyes"><i></i><i></i></span><span class="mascot-mouth"></span><span class="mascot-arm left"></span><span class="mascot-arm right"></span></div></div></aside>
 <div class="form-side">
 <div class="form-heading"><div class="form-brand"><span class="form-brand-mark">🌱</span><span><small>CASA DO OLEIRO</small><strong id="welcome-title">Bem-vindo</strong></span></div></div>
-<div class="language-control"><label for="language-select" id="language-label">Idioma</label><select id="language-select" aria-label="Selecionar idioma"><option value="pt">Português</option><option value="es">Español</option><option value="en">English</option></select></div>
+<div class="language-control"><button type="button" class="language-trigger" id="language-open" aria-haspopup="dialog" aria-controls="language-sheet"><span class="language-globe">文</span><span id="current-language">Português</span><span class="language-chevron">⌄</span></button></div>
 <p class="intro" id="login-intro">Entre para acompanhar sua jornada de voluntariado.</p><div class="social-login"><button class="social-btn" type="button" id="google-login"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.5l-3.2-2.5c-.9.6-2 1-3.5 1-2.7 0-5-1.8-5.8-4.2H2.9v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.8a6 6 0 0 1 0-3.7V7.5H2.9a10 10 0 0 0 0 8.9l3.3-2.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.7 9.7 0 0 0 12 2a10 10 0 0 0-9.1 5.5l3.3 2.6C7 7.7 9.3 5.9 12 5.9z"/></svg><span id="google-label">Continuar com Google</span></button></div><div class="separator"><span></span><span></span><span id="or-label">ou</span><span></span></div><button class="email-toggle" type="button" id="email-toggle"><span id="email-toggle-label">Continuar com e-mail</span></button><form id="form" class="email-form" hidden><div class="field"><label for="email" id="email-label">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seuemail@exemplo.com" required></div><div class="field"><label for="password" id="password-label">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required></div><div class="options"><label><input type="checkbox" checked> <span id="remember-label">Manter conectado</span></label><button class="link" type="button" id="forgot"><span id="forgot-label">Esqueci minha senha</span></button></div><button class="primary" type="submit"><span id="submit-label">Entrar →</span></button><div class="message" id="message" role="status"></div></form><p class="legal"><span id="legal-prefix">Ao continuar, você concorda com os</span> <a href="#" id="terms">Termos de uso</a> <span id="legal-join">e a</span> <a href="#" id="privacy">Política de privacidade</a>.</p></div></div></section>
 <section id="loading" class="screen"><div class="skeleton-page"><header class="skeleton-top"><span class="sk sk-logo"></span><span class="sk sk-avatar"></span></header><div class="skeleton-content"><span class="sk sk-eyebrow"></span><span class="sk sk-title"></span><span class="sk sk-subtitle"></span><div class="sk sk-hero"></div><div class="sk-section-title"></div><div class="sk-cards"><span class="sk sk-card"></span><span class="sk sk-card"></span><span class="sk sk-card"></span></div><div class="sk-section-title short"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div></div></div></section>
 <section id="dashboard" class="screen"><header class="topbar"><div class="topbrand"><span>🌱</span> Casa do Oleiro</div><div class="avatar">LU</div></header><div class="dashboard-content"><div class="welcome"><div><small>QUARTA-FEIRA · SEU PAINEL</small><h1>Olá, Luan!</h1><p>Que bom ter você por aqui. Veja o que está acontecendo.</p></div><div class="date-pill">✦　 Visão geral</div></div><div class="hero-card"><div><small>CASA DO OLEIRO · VOLUNTARIADO</small><h2>Cuidado que floresce<br>em comunidade.</h2><p>Um espaço para organizar e acompanhar cada etapa.</p></div><div class="hero-plant">🌿</div></div><div class="section-heading"><h3>Resumo da unidade</h3><span>Dados ilustrativos</span></div><div class="cards"><article class="info-card"><div class="info-icon">♧</div><strong>12</strong><p>Voluntários ativos</p></article><article class="info-card"><div class="info-icon">▤</div><strong>08</strong><p>Atividades planejadas</p></article><article class="info-card"><div class="info-icon">⌂</div><strong>03</strong><p>Projetos em andamento</p></article></div><div class="section-heading"><h3>Atalhos rápidos</h3><span>Acesse com facilidade</span></div><div class="task-list"><div class="task"><span class="task-icon">▤</span><div><strong>Planejamento</strong><small>Organize atividades e cronogramas</small></div><span class="task-status">Acessar →</span></div><div class="task"><span class="task-icon">♧</span><div><strong>Voluntários</strong><small>Consulte e acompanhe participantes</small></div><span class="task-status">Acessar →</span></div><div class="task"><span class="task-icon">⌂</span><div><strong>Projetos</strong><small>Acompanhe iniciativas da comunidade</small></div><span class="task-status">Acessar →</span></div></div></div><nav class="bottom-nav"><button class="nav-item active" data-tab="Início"><b>⌂</b>Início</button><button class="nav-item" data-tab="Atividades"><b>▤</b>Atividades</button><button class="nav-item" data-tab="Projetos"><b>♧</b>Projetos</button><button class="nav-item" data-tab="Perfil"><b>◉</b>Perfil</button></nav></section>
-<div id="toast"></div></main>
+<div id="toast"></div>
+<div class="language-overlay" id="language-overlay" aria-hidden="true">
+ <section class="language-sheet" id="language-sheet" role="dialog" aria-modal="true" aria-labelledby="language-title">
+  <div class="sheet-grabber"></div>
+  <div class="sheet-heading"><div><h2 id="language-title">Idioma</h2><p id="language-description">Escolha o idioma da interface.</p></div><button type="button" class="sheet-close" id="language-close" aria-label="Fechar">×</button></div>
+  <div class="language-options">
+   <button type="button" class="language-option" data-language="pt"><span class="language-code">PT</span><span class="language-name">Português</span><span class="language-check">✓</span></button>
+   <button type="button" class="language-option" data-language="en"><span class="language-code">EN</span><span class="language-name">English</span><span class="language-check">✓</span></button>
+   <button type="button" class="language-option" data-language="es"><span class="language-code">ES</span><span class="language-name">Español</span><span class="language-check">✓</span></button>
+  </div>
+ </section>
+</div></main>
 <script>
 const screens=['splash','login','loading','dashboard'];function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id))}
 setTimeout(()=>show('login'),1350);
@@ -118,7 +157,7 @@ en:{welcome:'Welcome',intro:'Sign in to follow your volunteer journey.',eyebrow:
 function setLanguage(lang){
  const t=translations[lang]||translations.pt;document.documentElement.lang=lang==='pt'?'pt-BR':lang;
  const put=(id,key)=>{const el=document.getElementById(id);if(el)el.textContent=t[key]};
- [['welcome-title','welcome'],['login-intro','intro'],['story-eyebrow','eyebrow'],['story-title','story'],['story-copy','storyCopy'],['language-label','language'],['google-label','google'],['or-label','or'],['email-toggle-label','emailToggle'],['email-label','email'],['password-label','password'],['remember-label','remember'],['forgot-label','forgot'],['submit-label','enter'],['legal-prefix','legal'],['terms','terms'],['legal-join','join'],['privacy','privacy']].forEach(([id,key])=>put(id,key));
+ [['welcome-title','welcome'],['login-intro','intro'],['story-eyebrow','eyebrow'],['story-title','story'],['story-copy','storyCopy'],['google-label','google'],['or-label','or'],['email-toggle-label','emailToggle'],['email-label','email'],['password-label','password'],['remember-label','remember'],['forgot-label','forgot'],['submit-label','enter'],['legal-prefix','legal'],['terms','terms'],['legal-join','join'],['privacy','privacy']].forEach(([id,key])=>put(id,key));
  const email=document.getElementById('email'),password=document.getElementById('password');email.placeholder=t.emailPlaceholder;password.placeholder=t.passwordPlaceholder;
  const toggle=document.getElementById('email-toggle');toggle.dataset.expanded=String(!document.getElementById('form').hidden);toggle.querySelector('span').textContent=document.getElementById('form').hidden?t.emailToggle:(lang==='pt'?'Ocultar acesso por e-mail':lang==='es'?'Ocultar acceso por correo':'Hide email sign-in');
  const splash=document.querySelector('.splash-inner p');if(splash)splash.textContent=t.splash;
@@ -134,6 +173,20 @@ function setLanguage(lang){
  localStorage.setItem('cdo-language',lang);
 }
 function detectLanguage(){const saved=localStorage.getItem('cdo-language');if(saved)return saved;const candidates=[...(navigator.languages||[]),navigator.language||''];for(const value of candidates){const code=value.toLowerCase().split('-')[0];if(['pt','es','en'].includes(code))return code}return 'pt'}
-const languageSelect=document.getElementById('language-select');const initialLanguage=detectLanguage();languageSelect.value=initialLanguage;setLanguage(initialLanguage);languageSelect.addEventListener('change',e=>setLanguage(e.target.value));
+const languageNames={pt:'Português',en:'English',es:'Español'};
+function refreshLanguageSheet(lang){
+ document.getElementById('current-language').textContent=languageNames[lang];
+ document.querySelectorAll('.language-option').forEach(btn=>{const active=btn.dataset.language===lang;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',String(active))});
+ const t=translations[lang];document.getElementById('language-title').textContent=t.language;
+ document.getElementById('language-description').textContent=lang==='pt'?'Escolha o idioma da interface.':lang==='es'?'Elige el idioma de la interfaz.':'Choose your interface language.';
+}
+function openLanguageSheet(){const o=document.getElementById('language-overlay');o.classList.add('open');o.setAttribute('aria-hidden','false');document.body.classList.add('language-open');document.getElementById('language-close').focus()}
+function closeLanguageSheet(){const o=document.getElementById('language-overlay');o.classList.remove('open');o.setAttribute('aria-hidden','true');document.body.classList.remove('language-open');document.getElementById('language-open').focus()}
+const initialLanguage=detectLanguage();setLanguage(initialLanguage);refreshLanguageSheet(initialLanguage);
+document.getElementById('language-open').addEventListener('click',openLanguageSheet);
+document.getElementById('language-close').addEventListener('click',closeLanguageSheet);
+document.getElementById('language-overlay').addEventListener('click',e=>{if(e.target.id==='language-overlay')closeLanguageSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('language-overlay').classList.contains('open'))closeLanguageSheet()});
+document.querySelectorAll('.language-option').forEach(btn=>btn.addEventListener('click',()=>{const lang=btn.dataset.language;setLanguage(lang);refreshLanguageSheet(lang);closeLanguageSheet()}));
 
 </script></body></html>
