@@ -129,10 +129,11 @@
           ${sidebarItem(state.managerPage==='planning','fa-calendar-check','Planejamento',"navigateManager('planning')")}
           ${sidebarItem(state.managerPage==='projects','fa-seedling','Projetos',"navigateManager('projects')")}
           ${sidebarItem(menuActive,'fa-bars','Menu',"navigateManager('menu')")}
+          ${sidebarItem(false,'fa-gear','Configurações',"openMyAccount()")}
         </nav>
         <div class="admin-sidebar-spacer-r62"></div>
         <div class="admin-sidebar-tools-r62">${sidebarItem(false,'fa-language',typeof currentLanguageCode==='function'?`Idioma · ${currentLanguageCode()}`:'Idioma · PT','openLanguageModal()')}${sidebarItem(false,state.theme==='dark'?'fa-sun':'fa-moon',state.theme==='dark'?'Tema claro':'Tema escuro','toggleTheme()')}</div>
-        <div class="admin-sidebar-account-r62">${sidebarItem(false,'fa-user','Minha conta','openMyAccount()')}${sidebarItem(false,'fa-right-from-bracket','Sair','logout()')}</div>
+        <div class="admin-sidebar-account-r62">${sidebarItem(false,'fa-right-from-bracket','Sair','logout()')}</div>
       </aside>`;
     }
 
