@@ -327,9 +327,13 @@ service cloud.firestore {
           'lastLoginAt', 'firstPortalAccessAt', 'updatedAt'
         ])
         && (
-          !('firstPortalAccessAt' in request.resource.data)
+          (
+            !('firstPortalAccessAt' in request.resource.data)
+            && !('firstPortalAccessAt' in resource.data)
+          )
           || (
-            ('firstPortalAccessAt' in resource.data)
+            ('firstPortalAccessAt' in request.resource.data)
+            && ('firstPortalAccessAt' in resource.data)
             && request.resource.data.firstPortalAccessAt == resource.data.firstPortalAccessAt
           )
           || (
