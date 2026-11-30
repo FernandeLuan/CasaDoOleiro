@@ -99,11 +99,11 @@
         sidebarButton(state.managerPage==='home','fa-house','Início',"navigateManager('home')"),
         sidebarButton(state.managerPage==='volunteer','fa-users','Voluntariado',"navigateManager('volunteer')"),
         sidebarButton(state.managerPage==='planning','fa-calendar-check','Planejamento',"navigateManager('planning')"),
-        sidebarButton(state.managerPage==='projects','fa-seedling','Projetos',"navigateManager('projects')"),
-        sidebarButton(false,'fa-gear','Configurações',"openMyAccount()")
+        sidebarButton(state.managerPage==='projects','fa-seedling','Projetos',"navigateManager('projects')")
       ].join('');
     }
-    document.querySelector('.admin-sidebar-tools-r62')?.remove();
+    const tools=document.querySelector('.admin-sidebar-tools-r62');
+    if(tools){const session=state.currentSession||{};tools.innerHTML=`<div class="admin-sidebar-session"><strong>${esc(session.email||'Administrador')}</strong><small>Perfil administrador</small></div>${sidebarButton(false,'fa-language',typeof currentLanguageCode==='function'?`Idioma · ${currentLanguageCode()}`:'Idioma · PT','openLanguageModal()')}${sidebarButton(false,state.theme==='dark'?'fa-sun':'fa-moon',state.theme==='dark'?'Tema claro':'Tema escuro','toggleTheme()')}`;}
     const account=document.querySelector('.admin-sidebar-account-r62');
     if(account){
       account.innerHTML=sidebarButton(false,'fa-right-from-bracket','Sair','confirmAdminLogout()');
@@ -179,10 +179,7 @@
     setTimeout(()=>{if(typeof window.openMyAccount==='function')window.openMyAccount()},0);
   };
 
-  window.openMyAccount=function(){
-    const session=state.currentSession||{},dark=state.theme==='dark';
-    openModal('Minha conta','',`<div class="admin-account-card admin-account-card-refined"><div class="admin-account-row"><span class="admin-account-icon"><i class="fa-regular fa-envelope"></i></span><div><small>Email</small><strong>${esc(session.email||'—')}</strong></div></div><div class="admin-account-row"><span class="admin-account-icon"><i class="fa-solid fa-user-shield"></i></span><div><small>Perfil</small><strong>Administrador</strong></div></div><div class="admin-account-appearance"><div class="admin-account-appearance-head"><small>Aparência</small><strong>Tema do painel</strong></div><div class="admin-theme-switch" role="group" aria-label="Tema do painel"><button class="${!dark?'active':''}" type="button" aria-pressed="${!dark?'true':'false'}" onclick="setAdminTheme('light')"><i class="fa-solid fa-sun"></i>Claro</button><button class="${dark?'active':''}" type="button" aria-pressed="${dark?'true':'false'}" onclick="setAdminTheme('dark')"><i class="fa-solid fa-moon"></i>Escuro</button></div></div><div class="admin-account-signout"><button class="btn btn-outline btn-block" type="button" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Sair</button></div></div>`);
-  };
+  window.openMyAccount=function(){openLanguageModal()};
 
   installStyles();
 
