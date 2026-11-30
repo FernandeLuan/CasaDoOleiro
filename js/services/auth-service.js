@@ -28,7 +28,7 @@ try{if(new URLSearchParams(window.location.search).get('emulator')==='1')session
     if(!userSnapshot.exists()){await auth.signOut(context.auth);const error=new Error('Este acesso ainda não foi liberado pela Casa do Oleiro.');error.code='oleiro/not-released';throw error}
     let access=userSnapshot.data();if(access.active!==true){await auth.signOut(context.auth);throw inactiveAccessError()}
     const role=normalizeRole(access.role);if(role!=='manager'&&role!=='volunteer'){await auth.signOut(context.auth);throw inactiveAccessError()}access=await recordSuccessfulLogin(context,user,access,{trackFirstAccess:role==='volunteer'});if(role==='manager'){access=await ensureKnownManagerName(context,user,access);return {role,mode:null,uid:user.uid,email:user.email||null,user:access}}if(role!=='volunteer'){await auth.signOut(context.auth);throw inactiveAccessError()}
-    access=await markFirstPortalAccess(context,user,access);
+    
     const [application,profile]=await Promise.all([activeApplication(context,user.uid),volunteerProfile(context,user.uid)]);if(!application){await auth.signOut(context.auth);throw inactiveAccessError()}
     const mode=application.status==='approved'?'approved':'candidate';return {role:'volunteer',mode,uid:user.uid,email:user.email||null,user:access,profile,application};
   }
