@@ -317,6 +317,28 @@ service cloud.firestore {
         ]);
     }
 
+    function participantMarksLastLogin(uid) {
+      return signedIn()
+        && request.auth.uid == uid
+        && resource.data.active == true
+        && request.resource.data.lastLoginAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'lastLoginAt', 'firstPortalAccessAt', 'updatedAt'
+        ])
+        && (
+          !('firstPortalAccessAt' in request.resource.data)
+          || (
+            ('firstPortalAccessAt' in resource.data)
+            && request.resource.data.firstPortalAccessAt == resource.data.firstPortalAccessAt
+          )
+          || (
+            (!('firstPortalAccessAt' in resource.data) || resource.data.firstPortalAccessAt == null)
+            && request.resource.data.firstPortalAccessAt == request.time
+          )
+        );
+    }
+
     function participantUpdatesEmergencyContact(uid) {
       return activeUser()
         && request.auth.uid == uid
@@ -540,7 +562,7 @@ service cloud.firestore {
         || (isActivityAssistant() && ('unitIds' in resource.data) && ('unitIds' in currentUser()) && resource.data.unitIds.hasAny(currentUser().unitIds));
       allow create: if managerCanCreateUser(request.resource.data);
       allow delete: if isAdmin() || (isCoordinator() && resource.data.role == 'volunteer' && managerCanManageUser(uid));
-      allow update: if isAdmin() || coordinatorUpdatesUser(uid) || participantMarksFirstAccess(uid);
+      allow update: if isAdmin() || coordinatorUpdatesUser(uid) || participantMarksFirstAccess(uid) || participantMarksLastLogin(uid);
     }
 
     match /units/{unitId} {
