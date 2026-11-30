@@ -10,7 +10,8 @@ test('assistant stays unit-scoped without candidate approval lifecycle rights', 
   expect(rules).not.toContain('assistantMayManageApplication');
   expect(rules).toContain('assistantMayRequestApplicationAdjustment');
   expect(rules).not.toContain('assistantMayManageVolunteerUser');
-  expect(rules).toContain("allow update: if isAdmin() || coordinatorUpdatesUser(uid) || participantMarksFirstAccess(uid);");
+  expect(rules).toContain("allow update: if isAdmin() || coordinatorUpdatesUser(uid) || participantMarksFirstAccess(uid) || participantMarksLastLogin(uid);");
+  expect(rules).toContain("function participantMarksLastLogin(uid)");
   expect(rules).toContain('resource.data.unitIds.hasAny(currentUser().unitIds)');
   expect(rules).toContain('isActivityAssistant() && assistantHasUnit(resource.data.unitId)');
   expect(ui).toContain('assistantUnitLabel');
