@@ -2,7 +2,19 @@
 (function refinementsR19Admin(){
   function safe(value){return encodeURIComponent(String(value??''))}
   function httpUrl(value){try{const url=new URL(String(value||'').trim());return ['http:','https:'].includes(url.protocol)?url.toString():''}catch{return ''}}
-  function whatsappPhone(value){const raw=String(value||'').trim();if(!raw)return null;const explicitInternational=raw.startsWith('+')||raw.startsWith('00');if(!explicitInternational)return null;const digits=raw.replace(/\D/g,'').replace(/^00/,'');if(digits.length<8||digits.length>15)return null;const display=raw.startsWith('00')?'+'+digits:raw;return {digits,display}}
+  function whatsappPhone(value){
+    const raw=String(value||'').trim();if(!raw)return null;
+    const explicitInternational=raw.startsWith('+')||raw.startsWith('00');
+    let digits=raw.replace(/\D/g,'').replace(/^00/,'');
+    if(!explicitInternational){
+      if(/^\d{10,11}$/.test(digits))digits='55'+digits;
+      else if(/^55\d{10,11}$/.test(digits))digits=digits;
+      else return null;
+    }
+    if(digits.length<8||digits.length>15)return null;
+    const display=raw.startsWith('00')?'+'+digits:raw;
+    return {digits,display}
+  }
   function genderLabel(value){return value==='female'?'Feminino':value==='male'?'Masculino':'Não informado'}
   function participantGender(p,index){const genders=Array.isArray(p?.participantGenders)?p.participantGenders:[];return genders[index]||(index===0?p?.gender:'')||''}
   if(!document.getElementById('accountWhatsappLinkStyles')){const style=document.createElement('style');style.id='accountWhatsappLinkStyles';style.textContent='.account-whatsapp-pill-r74{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:7px;width:max-content;max-width:100%;margin:4px 0 0;padding:5px 8px;border:1px solid #25D366;border-radius:10px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.62rem;font-weight:700;text-decoration:none;white-space:nowrap}.account-whatsapp-pill-r74 i{font-size:.88rem}.account-whatsapp-pill-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px}.account-person-main-r74{display:grid!important;justify-items:start;gap:3px}.account-phone-pill-row-r74{display:grid;justify-items:start;gap:2px}';document.head.appendChild(style)}
@@ -77,7 +89,7 @@
         if(!detail.querySelector('.account-person-gender')){const gender=participantGender(p,index);detail.insertAdjacentHTML('beforeend',`<div class="account-person-gender"><span>Gênero: ${escapeHtml(genderLabel(gender))}</span><button class="account-inline-edit" type="button" onclick="openVolunteerGenderEditor('${safe(p.id)}',${index})">Editar</button></div>`)}
         {
           const phones=Array.isArray(p.participantPhones)&&p.participantPhones.length?p.participantPhones:String(p.phone||'').split('/').map(v=>v.trim()).filter(Boolean);
-          const rawPhone=String(phones[index]||'').replace(/\\D/g,''),phoneNode=[...detail.querySelectorAll('span')].find(node=>{const rendered=String(node.textContent||'').replace(/\\D/g,'');return rendered&&(rendered===rawPhone||(rawPhone.length>=8&&rendered.endsWith(rawPhone))||(rendered.length>=8&&rawPhone.endsWith(rendered)))}),phone=whatsappPhone(phoneNode?.textContent||phones[index]);
+          const rawPhone=String(phones[index]||'').replace(/\D/g,''),phoneNode=[...detail.querySelectorAll('span')].find(node=>{const rendered=String(node.textContent||'').replace(/\D/g,'');return rendered&&(rendered===rawPhone||(rawPhone.length>=8&&rendered.endsWith(rawPhone))||(rendered.length>=8&&rawPhone.endsWith(rendered)))}),phone=whatsappPhone(phoneNode?.textContent||phones[index]);
           if(phoneNode&&phone){phoneNode.outerHTML=`<span class="account-phone-pill-row-r74"><a class="account-whatsapp-pill-r74" href="https://wa.me/${phone.digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.querySelector('strong')?.textContent||'voluntário')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>${escapeHtml(phone.display)}</span></a></span>`;detail.classList.add('account-person-main-r74')}
           detail.querySelector('.account-whatsapp-link')?.remove();
           detail.querySelector('.account-phone-inline-r71')?.classList.remove('account-phone-inline-r71');
