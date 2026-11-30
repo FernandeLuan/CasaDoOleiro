@@ -100,13 +100,13 @@
         sidebarButton(state.managerPage==='volunteer','fa-users','Voluntariado',"navigateManager('volunteer')"),
         sidebarButton(state.managerPage==='planning','fa-calendar-check','Planejamento',"navigateManager('planning')"),
         sidebarButton(state.managerPage==='projects','fa-seedling','Projetos',"navigateManager('projects')"),
-        
+        sidebarButton(false,'fa-gear','Configurações',"openMyAccount()")
       ].join('');
     }
     document.querySelector('.admin-sidebar-tools-r62')?.remove();
     const account=document.querySelector('.admin-sidebar-account-r62');
     if(account){
-      account.innerHTML=sidebarButton(false,'fa-gear','Configurações','openMyAccount()')+sidebarButton(false,'fa-right-from-bracket','Sair','confirmAdminLogout()');
+      account.innerHTML=sidebarButton(false,'fa-right-from-bracket','Sair','confirmAdminLogout()');
     }
   }
 
