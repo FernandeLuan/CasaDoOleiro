@@ -319,3 +319,21 @@ test('volunteer release details show the actual deployment timestamp and keep th
   assert.ok(portal.includes("hour:'2-digit'"));
   assert.ok(!portal.includes('Última atualização:</strong>'));
 });
+
+
+test('successful logins record lastLoginAt for volunteers and managers and expose it in admin views', async () => {
+  const auth = await read('../js/services/auth-service.js');
+  const rules = await read('../firestore.rules');
+  const account = await read('../js/admin/candidate-detail-data.js');
+  const access = await read('../js/admin/access-management.js');
+  const admins = await read('../js/admin/admin-settings-center.js');
+  assert.match(auth, /async function recordSuccessfulLogin\([\s\S]*lastLoginAt:firestore\.serverTimestamp\(\)/);
+  assert.match(auth, /recordSuccessfulLogin\(context,user,access,\{trackFirstAccess:role==='volunteer'\}\)/);
+  assert.match(auth, /iosSafari[\s\S]*auth\.setPersistence\(context\.auth,auth\.browserLocalPersistence\)[\s\S]*auth\.signInWithRedirect\(context\.auth,provider\)/);
+  assert.match(rules, /function participantMarksLastLogin\(uid\)[\s\S]*'lastLoginAt'[\s\S]*request\.time/);
+  assert.match(rules, /participantMarksLastLogin\(uid\)/);
+  assert.match(account, /Último acesso:/);
+  assert.doesNotMatch(account, /Primeiro acesso realizado/);
+  assert.match(access, /Último acesso:/);
+  assert.match(admins, /last\.toLocaleString\('pt-BR'/);
+});
