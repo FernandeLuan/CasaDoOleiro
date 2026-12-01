@@ -58,5 +58,7 @@ test('installed app language choices expand upward without changing browser dire
   assert.ok(styles.includes('html.oleiro-standalone-app .login-language-control.is-open .login-language-options'));
   assert.ok(styles.includes('height:124px'));
   assert.ok(styles.includes('transform:translateY(10px)'));
+  assert.ok(styles.includes('position:absolute;'));
+  assert.ok(styles.includes('bottom:calc(100% + 5px)'));
   assert.ok(styles.includes('transform:translateX(10px)'));
 });
