@@ -35,7 +35,7 @@ function installPageTransitionStyles(){
     ::view-transition-old(root){animation:oleiroPageOut 120ms ease both}
     ::view-transition-new(root){animation:oleiroPageIn 260ms cubic-bezier(.2,.7,.2,1) both}
     @keyframes oleiroPageOut{to{opacity:0;transform:scale(.995)}}
-    @keyframes oleiroPageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes oleiroPageIn{from{opacity:0;transform:scale(.995)}to{opacity:1;transform:scale(1)}}
     @media(prefers-reduced-motion:reduce){.oleiro-page-leave,.oleiro-page-enter,::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important;transform:none!important}}
   `;
   document.head.appendChild(style);
