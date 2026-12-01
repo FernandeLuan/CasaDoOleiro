@@ -206,4 +206,37 @@
     window.addEventListener('scroll',()=>closeCandidatePlanningActions(),{capture:true,passive:true});
     window.addEventListener('resize',()=>closeCandidatePlanningActions(),{passive:true});
   }
+
+  /* Fallback de renderização: algumas telas do Portal reconstroem a agenda por
+     caminhos que não passam pelos wrappers acima. Observe o DOM real para que
+     candidato e voluntário aprovado recebam a mesma composição semanal. */
+  function enhanceRenderedPlanning(){
+    if(!candidateMode())return;
+    const root=document.querySelector('#app')||document.body;
+    root.querySelectorAll('.volunteer-plan-days:not(.candidate-plan-weeks)').forEach(list=>{
+      const editable=!!list.querySelector(':scope > .day-block > button.btn-block');
+      const template=document.createElement('template');
+      template.innerHTML=decorateAgenda(list.outerHTML,editable);
+      const replacement=template.content.firstElementChild;
+      if(replacement?.classList.contains('candidate-plan-weeks'))list.replaceWith(replacement);
+    });
+    root.querySelectorAll('.activity-card').forEach(actionMenuFromExistingButtons);
+  }
+
+  if(!window.__portalPlanningDomObserverInstalled&&typeof MutationObserver==='function'){
+    window.__portalPlanningDomObserverInstalled=true;
+    let queued=false;
+    const scheduleEnhancement=()=>{
+      if(queued)return;
+      queued=true;
+      queueMicrotask(()=>{
+        queued=false;
+        enhanceRenderedPlanning();
+      });
+    };
+    const observer=new MutationObserver(scheduleEnhancement);
+    observer.observe(document.documentElement,{childList:true,subtree:true});
+    scheduleEnhancement();
+  }
+
 })();

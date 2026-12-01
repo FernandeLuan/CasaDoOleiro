@@ -122,3 +122,11 @@ test('weekly layout and action controls do not depend on a candidate-only outer 
   assert.ok(styles.includes('.portal-shell .candidate-session-actions{display:none!important}'));
   assert.ok(styles.includes('.portal-shell .candidate-session-desktop-tools{'));
 });
+
+  
+test('rendered Portal agenda is enhanced even when a render path bypasses global wrappers', async () => {
+  const source = await readFile(new URL('../js/portal/desktop-planning-enhancements.js', import.meta.url), 'utf8');
+  assert.ok(source.includes('new MutationObserver(scheduleEnhancement)'));
+  assert.ok(source.includes("root.querySelectorAll('.volunteer-plan-days:not(.candidate-plan-weeks)')"));
+  assert.ok(source.includes("root.querySelectorAll('.activity-card').forEach(actionMenuFromExistingButtons)"));
+});
