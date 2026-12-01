@@ -137,7 +137,7 @@ function volunteerPlan(){
       const statusLabel=status==='submitted'?t('portal.profile.analysis'):status==='adjustments'?t('portal.profile.adjustments'):status==='rejected'?'':t('portal.profile.preparing');
       const statusBadge=statusLabel?`<span class="candidate-plan-status-badge ${status==='submitted'?'is-submitted':status==='adjustments'?'is-adjustments':'is-draft'}">${escapeHtml(statusLabel)}</span>`:'';
       const overview=`<article class="card candidate-plan-overview">
-        <div class="candidate-plan-overview-head"><span class="eyebrow">${escapeHtml(t('portal.plan.summary'))}</span>${statusBadge}</div>
+        <div class="candidate-plan-overview-head"><span class="eyebrow">${escapeHtml(t('portal.plan.summary'))}</span></div>
         <div class="candidate-plan-metrics">
           <div><strong>${acts.length}</strong><span>${escapeHtml(t('portal.home.activitiesCount',{count:acts.length}))}</span></div>
           <div><strong>${(state.sessions||[]).length}</strong><span>${escapeHtml(t('portal.home.sessionsCount',{count:(state.sessions||[]).length}))}</span></div>
@@ -151,7 +151,7 @@ function volunteerPlan(){
           ${statusBadge}
         </header>
         <div class="candidate-plan-desktop-grid">
-          <main class="candidate-plan-desktop-main"><div class="candidate-plan-content">${planContent}</div></main>
+          <div class="candidate-plan-desktop-main"><div class="candidate-plan-content">${planContent}</div></div>
           <aside class="candidate-plan-desktop-sidebar">${overview}${shareBar}</aside>
         </div>
       </section>`;
