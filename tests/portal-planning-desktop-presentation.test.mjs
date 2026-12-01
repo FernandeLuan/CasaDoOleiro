@@ -55,6 +55,8 @@ test('Portal agenda follows Admin weekly composition: two week columns, with ful
   assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
   assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-week-days{display:grid;gap:9px'));
   assert.ok(styles.includes('@media(max-width:1050px)'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-week:only-child{'));
+  assert.ok(styles.includes('grid-column:1/-1;'));
   assert.ok(!styles.includes('candidate-day-activity-grid'));
 });
 
