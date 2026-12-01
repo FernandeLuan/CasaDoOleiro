@@ -59,3 +59,10 @@ test('all mobile screens expand language choices upward while desktop expands le
   assert.ok(styles.includes('transform:translateX(10px)'));
   assert.ok(styles.includes('.login-language-control.is-open .login-language-options'));
 });
+
+
+test('mobile language menu does not programmatically focus an option before the first selection tap', () => {
+  assert.ok(i18n.includes("opening && !window.matchMedia?.('(max-width: 760px)').matches"));
+  assert.ok(styles.includes('touch-action:manipulation'));
+  assert.ok(styles.includes('-webkit-tap-highlight-color:transparent'));
+});
