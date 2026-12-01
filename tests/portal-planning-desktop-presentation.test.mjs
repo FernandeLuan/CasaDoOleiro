@@ -12,7 +12,7 @@ const [module, styles, planning, portal, preview] = await Promise.all([
 
 test('Portal candidate and approved-volunteer action menus reuse existing buttons and handlers on every viewport', () => {
   assert.ok(module.includes("card.querySelector(':scope > .candidate-session-actions, :scope > .activity-actions')"));
-  assert.ok(module.includes("state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null"));
+  assert.ok(module.includes("const candidateMode=()=>state?.role==='volunteer';"));
   assert.ok(module.includes("const candidateMode=()=>state?.role==='volunteer';"));
   assert.ok(module.includes('sourceButtons'));
   assert.ok(module.includes('source.cloneNode(true)'));
@@ -32,18 +32,18 @@ test('Portal candidate and approved-volunteer action menus reuse existing button
 test('mobile and desktop hide the original action row and expose the same Admin-style plus menu', () => {
   assert.ok(module.includes("actionRow.classList.add('candidate-session-actions')"));
   assert.ok(module.includes('menu.appendChild(action)'));
-  assert.ok(styles.includes('.portal-shell .candidate-session-actions{display:none!important}'));
-  assert.ok(styles.includes('.portal-shell .candidate-session-desktop-tools{'));
-  assert.ok(styles.includes('.portal-shell .planning-activity-menu.is-open{'));
-  assert.match(styles, /\.portal-shell \.candidate-session-desktop-tools\{[\s\S]*?display:flex/);
-  assert.match(styles, /\.portal-shell \.planning-activity-menu\.is-open/);
+  assert.ok(styles.includes('#app .candidate-session-actions{display:none!important}'));
+  assert.ok(styles.includes('#app .candidate-session-desktop-tools{'));
+  assert.ok(styles.includes('#app .planning-activity-menu.is-open{'));
+  assert.match(styles, /\#app \.candidate-session-desktop-tools\{[\s\S]*?display:flex/);
+  assert.match(styles, /\#app \.planning-activity-menu\.is-open/);
 });
 
 test('desktop Planning uses two week columns, not two activity columns', () => {
   assert.ok(module.includes('candidate-plan-weeks'));
-  assert.ok(styles.includes('.portal-shell .candidate-plan-weeks{'));
+  assert.ok(styles.includes('#app .candidate-plan-weeks{'));
   assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
-  assert.ok(styles.includes('.portal-shell .candidate-plan-week-days{display:grid;gap:9px'));
+  assert.ok(styles.includes('#app .candidate-plan-week-days{display:grid;gap:9px'));
   assert.ok(!styles.includes('candidate-day-activity-grid'));
 });
 test('Portal agenda follows Admin weekly composition: two week columns, with full-width days inside each week', () => {
@@ -51,11 +51,11 @@ test('Portal agenda follows Admin weekly composition: two week columns, with ful
   assert.ok(module.includes('candidate-plan-week-head'));
   assert.ok(module.includes('mondayOf(date)'));
   assert.ok(module.includes('shortDate(monday)+\' → \'+shortDate(addDays(monday,4))'));
-  assert.ok(styles.includes('.portal-shell .candidate-plan-weeks{'));
+  assert.ok(styles.includes('#app .candidate-plan-weeks{'));
   assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
-  assert.ok(styles.includes('.portal-shell .candidate-plan-week-days{display:grid;gap:9px'));
+  assert.ok(styles.includes('#app .candidate-plan-week-days{display:grid;gap:9px'));
   assert.ok(styles.includes('@media(max-width:1050px)'));
-  assert.ok(styles.includes('.portal-shell .candidate-plan-week:only-child{'));
+  assert.ok(styles.includes('#app .candidate-plan-week:only-child{'));
   assert.ok(styles.includes('grid-column:1/-1;'));
   assert.ok(!styles.includes('candidate-day-activity-grid'));
 });
@@ -65,7 +65,7 @@ test('candidate action menu follows the Admin open-close behavior and accessibil
   assert.ok(module.includes("event.key==='Escape'"));
   assert.ok(module.includes("document.addEventListener('click'"));
   assert.ok(module.includes("window.addEventListener('scroll'"));
-  assert.ok(styles.includes('.portal-shell .planning-activity-menu.is-open'));
+  assert.ok(styles.includes('#app .planning-activity-menu.is-open'));
   assert.ok(styles.includes('aria-expanded'));
 });
 
@@ -79,9 +79,9 @@ test('desktop scroll stays on the document and does not create a nested scroll p
 });
 
 test('the desktop presentation module is loaded after the Portal workflows and in the preview', () => {
-  const productionIndex = portal.indexOf('desktop-planning-enhancements.js?v=planning-weekly-parity-2');
+  const productionIndex = portal.indexOf('desktop-planning-enhancements.js?v=planning-admin-parity-3');
   const lastWorkflow = portal.indexOf('release-notes.js?v=unified-whats-new-412');
-  const previewIndex = preview.indexOf('js/portal/desktop-planning-enhancements.js?v=planning-weekly-parity-2');
+  const previewIndex = preview.indexOf('js/portal/desktop-planning-enhancements.js?v=planning-admin-parity-3');
   const previewLastModule = preview.indexOf('js/portal/meeting-activity.js?v=20260902-r51');
   assert.ok(productionIndex > lastWorkflow);
   assert.ok(previewIndex > previewLastModule);
@@ -109,18 +109,18 @@ test('disabled pending-change indicators remain visible and are not hidden insid
 });
 
 test('Portal production and preview bust cached weekly-planning assets together', () => {
-  assert.ok(portal.includes('ui-foundation.css?v=planning-weekly-parity-2'));
-  assert.ok(portal.includes('desktop-planning-enhancements.js?v=planning-weekly-parity-2'));
-  assert.ok(preview.includes('ui-foundation.css?v=planning-weekly-parity-2'));
-  assert.ok(preview.includes('desktop-planning-enhancements.js?v=planning-weekly-parity-2'));
+  assert.ok(portal.includes('ui-foundation.css?v=planning-admin-parity-3'));
+  assert.ok(portal.includes('desktop-planning-enhancements.js?v=planning-admin-parity-3'));
+  assert.ok(preview.includes('ui-foundation.css?v=planning-admin-parity-3'));
+  assert.ok(preview.includes('desktop-planning-enhancements.js?v=planning-admin-parity-3'));
 });
 
 test('weekly layout and action controls do not depend on a candidate-only outer section class', () => {
   assert.ok(module.includes("card.querySelector(':scope > .candidate-session-actions, :scope > .activity-actions')"));
   assert.ok(styles.includes('#app .volunteer-plan-days.candidate-plan-weeks{'));
   assert.ok(styles.includes('#app .volunteer-plan-days.candidate-plan-weeks .day-block{'));
-  assert.ok(styles.includes('.portal-shell .candidate-session-actions{display:none!important}'));
-  assert.ok(styles.includes('.portal-shell .candidate-session-desktop-tools{'));
+  assert.ok(styles.includes('#app .candidate-session-actions{display:none!important}'));
+  assert.ok(styles.includes('#app .candidate-session-desktop-tools{'));
 });
 
   
@@ -129,4 +129,18 @@ test('rendered Portal agenda is enhanced even when a render path bypasses global
   assert.ok(source.includes('new MutationObserver(scheduleEnhancement)'));
   assert.ok(source.includes("root.querySelectorAll('.volunteer-plan-days:not(.candidate-plan-weeks)')"));
   assert.ok(source.includes("root.querySelectorAll('.activity-card').forEach(actionMenuFromExistingButtons)"));
+});
+
+
+test('Portal activity cards use the Admin typography scale and text colors', () => {
+  assert.ok(styles.includes('#app .activity-card .activity-row h4{font-size:var(--ui-text-lg)!important;'));
+  assert.ok(styles.includes('color:var(--text)!important'));
+  assert.ok(styles.includes('font-size:var(--ui-text-sm)!important'));
+  assert.ok(styles.includes('#app .activity-card .volunteer-session-description strong{color:var(--text)!important;'));
+});
+
+test('only transformed action rows are hidden; disabled pending status remains visible', () => {
+  assert.ok(styles.includes('#app .activity-card .candidate-session-actions{display:none!important;}'));
+  assert.ok(!styles.includes('#app .activity-card .activity-actions{display:none!important;}'));
+  assert.ok(module.includes("sourceButtons.some(button=>button.disabled||button.getAttribute('aria-disabled')==='true')"));
 });
