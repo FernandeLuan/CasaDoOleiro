@@ -117,3 +117,14 @@ test('desktop Home uses the same 12px spacing rhythm as mobile', () => {
   assert.match(styles, /\.volunteer-home-desktop \.volunteer-home-stay \.grid-2\s*\{[^}]*gap:12px;/s);
   assert.match(styles, /\.volunteer-home-desktop-primary,\s*\.volunteer-home-desktop-secondary\{gap:12px\}/s);
 });
+
+
+test('candidate planning section does not render the redundant View button in either layout', () => {
+  const match = home.match(/const planSection=([^;]+);/);
+  assert.ok(match, 'candidate planning section must exist');
+  assert.ok(match[1].includes('Seu planejamento'));
+  assert.ok(match[1].includes('Status do planejamento'));
+  assert.ok(!match[1].includes('>Ver</button>'));
+  assert.ok(!match[1].includes("navigateVolunteer('plan')"));
+  assert.ok(home.includes("navigateVolunteer('plan')"), 'planning remains accessible through its main navigation');
+});
