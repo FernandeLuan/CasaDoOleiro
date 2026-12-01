@@ -62,7 +62,9 @@ test('desktop scroll stays on the document and does not create a nested scroll p
   assert.ok(preview.includes('overflow-y:auto!important'));
   assert.ok(preview.includes('overscroll-behavior-y:auto!important'));
   assert.ok(preview.includes('touch-action:pan-y!important'));
-  assert.ok(preview.includes('.planning-preview-main,#app.portal-shell,#planningPreview{height:auto!important;max-height:none!important;overflow:visible!important}'));
+  assert.ok(preview.includes('.planning-preview-main{height:calc(100dvh - 61px);min-height:0;overflow:hidden}'));
+  assert.ok(preview.includes('overflow-y:auto!important'));
+  assert.ok(preview.includes('scrollbar-gutter:stable'));
 });
 
 test('the desktop presentation module is loaded after the Portal workflows and in the preview', () => {
