@@ -186,7 +186,14 @@
     function closeModal(){}
     function render(){
       var root=document.getElementById('planningPreview');
-      if(root&&typeof volunteerPlan==='function')root.innerHTML=volunteerPlan();
+      if(!root)return;
+      try{
+        if(typeof volunteerPlan!=='function')throw new Error('Módulo de planejamento não carregado.');
+        root.innerHTML=volunteerPlan();
+      }catch(error){
+        console.error('Erro ao renderizar prévia do planejamento:',error);
+        root.innerHTML='<div class="notice danger" role="alert"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Não foi possível carregar o planejamento.</strong><br>'+escapeHtml(error?.message||'Erro inesperado.')+'</div></div>';
+      }
     }
     function showPlanningPreviewAction(label){
       var toast=document.getElementById('planningPreviewToast');
