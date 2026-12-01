@@ -200,3 +200,46 @@
     padding:14px!important;
   }
 }
+
+
+/* Final shared card rhythm for both candidate and approved mobile home. */
+.volunteer-home-mobile .volunteer-home-stay .grid-2{
+  gap:12px;
+}
+.volunteer-home-mobile .volunteer-home-stay .grid-2>.card{
+  min-width:0;
+  min-height:112px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-sizing:border-box;
+  padding:16px;
+  border-radius:24px;
+}
+.volunteer-home-mobile .home-unit-support-link{
+  min-height:112px;
+  height:112px;
+  box-sizing:border-box;
+  padding:16px!important;
+  border-radius:24px;
+  align-self:stretch;
+}
+.volunteer-home-mobile .home-unit-support-link .home-unit-link-copy strong{
+  font-size:.82rem;
+}
+.volunteer-home-mobile .home-unit-support-link .home-unit-link-copy>span{
+  font-size:.72rem;
+}
+.volunteer-home-mobile .volunteer-home-stay{
+  margin:0!important;
+}
+.volunteer-home-mobile{
+  gap:18px;
+}
+@media(min-width:761px) and (max-width:1023px){
+  .volunteer-home-mobile .volunteer-home-stay .grid-2>.card,
+  .volunteer-home-mobile .home-unit-support-link{
+    min-height:112px;
+    height:112px;
+  }
+}
