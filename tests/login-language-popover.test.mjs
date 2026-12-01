@@ -50,3 +50,13 @@ test('login language options animate from the trigger side and remain compact on
   assert.ok(styles.includes('@media(max-width:760px)'));
   assert.ok(styles.includes('prefers-reduced-motion:reduce'));
 });
+
+test('installed app language choices expand upward without changing browser direction', () => {
+  assert.ok(i18n.includes("window.matchMedia?.('(display-mode: standalone)').matches===true"));
+  assert.ok(i18n.includes('window.navigator.standalone===true'));
+  assert.ok(i18n.includes("classList.add('oleiro-standalone-app')"));
+  assert.ok(styles.includes('html.oleiro-standalone-app .login-language-control.is-open .login-language-options'));
+  assert.ok(styles.includes('height:124px'));
+  assert.ok(styles.includes('transform:translateY(10px)'));
+  assert.ok(styles.includes('transform:translateX(10px)'));
+});
