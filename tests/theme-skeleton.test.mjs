@@ -22,7 +22,7 @@ test('admin and portal load the shared theme and skeleton components', () => {
     const html = read(path);
     assert.match(html, /theme-preference\.js/);
     assert.match(html, /skeleton\.js/);
-    assert.match(html, /loading\\.css\\?v=full-startup-skeleton-1/);
+    assert.match(html, /loading\.css\?v=full-startup-skeleton-1/);
   }
 });
 
