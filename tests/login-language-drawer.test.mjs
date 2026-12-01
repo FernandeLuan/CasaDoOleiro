@@ -28,18 +28,22 @@ test('login welcome and sign-in actions have English and Spanish translations', 
   assert.ok(login.includes('Continuar con Google'));
 });
 
-test('language selector is an accessible dialog with Escape and focus handling', () => {
-  assert.ok(entry.includes('aria-haspopup="dialog"'));
-  assert.ok(entry.includes('aria-expanded="false"'));
-  assert.ok(i18n.includes('aria-modal="true"'));
-  assert.ok(i18n.includes("event.key==='Escape'"));
-  assert.ok(i18n.includes('oleiroLanguageFocusTarget'));
-  assert.ok(i18n.includes("document.body.classList.add('language-open')"));
+test('login language choices expand horizontally to the left of the trigger', () => {
+  assert.ok(entry.includes('class="login-language-control"'));
+  assert.ok(entry.includes('id="loginLanguageOptions"'));
+  assert.ok(entry.includes('onclick="openLanguageModal(this)"'));
+  for (const lang of ['pt', 'en', 'es']) assert.ok(entry.includes(`data-language="${lang}"`));
+  assert.ok(i18n.includes("trigger?.closest?.('.login-language-control')"));
+  assert.ok(i18n.includes('setLoginLanguageOptionsOpen'));
+  assert.ok(i18n.includes("document.addEventListener('click'"));
+  assert.ok(i18n.includes("event.key!=='Escape'"));
+  assert.ok(!i18n.includes("document.body.classList.add('language-open')"));
 });
 
-test('language options slide in from the left on desktop and mobile', () => {
-  assert.ok(styles.includes('transform:translate3d(-102%,0,0)'));
-  assert.ok(styles.includes('.language-overlay.is-open .language-sheet'));
-  assert.ok(styles.includes('@media(max-width:520px)'));
+test('login language options animate from the trigger side and remain compact on mobile', () => {
+  assert.ok(styles.includes('.login-language-control.is-open .login-language-options'));
+  assert.ok(styles.includes('width:132px'));
+  assert.ok(styles.includes('transform:translateX(10px)'));
+  assert.ok(styles.includes('@media(max-width:760px)'));
   assert.ok(styles.includes('prefers-reduced-motion:reduce'));
 });
