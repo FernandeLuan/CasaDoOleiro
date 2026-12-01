@@ -3,6 +3,7 @@
   if(typeof OLEIRO_TRANSLATIONS==='undefined')return;
   Object.assign(OLEIRO_TRANSLATIONS.en,{
     'Acesso à Casa do Oleiro':'Access to Casa do Oleiro',
+    'Voluntariado com propósito':'Volunteering with purpose',
     'SEU ESPAÇO NA CASA':'YOUR PLACE AT THE HOUSE',
     'Servir começa com cuidado.':'Serving starts with care.',
     'Planejamento, estadia e rotina em um único lugar.':'Planning, stay and routine in one place.',
@@ -32,6 +33,7 @@
   });
   Object.assign(OLEIRO_TRANSLATIONS.es,{
     'Acesso à Casa do Oleiro':'Acceso a Casa do Oleiro',
+    'Voluntariado com propósito':'Voluntariado con propósito',
     'SEU ESPAÇO NA CASA':'TU ESPACIO EN LA CASA',
     'Servir começa com cuidado.':'Servir empieza con cuidado.',
     'Planejamento, estadia e rotina em um único lugar.':'Planificación, estadía y rutina en un solo lugar.',
@@ -58,6 +60,36 @@
     'Autenticação indisponível. Atualize a página e tente novamente.':'La autenticación no está disponible. Actualiza la página e inténtalo de nuevo.',
     'Sessão inválida.':'Sesión inválida.',
     'Não foi possível entrar.':'No fue posible ingresar.'
+  });
+  Object.assign(OLEIRO_TRANSLATIONS.en,{
+    'Entre com sua conta autorizada para continuar.':'Sign in with your authorized account to continue.',
+    'Continuar com Google':'Continue with Google',
+    'Continuar com e-mail':'Continue with email',
+    'ou':'or',
+    'Preparando seu espaço...':'Getting your space ready...',
+    'Conectando ao Google...':'Connecting to Google...',
+    'Ocultar acesso por e-mail':'Hide email sign-in',
+    'Fechar opções de idioma':'Close language options',
+    'Vincular Google com senha':'Link Google with password',
+    'Autenticação Google indisponível. Atualize a página e tente novamente.':'Google sign-in is unavailable. Refresh the page and try again.',
+    'Não foi possível validar seu acesso.':'We could not verify your access.',
+    'Não foi possível concluir o acesso.':'Unable to complete sign-in.',
+    'Não foi possível entrar com Google.':'Unable to sign in with Google.'
+  });
+  Object.assign(OLEIRO_TRANSLATIONS.es,{
+    'Entre com sua conta autorizada para continuar.':'Inicia sesión con tu cuenta autorizada para continuar.',
+    'Continuar com Google':'Continuar con Google',
+    'Continuar com e-mail':'Continuar con correo electrónico',
+    'ou':'o',
+    'Preparando seu espaço...':'Preparando tu espacio...',
+    'Conectando ao Google...':'Conectando con Google...',
+    'Ocultar acesso por e-mail':'Ocultar acceso por correo electrónico',
+    'Fechar opções de idioma':'Cerrar opciones de idioma',
+    'Vincular Google com senha':'Vincular Google con contraseña',
+    'Autenticação Google indisponível. Atualize a página e tente novamente.':'El inicio de sesión con Google no está disponible. Actualiza la página e inténtalo de nuevo.',
+    'Não foi possível validar seu acesso.':'No pudimos verificar tu acceso.',
+    'Não foi possível concluir o acesso.':'No fue posible completar el inicio de sesión.',
+    'Não foi possível entrar com Google.':'No fue posible iniciar sesión con Google.'
   });
 })();
 
@@ -273,15 +305,17 @@ function showLoginMessage(text){const el=document.getElementById('loginMessage')
 })();
 
 function prepareGoogleLinkFallback(email){
+  const tr=value=>typeof translateText==='function'?translateText(value):value;
   const form=document.getElementById('emailLoginForm'),toggle=document.getElementById('emailLoginToggle'),input=document.getElementById('email');
   if(form)form.hidden=false;
-  if(toggle){toggle.setAttribute('aria-expanded','true');toggle.textContent='Vincular Google com senha'}
+  if(toggle){toggle.setAttribute('aria-expanded','true');toggle.textContent=tr('Vincular Google com senha')}
   if(input&&email){input.value=email;input.readOnly=true}
   document.getElementById('password')?.focus({preventScroll:true});
 }
 
 /* Login Google e expansão do acesso por e-mail. */
 (function googleFirstLogin(){
+  const tr=value=>typeof translateText==='function'?translateText(value):value;
   const googleButton=document.getElementById('googleLoginButton');
   const emailToggle=document.getElementById('emailLoginToggle');
   const emailForm=document.getElementById('emailLoginForm');
@@ -291,14 +325,14 @@ function prepareGoogleLinkFallback(email){
       const opening=emailForm.hidden;
       emailForm.hidden=!opening;
       emailToggle.setAttribute('aria-expanded',String(opening));
-      emailToggle.textContent=opening?'Ocultar acesso por e-mail':'Continuar com e-mail';
+      emailToggle.textContent=tr(opening?'Ocultar acesso por e-mail':'Continuar com e-mail');
       if(opening)document.getElementById('email')?.focus({preventScroll:true});
     });
   }
   window.handleGoogleLogin=async function(){
     if(!window.OleiroAuth||typeof window.OleiroAuth.signInWithGoogle!=='function')
       return showLoginMessage('Autenticação Google indisponível. Atualize a página e tente novamente.',{error:true});
-    if(googleButton){googleButton.disabled=true;googleButton.classList.add('is-loading');googleButton.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i><span>Conectando ao Google...</span>'}
+    if(googleButton){googleButton.disabled=true;googleButton.classList.add('is-loading');googleButton.innerHTML=`<i class="fa-solid fa-circle-notch fa-spin"></i><span>${tr('Conectando ao Google...')}</span>`}
     try{
       const session=await window.OleiroAuth.signInWithGoogle();
       if(session?.redirecting)return;
@@ -310,7 +344,7 @@ function prepareGoogleLinkFallback(email){
     }finally{
       if(googleButton&&!loginTransitionTimer){
         googleButton.disabled=false;googleButton.classList.remove('is-loading');
-        googleButton.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.39 37.93 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.91 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com Google</span>';
+        googleButton.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.39 37.93 46.98 31.8 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.91 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>${tr('Continuar com Google')}</span>`;
       }
     }
   };

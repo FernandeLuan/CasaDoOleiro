@@ -19,11 +19,11 @@
   <link rel="stylesheet" href="css/theme.css?v=20260904-login-clay2">
   <link rel="stylesheet" href="css/base.css?v=20260904-login-clay2">
   <link rel="stylesheet" href="css/components.css?v=20260904-login-clay2">
-  <link rel="stylesheet" href="css/i18n.css?v=20260904-login-clay2">
+  <link rel="stylesheet" href="css/i18n.css?v=mobile-first-tap-4">
   <link rel="stylesheet" href="css/login-foundation.css?v=canonical">
   <link rel="stylesheet" href="css/login-workflow.css?v=canonical">
   <link rel="stylesheet" href="css/login.css?v=google-login-2">
-  <link rel="stylesheet" href="css/login-mobile.css?v=google-login-2">
+  <link rel="stylesheet" href="css/login-mobile.css?v=language-center-3">
 <link rel="stylesheet" href="css/form-editing-compat.css?v=ios-editing-1"></head>
 <body data-root="index.html">
   <div id="loginSplash" class="login-splash" aria-label="Casa do Oleiro"><div class="login-splash-inner"><span class="login-splash-mark"><i class="fa-solid fa-seedling"></i></span><strong>Casa do Oleiro</strong><small>Voluntariado com propósito</small><span class="login-splash-dots"><i></i><i></i><i></i></span></div></div>
@@ -63,9 +63,16 @@
       </aside>
 
       <section class="login-card">
-        <button class="login-language-trigger" type="button" onclick="openLanguageModal()" aria-label="Idioma">
-          <i class="fa-solid fa-language"></i><span class="current-language-code">PT</span>
-        </button>
+        <div class="login-language-control">
+          <div id="loginLanguageOptions" class="login-language-options" role="group" aria-label="Idioma">
+            <button class="login-language-option" type="button" data-language="pt" aria-label="Português" aria-pressed="false" title="Português" onclick="setLanguage('pt')">PT</button>
+            <button class="login-language-option" type="button" data-language="en" aria-label="English" aria-pressed="false" title="English" onclick="setLanguage('en')">EN</button>
+            <button class="login-language-option" type="button" data-language="es" aria-label="Español" aria-pressed="false" title="Español" onclick="setLanguage('es')">ES</button>
+          </div>
+          <button class="login-language-trigger" type="button" onpointerdown="if(event.pointerType==='touch'){event.preventDefault();openLanguageModal(this)}" onclick="if(event.pointerType!=='touch')openLanguageModal(this)" aria-label="Idioma" aria-haspopup="true" aria-expanded="false" aria-controls="loginLanguageOptions">
+            <i class="fa-solid fa-language" aria-hidden="true"></i><span class="current-language-code">PT</span>
+          </button>
+        </div>
 
         <div class="login-card-brand">
           <span class="login-card-mark"><i class="fa-solid fa-seedling"></i></span>
@@ -118,13 +125,13 @@
 
   <script src="js/shared/monitoring-config.js?v=20260901-r43"></script>
   <script src="js/shared/monitoring.js?v=20260901-r43"></script>
-  <script src="js/shared/i18n.js?v=20260904-login-clay2"></script>
+  <script src="js/shared/i18n.js?v=login-language-display-mode-1"></script>
   <script src="js/shared/i18n-keyed.js?v=canonical"></script>
   <script src="js/shared/i18n-extensions.js?v=20260904-login-clay2"></script>
   <script src="js/shared/i18n-onboarding.js?v=20260904-login-clay2"></script>
   <script src="js/firebase/firebase-config.js?v=20260904-login-clay2"></script>
   <script src="js/firebase/firebase-client.js?v=auth-deadline-1"></script>
   <script src="js/services/auth-service.js?v=last-login-refresh-3"></script>
-  <script src="js/login.js?v=ios-login-submit-1"></script>
+  <script src="js/login.js?v=login-i18n-2"></script>
 </body>
 </html>

@@ -170,3 +170,32 @@
   .separator{margin:13px 0!important}
   .login-trust{color:#929b92!important}
 }
+
+
+/* Keep the mobile language trigger centered under its vertical options. */
+@media(max-width:760px){
+  .login-language-control{
+    display:block!important;
+    width:52px!important;
+    min-width:52px!important;
+  }
+  .login-language-control .login-language-trigger,
+  .login-language-control.is-open .login-language-trigger{
+    position:relative!important;
+    top:auto!important;
+    right:auto!important;
+    display:flex!important;
+    width:38px!important;
+    min-width:38px!important;
+    max-width:38px!important;
+    height:38px!important;
+    min-height:38px!important;
+    margin:0 auto!important;
+    padding:0!important;
+    flex:0 0 38px!important;
+    box-sizing:border-box!important;
+  }
+  .login-language-control .login-language-options{
+    right:6px!important;
+  }
+}

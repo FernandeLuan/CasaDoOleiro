@@ -115,6 +115,131 @@ function translateText(value,lang=currentLanguage()){
 function shouldSkipI18nNode(node){const parent=node.parentElement;return !parent||['SCRIPT','STYLE','NOSCRIPT','TEXTAREA'].includes(parent.tagName)||parent.closest('[data-no-i18n]')}
 function applyI18n(root=document.body){if(!root)return;const lang=currentLanguage();document.documentElement.lang=OLEIRO_LANGUAGES[lang].html;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{if(!shouldSkipI18nNode(node))node.nodeValue=translateText(node.nodeValue,lang)});root.querySelectorAll?.('[placeholder],[aria-label],[title]').forEach(el=>{['placeholder','aria-label','title'].forEach(attr=>{if(el.hasAttribute(attr))el.setAttribute(attr,translateText(el.getAttribute(attr),lang))})});document.querySelectorAll('.current-language-code').forEach(el=>el.textContent=currentLanguageCode());const path=location.pathname;if(path.includes('/admin'))document.title=lang==='pt'?'Gestão • Casa do Oleiro':lang==='en'?'Management • Casa do Oleiro':'Gestión • Casa do Oleiro';else if(path.includes('/portal'))document.title=lang==='pt'?'Voluntariado • Casa do Oleiro':lang==='en'?'Volunteering • Casa do Oleiro':'Voluntariado • Casa do Oleiro'}
 function setLanguage(lang){const next=normalizeOleiroLanguage(lang)||'pt';oleiroLanguage=next;localStorage.setItem('oleiro-language',next);if(typeof state!=='undefined')state.language=next;closeLanguageModal();if(typeof render==='function')render();else applyI18n(document.body)}
-function openLanguageModal(){closeLanguageModal();const lang=currentLanguage();const title=translateText('Idioma',lang);const subtitle=translateText('Escolha o idioma da interface.',lang);const layer=document.createElement('div');layer.id='oleiroLanguageLayer';layer.className='language-overlay';layer.innerHTML=`<div class="language-sheet" role="dialog" aria-modal="true" aria-label="${title}"><div class="language-head"><div><strong>${title}</strong><span>${subtitle}</span></div><button class="language-close" type="button" onclick="closeLanguageModal()" aria-label="${translateText('Fechar',lang)}"><i class="fa-solid fa-xmark"></i></button></div><div class="language-options">${Object.entries(OLEIRO_LANGUAGES).map(([id,meta])=>`<button type="button" class="language-option ${id===lang?'active':''}" onclick="setLanguage('${id}')"><span class="language-code">${meta.code}</span><span>${meta.label}</span>${id===lang?'<i class="fa-solid fa-check"></i>':''}</button>`).join('')}</div></div>`;layer.addEventListener('click',e=>{if(e.target===layer)closeLanguageModal()});document.body.appendChild(layer)}
-function closeLanguageModal(){document.getElementById('oleiroLanguageLayer')?.remove()}
-document.addEventListener('DOMContentLoaded',()=>applyI18n(document.body));
+function isOleiroStandaloneApp(){
+  return window.matchMedia?.('(display-mode: standalone)').matches===true
+    || window.navigator.standalone===true;
+}
+if(isOleiroStandaloneApp())document.documentElement.classList.add('oleiro-standalone-app');
+
+let oleiroLanguageFocusTarget=null;
+
+function syncLoginLanguageOptions(){
+  const control=document.querySelector('.login-language-control');
+  if(!control)return;
+  const active=currentLanguage();
+  control.querySelectorAll('[data-language]').forEach(button=>{
+    const selected=button.dataset.language===active;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  });
+  const code=control.querySelector('.current-language-code');
+  if(code)code.textContent=currentLanguageCode();
+}
+
+function setLoginLanguageOptionsOpen(control,open,restoreFocus=false){
+  if(!control)return;
+  const trigger=control.querySelector('.login-language-trigger');
+  control.classList.toggle('is-open',open);
+  if(trigger){
+    trigger.setAttribute('aria-expanded',String(open));
+    if(open){
+      trigger.setAttribute('aria-label',translateText('Fechar opções de idioma'));
+      trigger.innerHTML='<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+    }else{
+      trigger.setAttribute('aria-label',translateText('Idioma'));
+      trigger.innerHTML='<i class="fa-solid fa-language" aria-hidden="true"></i><span class="current-language-code">'+currentLanguageCode()+'</span>';
+      syncLoginLanguageOptions();
+      if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+  }
+}
+
+function openLanguageModal(trigger=null){
+  const loginControl=trigger?.closest?.('.login-language-control');
+  if(loginControl){
+    const opening=!loginControl.classList.contains('is-open');
+    document.querySelectorAll('.login-language-control.is-open').forEach(control=>{
+      if(control!==loginControl)setLoginLanguageOptionsOpen(control,false);
+    });
+    setLoginLanguageOptionsOpen(loginControl,opening);
+    if(opening && !window.matchMedia?.('(max-width: 760px)').matches){
+      requestAnimationFrame(()=>{
+        const selected=loginControl.querySelector('[data-language="'+currentLanguage()+'"]');
+        selected?.focus({preventScroll:true});
+      });
+    }
+    return;
+  }
+  openSharedLanguageDrawer();
+}
+
+function closeLoginLanguageOptions(restoreFocus=false){
+  const control=document.querySelector('.login-language-control.is-open');
+  if(control)setLoginLanguageOptionsOpen(control,false,restoreFocus);
+}
+
+document.addEventListener('click',event=>{
+  const control=document.querySelector('.login-language-control.is-open');
+  if(control&&!control.contains(event.target))setLoginLanguageOptionsOpen(control,false);
+});
+
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  const control=document.querySelector('.login-language-control.is-open');
+  if(control){event.preventDefault();setLoginLanguageOptionsOpen(control,false,true);return}
+});
+
+function openSharedLanguageDrawer(){
+  const existing=document.getElementById('oleiroLanguageLayer');
+  if(existing&&!existing.classList.contains('is-closing'))return;
+  if(existing)existing.remove();
+  const lang=currentLanguage();
+  const title=translateText('Idioma',lang);
+  const subtitle=translateText('Escolha o idioma da interface.',lang);
+  const layer=document.createElement('div');
+  layer.id='oleiroLanguageLayer';
+  layer.className='language-overlay';
+  layer.innerHTML=`<aside class="language-sheet" role="dialog" aria-modal="true" aria-labelledby="oleiroLanguageTitle" aria-describedby="oleiroLanguageDescription" tabindex="-1">
+    <div class="language-head">
+      <div><strong id="oleiroLanguageTitle">${title}</strong><span id="oleiroLanguageDescription">${subtitle}</span></div>
+      <button class="language-close" type="button" onclick="closeLanguageModal()" aria-label="${translateText('Fechar',lang)}"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="language-options" aria-label="${title}">
+      ${Object.entries(OLEIRO_LANGUAGES).map(([id,meta])=>`<button type="button" class="language-option ${id===lang?'active':''}" aria-pressed="${id===lang?'true':'false'}" onclick="setLanguage('${id}')"><span class="language-code">${meta.code}</span><span>${meta.label}</span>${id===lang?'<i class="fa-solid fa-check" aria-hidden="true"></i>':''}</button>`).join('')}
+    </div>
+  </aside>`;
+  oleiroLanguageFocusTarget=document.activeElement;
+  layer.addEventListener('click',event=>{if(event.target===layer)closeLanguageModal()});
+  layer.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();closeLanguageModal();return}
+    if(event.key!=='Tab')return;
+    const controls=[...layer.querySelectorAll('button:not(:disabled)')];
+    if(!controls.length)return;
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  });
+  document.body.classList.add('language-open');
+  document.querySelector('.login-language-trigger')?.setAttribute('aria-expanded','true');
+  document.body.appendChild(layer);
+  requestAnimationFrame(()=>{
+    layer.classList.add('is-open');
+    const selected=layer.querySelector('.language-option.active')||layer.querySelector('.language-close');
+    selected?.focus({preventScroll:true});
+  });
+}
+
+function closeLanguageModal(){
+  const layer=document.getElementById('oleiroLanguageLayer');
+  if(!layer)return;
+  layer.classList.remove('is-open');
+  layer.classList.add('is-closing');
+  layer.setAttribute('aria-hidden','true');
+  layer.inert=true;
+  document.body.classList.remove('language-open');
+  const restore=oleiroLanguageFocusTarget;
+  oleiroLanguageFocusTarget=null;
+  if(restore?.isConnected)restore.focus({preventScroll:true});
+  window.setTimeout(()=>{if(layer.isConnected)layer.remove()},280);
+}
+document.addEventListener('DOMContentLoaded',()=>{applyI18n(document.body);syncLoginLanguageOptions()});
