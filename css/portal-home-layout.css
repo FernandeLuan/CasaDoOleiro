@@ -66,122 +66,35 @@
 
 
 
-/* Shared card dimensions for candidate and approved volunteer home. */
-.volunteer-home-mobile{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-.volunteer-home-mobile>.section,
-.volunteer-home-mobile>.hero{
-  margin:0!important;
-}
+/* Keep the mobile Home on a consistent vertical rhythm. */
+.volunteer-home-mobile{display:flex;flex-direction:column;gap:18px}
+.volunteer-home-mobile>.section,.volunteer-home-mobile>.hero{margin:0!important}
 
-/* Arrival, departure and WhatsApp support use the same card geometry. */
-.volunteer-home-layout .volunteer-home-stay .grid-2{
-  gap:12px;
-}
-.volunteer-home-layout .volunteer-home-stay .grid-2>.card,
+/* Reuse the original production WhatsApp card proportions and typography. */
 .volunteer-home-layout .home-unit-support-link{
-  height:112px;
-  min-height:112px;
-  max-height:112px;
-  min-width:0;
-  box-sizing:border-box;
-  padding:16px!important;
-  border-radius:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  margin:0!important;overflow:hidden;text-decoration:none;
 }
-
-.volunteer-home-layout .volunteer-home-stay .grid-2>.card{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  overflow:hidden;
+.volunteer-home-layout .home-unit-support-link .home-unit-copy{
+  display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;
 }
-
-.volunteer-home-layout .home-unit-support-link{
-  display:grid;
-  grid-template-columns:44px minmax(0,1fr) 14px;
-  align-items:center;
-  align-self:stretch;
-  gap:10px;
-  width:100%;
-  max-width:100%;
-  overflow:hidden;
-  text-decoration:none;
-}
-
 .volunteer-home-layout .home-unit-support-link .home-unit-icon{
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  min-width:44px;
-  flex:none;
-  border-radius:12px;
-  background:var(--primary-soft);
-  color:var(--primary);
-  font-size:1.05rem;
+  width:36px;height:36px;min-width:36px;flex:0 0 36px;
+  border-radius:11px;background:var(--primary-soft);color:var(--primary);
+  display:grid!important;place-items:center!important;line-height:1;font-size:1rem;
 }
-
 .volunteer-home-layout .home-unit-support-link .home-unit-link-copy{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  min-width:0;
-  max-width:100%;
-  overflow-wrap:anywhere;
+  display:block;flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere;
 }
-
 .volunteer-home-layout .home-unit-support-link .home-unit-link-copy strong{
-  display:block;
-  min-width:0;
-  font-size:.85rem;
-  line-height:1.4;
-  font-weight:700;
-  white-space:normal;
-  overflow-wrap:anywhere;
+  display:block;margin:1px 0;min-width:0;font-size:.73rem;line-height:1.3;
+  font-weight:700;overflow-wrap:anywhere;
 }
-
 .volunteer-home-layout .home-unit-support-link .home-unit-link-copy>span{
-  display:block;
-  min-width:0;
-  font-size:.62rem;
-  line-height:1.45;
-  color:var(--muted);
-  white-space:normal;
-  overflow-wrap:anywhere;
+  display:block;min-width:0;color:var(--muted);font-size:.58rem;
+  line-height:1.35;overflow-wrap:anywhere;
 }
-
 .volunteer-home-layout .home-unit-support-link .home-unit-chevron{
-  justify-self:end;
-  align-self:center;
-  margin:0;
-  color:var(--muted);
-  font-size:.68rem;
-}
-
-@media(min-width:1024px){
-  .volunteer-home-desktop .volunteer-home-stay .grid-2{
-    gap:12px;
-  }
-  .volunteer-home-desktop .volunteer-home-stay .grid-2>.card,
-  .volunteer-home-desktop .home-unit-support-link{
-    height:112px;
-    min-height:112px;
-    max-height:112px;
-  }
-}
-
-@media(max-width:760px){
-  .volunteer-home-layout .home-unit-support-link{
-    grid-template-columns:44px minmax(0,1fr) 14px;
-    gap:10px;
-  }
-  .volunteer-home-layout .home-unit-support-link .home-unit-link-copy strong{
-    font-size:.85rem;
-  }
-  .volunteer-home-layout .home-unit-support-link .home-unit-link-copy>span{
-    font-size:.62rem;
-  }
+  flex:0 0 auto;margin-left:10px;font-size:.68rem;color:var(--muted);
 }
