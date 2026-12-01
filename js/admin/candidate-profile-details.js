@@ -17,7 +17,7 @@
     let node;
     while((node=walker.nextNode())){
       const raw=String(node.nodeValue||''),display=raw.trim();
-      if(!/^\\+\\d[\\d\\s().-]{6,}\\d$/.test(display))continue;
+      if(!/^\+\d[\d\s().-]{6,}\d$/.test(display))continue;
       const digits=display.replace(/\\D/g,'');
       if(digits.length<8||digits.length>15)continue;
       const parent=node.parentElement;
