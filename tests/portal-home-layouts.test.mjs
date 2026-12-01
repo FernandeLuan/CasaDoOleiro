@@ -108,3 +108,12 @@ test('the Home keeps equal section gaps while the WhatsApp card retains natural 
   assert.ok(!styles.includes('max-height:112px'));
   assert.ok(!styles.includes('grid-template-columns:44px minmax(0,1fr) 14px'));
 });
+
+
+test('desktop Home uses the same 12px spacing rhythm as mobile', () => {
+  assert.match(styles, /\.volunteer-home-desktop-top\s*\{[^}]*gap:12px;[^}]*margin-bottom:12px;/s);
+  assert.match(styles, /\.volunteer-home-desktop-columns\s*\{[^}]*gap:12px;/s);
+  assert.match(styles, /\.volunteer-home-desktop-primary,\s*\.volunteer-home-desktop-secondary\s*\{[^}]*gap:12px;/s);
+  assert.match(styles, /\.volunteer-home-desktop \.volunteer-home-stay \.grid-2\s*\{[^}]*gap:12px;/s);
+  assert.match(styles, /\.volunteer-home-desktop-primary,\s*\.volunteer-home-desktop-secondary\{gap:12px\}/s);
+});
