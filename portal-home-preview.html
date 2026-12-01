@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <meta name="theme-color" content="#315f48">
+  <title>Prévia visual — Home do voluntário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/portal-home-layout.css">
+  <style>
+    body{margin:0;background:var(--bg,#f5f4ef);font-family:var(--font-body,'Poppins',sans-serif)}
+    .home-preview-toolbar{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+    .home-preview-heading{min-width:0}
+    .home-preview-heading strong{display:block;font-size:.76rem;color:var(--text)}
+    .home-preview-heading small{display:block;margin-top:2px;font-size:.58rem;color:var(--muted)}
+    .home-preview-mode{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+    .home-preview-mode button{min-height:36px;border:1px solid var(--border);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--text);font:600 .61rem var(--font-body,'Poppins',sans-serif)}
+    .home-preview-mode button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+    .home-preview-shell{max-width:840px;margin:0 auto;min-height:calc(100vh - 62px)}
+    .home-preview-shell>.page{margin:0;padding:20px 16px 40px;max-width:none}
+    .home-preview-sidebar{display:none}
+    .home-preview-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:10px 14px;border-radius:12px;background:#26372d;color:white;font-size:.68rem;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .18s ease}
+    .home-preview-toast.is-visible{opacity:1}
+    @media(min-width:1024px){
+      body{height:100dvh;overflow:hidden}
+      .home-preview-shell{display:grid;grid-template-columns:216px minmax(0,1fr);max-width:none;height:calc(100dvh - 61px);min-height:0;margin:0}
+      .home-preview-sidebar{display:flex;flex-direction:column;gap:7px;padding:20px 14px;background:var(--surface);border-right:1px solid var(--border)}
+      .home-preview-sidebar-brand{display:flex;align-items:center;gap:10px;padding:8px 6px 18px;margin-bottom:8px;border-bottom:1px solid var(--border);font-size:.78rem;font-weight:700}
+      .home-preview-sidebar-brand i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--primary);color:white}
+      .home-preview-sidebar-item{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 11px;border-radius:12px;color:var(--muted);font-size:.67rem;font-weight:600}
+      .home-preview-sidebar-item.active{background:var(--primary);color:white}
+      .home-preview-shell>.page{height:100%;min-height:0;overflow:auto;margin:0;padding:22px clamp(18px,2vw,30px) 42px;max-width:none}
+    }
+    @media(max-width:520px){
+      .home-preview-toolbar{align-items:flex-start;flex-direction:column;gap:9px;padding:11px 14px}
+      .home-preview-mode{width:100%}
+      .home-preview-mode button{flex:1}
+      .home-preview-shell>.page{padding:14px 14px 32px}
+    }
+  </style>
+</head>
+<body>
+  <header class="home-preview-toolbar">
+    <div class="home-preview-heading">
+      <strong>Prévia visual — Home do voluntário</strong>
+      <small>Dados fictícios · Sem Firebase · Não altera contas reais</small>
+    </div>
+    <div class="home-preview-mode" role="group" aria-label="Tipo de perfil de demonstração">
+      <button type="button" id="demoCandidate" aria-pressed="true" onclick="setDemoMode('candidate')">Candidato</button>
+      <button type="button" id="demoApproved" aria-pressed="false" onclick="setDemoMode('approved')">Voluntário aprovado</button>
+    </div>
+  </header>
+
+  <div class="home-preview-shell">
+    <aside class="home-preview-sidebar" aria-label="Navegação de demonstração">
+      <div class="home-preview-sidebar-brand"><i class="fa-solid fa-seedling"></i><span>Casa do Oleiro</span></div>
+      <div class="home-preview-sidebar-item active"><i class="fa-solid fa-house"></i> Início</div>
+      <div class="home-preview-sidebar-item"><i class="fa-solid fa-calendar-plus"></i> Planejamento</div>
+      <div class="home-preview-sidebar-item"><i class="fa-solid fa-location-dot"></i> Estadia</div>
+      <div class="home-preview-sidebar-item"><i class="fa-solid fa-circle-info"></i> Informações</div>
+      <div class="home-preview-sidebar-item"><i class="fa-solid fa-user"></i> Perfil</div>
+    </aside>
+    <main class="page" id="demoHome"></main>
+  </div>
+  <div class="home-preview-toast" id="demoToast" role="status" aria-live="polite"></div>
+
+  <script>
+    var state=window.state={
+      role:'volunteer',
+      volunteerPage:'home',
+      volunteerMode:'candidate',
+      volunteerPlanStatus:'adjustments',
+      currentApplication:{
+        id:'demo-application',
+        status:'adjustments',
+        unitName:'Rodeio',
+        unitId:'rodeio',
+        stayStart:'2026-12-10',
+        stayEnd:'2026-12-16',
+        planningDeadlineAt:'2026-12-05'
+      },
+      activities:[
+        {id:'demo-activity-1',name:'Organizar a biblioteca',duration:60,period:'Manhã',dates:['2026-12-03','2026-12-05']},
+        {id:'demo-activity-2',name:'Apoiar a organização dos espaços',duration:90,period:'Tarde',dates:['2026-12-04']}
+      ],
+      sessions:[
+        {id:'demo-session-1',activityId:'demo-activity-1',date:'2026-12-03',status:'confirmed',groupId:'A',duration:60,period:'Manhã'},
+        {id:'demo-session-2',activityId:'demo-activity-2',date:'2026-12-04',status:'confirmed',groupId:'B',duration:90,period:'Tarde'}
+      ]
+    };
+
+    function t(key,values){
+      var messages={
+        'portal.profile.preparing':'Preparando sua experiência',
+        'portal.profile.remainingOne':'1 dia restante',
+        'portal.support.support':'Suporte',
+        'portal.support.unit':'Unidade',
+        'portal.session.group':'Grupo'
+      };
+      var output=messages[key]||key;
+      if(key==='portal.profile.remainingMany')output=(values?.days||0)+' dias restantes';
+      if(key==='portal.session.group')output='Grupo '+(values?.group||'');
+      return output;
+    }
+    function escapeHtml(value){
+      return String(value??'').replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]});
+    }
+    function portalIsoDate(value){
+      if(!value)return null;
+      if(typeof value==='string')return value.slice(0,10);
+      if(typeof value?.toDate==='function')return value.toDate().toISOString().slice(0,10);
+      return null;
+    }
+    function fmtDate(value,withWeekday){
+      if(!value)return '—';
+      var date=new Date(String(value).slice(0,10)+'T12:00:00');
+      return new Intl.DateTimeFormat('pt-BR',withWeekday?{weekday:'long',day:'2-digit',month:'short'}:{day:'2-digit',month:'short'}).format(date);
+    }
+    function activityPeriodValue(session,activity){return session?.period||activity?.period||'Manhã'}
+    function activityScheduleCompare(a,b){return String(a.date||'').localeCompare(String(b.date||''))}
+    function tValue(value){return value}
+    function dayName(value){return new Intl.DateTimeFormat('pt-BR',{weekday:'long'}).format(new Date(value+'T12:00:00'))}
+    function navigateVolunteer(page){
+      var label={plan:'Planejamento',agenda:'Agenda',info:'Informações',profile:'Perfil'}[page]||page;
+      var toast=document.getElementById('demoToast');
+      toast.textContent='Demonstração visual: ação “'+label+'”.';
+      toast.classList.add('is-visible');
+      window.clearTimeout(window.__demoToastTimer);
+      window.__demoToastTimer=window.setTimeout(function(){toast.classList.remove('is-visible')},2200);
+    }
+    window.portalReleaseHomeNoticeHtml=function(){return ''};
+    window.portalMeetingHomeCard=function(){return ''};
+    window.renderVolunteer=function(){renderPortalHomeDemo()};
+  </script>
+  <script src="js/portal/home.js"></script>
+  <script>
+    function renderPortalHomeDemo(){
+      document.getElementById('demoHome').innerHTML=volunteerHome();
+      document.getElementById('demoCandidate').setAttribute('aria-pressed',String(state.volunteerMode==='candidate'));
+      document.getElementById('demoApproved').setAttribute('aria-pressed',String(state.volunteerMode==='approved'));
+    }
+    function setDemoMode(mode){
+      state.volunteerMode=mode;
+      state.currentApplication.status=mode==='approved'?'approved':'adjustments';
+      state.volunteerPlanStatus=mode==='approved'?'approved':'adjustments';
+      renderPortalHomeDemo();
+    }
+    renderPortalHomeDemo();
+  </script>
+</body>
+</html>
