@@ -162,7 +162,7 @@ function openLanguageModal(trigger=null){
       if(control!==loginControl)setLoginLanguageOptionsOpen(control,false);
     });
     setLoginLanguageOptionsOpen(loginControl,opening);
-    if(opening){
+    if(opening && !window.matchMedia?.('(max-width: 760px)').matches){
       requestAnimationFrame(()=>{
         const selected=loginControl.querySelector('[data-language="'+currentLanguage()+'"]');
         selected?.focus({preventScroll:true});
