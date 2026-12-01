@@ -117,7 +117,74 @@ function applyI18n(root=document.body){if(!root)return;const lang=currentLanguag
 function setLanguage(lang){const next=normalizeOleiroLanguage(lang)||'pt';oleiroLanguage=next;localStorage.setItem('oleiro-language',next);if(typeof state!=='undefined')state.language=next;closeLanguageModal();if(typeof render==='function')render();else applyI18n(document.body)}
 let oleiroLanguageFocusTarget=null;
 
-function openLanguageModal(){
+function syncLoginLanguageOptions(){
+  const control=document.querySelector('.login-language-control');
+  if(!control)return;
+  const active=currentLanguage();
+  control.querySelectorAll('[data-language]').forEach(button=>{
+    const selected=button.dataset.language===active;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  });
+  const code=control.querySelector('.current-language-code');
+  if(code)code.textContent=currentLanguageCode();
+}
+
+function setLoginLanguageOptionsOpen(control,open,restoreFocus=false){
+  if(!control)return;
+  const trigger=control.querySelector('.login-language-trigger');
+  control.classList.toggle('is-open',open);
+  if(trigger){
+    trigger.setAttribute('aria-expanded',String(open));
+    if(open){
+      trigger.setAttribute('aria-label','Fechar opções de idioma');
+      trigger.innerHTML='<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+    }else{
+      trigger.setAttribute('aria-label',translateText('Idioma'));
+      trigger.innerHTML='<i class="fa-solid fa-language" aria-hidden="true"></i><span class="current-language-code">'+currentLanguageCode()+'</span>';
+      syncLoginLanguageOptions();
+      if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+  }
+}
+
+function openLanguageModal(trigger=null){
+  const loginControl=trigger?.closest?.('.login-language-control');
+  if(loginControl){
+    const opening=!loginControl.classList.contains('is-open');
+    document.querySelectorAll('.login-language-control.is-open').forEach(control=>{
+      if(control!==loginControl)setLoginLanguageOptionsOpen(control,false);
+    });
+    setLoginLanguageOptionsOpen(loginControl,opening);
+    if(opening){
+      requestAnimationFrame(()=>{
+        const selected=loginControl.querySelector('[data-language="'+currentLanguage()+'"]');
+        selected?.focus({preventScroll:true});
+      });
+    }
+    return;
+  }
+  openSharedLanguageDrawer();
+}
+
+function closeLoginLanguageOptions(restoreFocus=false){
+  const control=document.querySelector('.login-language-control.is-open');
+  if(control)setLoginLanguageOptionsOpen(control,false,restoreFocus);
+}
+
+document.addEventListener('click',event=>{
+  const control=document.querySelector('.login-language-control.is-open');
+  if(control&&!control.contains(event.target))setLoginLanguageOptionsOpen(control,false);
+});
+
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  const control=document.querySelector('.login-language-control.is-open');
+  if(control){event.preventDefault();setLoginLanguageOptionsOpen(control,false,true);return}
+  if(document.getElementById('oleiroLanguageLayer'))closeLanguageModal();
+});
+
+function openSharedLanguageDrawer(){
   const existing=document.getElementById('oleiroLanguageLayer');
   if(existing&&!existing.classList.contains('is-closing'))return;
   if(existing)existing.remove();
@@ -165,7 +232,6 @@ function closeLanguageModal(){
   layer.setAttribute('aria-hidden','true');
   layer.inert=true;
   document.body.classList.remove('language-open');
-  document.querySelector('.login-language-trigger')?.setAttribute('aria-expanded','false');
   const restore=oleiroLanguageFocusTarget;
   oleiroLanguageFocusTarget=null;
   if(restore?.isConnected)restore.focus({preventScroll:true});
