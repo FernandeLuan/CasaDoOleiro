@@ -164,6 +164,13 @@ await rm(path.join(out,'js','demo'),{recursive:true,force:true});
 
 // Preview-only legacy projects and simulated dashboard cards are enabled only in homologation builds.
 const previewEnabled=environment==='homologation';
+
+if(previewEnabled){
+  const visualPreview='portal-home-preview.html';
+  await checkSiteAssets(root,{entries:[visualPreview]});
+  await copyFile(path.join(root,visualPreview),path.join(out,visualPreview));
+  await checkSiteAssets(out,{entries:[visualPreview]});
+}
 await rewrite('admin/index.html',source=>{
   if(source.includes('OLEIRO_PREVIEW_ENABLED'))throw new Error('Preview build flag already exists in Admin entry point.');
   return source.replace('</head>',`<script>window.OLEIRO_PREVIEW_ENABLED = ${previewEnabled};</script></head>`);
