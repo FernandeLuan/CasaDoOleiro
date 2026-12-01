@@ -406,21 +406,21 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
 
 
 /* Planejamento do Portal: mesma composição semanal e ações contextuais do Admin. */
-.candidate-plan-refactor .candidate-plan-weeks{
+.portal-shell .candidate-plan-weeks{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:18px;
   align-items:start;
   min-width:0;
 }
-.candidate-plan-refactor .candidate-plan-week{min-width:0}
-.candidate-plan-refactor .candidate-plan-week:only-child{
+.portal-shell .candidate-plan-week{min-width:0}
+.portal-shell .candidate-plan-week:only-child{
   grid-column:1/-1;
   width:100%;
   max-width:none;
   margin-inline:0;
 }
-.candidate-plan-refactor .candidate-plan-week-head{
+.portal-shell .candidate-plan-week-head{
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
@@ -429,31 +429,31 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   border-bottom:1px solid var(--border);
   margin-bottom:10px;
 }
-.candidate-plan-refactor .candidate-plan-week-head>div{
+.portal-shell .candidate-plan-week-head>div{
   display:flex;
   align-items:baseline;
   gap:10px;
   min-width:0;
 }
-.candidate-plan-refactor .candidate-plan-week-head span{
+.portal-shell .candidate-plan-week-head span{
   font-size:var(--ui-text-sm);
   font-weight:800;
   letter-spacing:.09em;
   color:var(--primary);
 }
-.candidate-plan-refactor .candidate-plan-week-head strong{
+.portal-shell .candidate-plan-week-head strong{
   font-size:var(--ui-text-md);
   color:var(--muted);
   font-weight:650;
 }
-.candidate-plan-refactor .candidate-plan-week-days{display:grid;gap:9px;min-width:0}
-.candidate-plan-refactor .volunteer-plan-days .day-block{
+.portal-shell .candidate-plan-week-days{display:grid;gap:9px;min-width:0}
+.portal-shell .volunteer-plan-days .day-block{
   min-width:0;
   width:100%;
   margin:0;
 }
-.candidate-plan-refactor .candidate-session-actions{display:none!important}
-.candidate-plan-refactor .candidate-session-desktop-right{
+.portal-shell .candidate-session-actions{display:none!important}
+.portal-shell .candidate-session-desktop-right{
   display:flex;
   align-items:flex-start;
   justify-content:flex-end;
@@ -462,7 +462,7 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   min-width:0;
   margin-left:auto;
 }
-.candidate-plan-refactor .candidate-session-desktop-tools{
+.portal-shell .candidate-session-desktop-tools{
   position:relative;
   display:flex;
   align-items:flex-start;
@@ -471,7 +471,7 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   min-width:0;
   isolation:isolate;
 }
-.candidate-plan-refactor .planning-activity-trigger{
+.portal-shell .planning-activity-trigger{
   position:relative;
   z-index:143;
   width:29px;
@@ -486,21 +486,21 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   flex:0 0 auto;
   transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
-.candidate-plan-refactor .planning-activity-trigger i{transition:transform .2s cubic-bezier(.22,.8,.3,1)}
-.candidate-plan-refactor .planning-activity-trigger:hover{
+.portal-shell .planning-activity-trigger i{transition:transform .2s cubic-bezier(.22,.8,.3,1)}
+.portal-shell .planning-activity-trigger:hover{
   background:var(--primary-soft);
   border-color:color-mix(in srgb,var(--primary) 28%,var(--border));
   box-shadow:0 4px 12px rgba(24,42,32,.08);
 }
-.candidate-plan-refactor .planning-activity-trigger[aria-expanded="true"]{
+.portal-shell .planning-activity-trigger[aria-expanded="true"]{
   background:var(--surface);
   border-color:var(--border);
   border-left-color:transparent;
   box-shadow:none;
   border-radius:8px 9px 9px 8px;
 }
-.candidate-plan-refactor .planning-activity-trigger[aria-expanded="true"] i{transform:rotate(45deg) scale(1.18)}
-.candidate-plan-refactor .planning-activity-menu{
+.portal-shell .planning-activity-trigger[aria-expanded="true"] i{transform:rotate(45deg) scale(1.18)}
+.portal-shell .planning-activity-menu{
   position:absolute;
   right:18px;
   top:-4px;
@@ -524,7 +524,7 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   pointer-events:none;
   transition:clip-path .2s cubic-bezier(.22,.8,.3,1),transform .2s cubic-bezier(.22,.8,.3,1),opacity .12s ease,visibility 0s linear .2s;
 }
-.candidate-plan-refactor .planning-activity-menu.is-open{
+.portal-shell .planning-activity-menu.is-open{
   clip-path:inset(0 0 0 0 round 11px);
   transform:translateX(0) scaleX(1);
   opacity:1;
@@ -532,7 +532,7 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   pointer-events:auto;
   transition-delay:0s;
 }
-.candidate-plan-refactor .planning-activity-action{
+.portal-shell .planning-activity-action{
   width:34px;
   height:34px;
   border:1px solid var(--border);
@@ -548,26 +548,26 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   transform:translateX(8px) scale(.94);
   transition:opacity .14s ease,transform .18s cubic-bezier(.22,.8,.3,1),background .15s ease,border-color .15s ease;
 }
-.candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action{opacity:1;transform:translateX(0) scale(1)}
-.candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(1){transition-delay:.02s}
-.candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(2){transition-delay:.04s}
-.candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(3){transition-delay:.06s}
-.candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(4){transition-delay:.08s}
-.candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(5){transition-delay:.10s}
-.candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(6){transition-delay:.12s}
-.candidate-plan-refactor .planning-activity-action:hover{background:var(--surface-soft)}
-.candidate-plan-refactor .planning-activity-action.danger{
+.portal-shell .planning-activity-menu.is-open .planning-activity-action{opacity:1;transform:translateX(0) scale(1)}
+.portal-shell .planning-activity-menu.is-open .planning-activity-action:nth-last-child(1){transition-delay:.02s}
+.portal-shell .planning-activity-menu.is-open .planning-activity-action:nth-last-child(2){transition-delay:.04s}
+.portal-shell .planning-activity-menu.is-open .planning-activity-action:nth-last-child(3){transition-delay:.06s}
+.portal-shell .planning-activity-menu.is-open .planning-activity-action:nth-last-child(4){transition-delay:.08s}
+.portal-shell .planning-activity-menu.is-open .planning-activity-action:nth-last-child(5){transition-delay:.10s}
+.portal-shell .planning-activity-menu.is-open .planning-activity-action:nth-last-child(6){transition-delay:.12s}
+.portal-shell .planning-activity-action:hover{background:var(--surface-soft)}
+.portal-shell .planning-activity-action.danger{
   background:color-mix(in srgb,var(--danger) 15%,var(--surface));
   color:var(--danger);
   border-color:color-mix(in srgb,var(--danger) 34%,var(--border));
 }
-.candidate-plan-refactor .planning-activity-action.warning{
+.portal-shell .planning-activity-action.warning{
   background:var(--primary-soft);
   color:var(--primary);
   border-color:transparent;
 }
-.candidate-plan-refactor .activity-card{overflow:visible}
-.candidate-plan-refactor .candidate-plan-add{
+.portal-shell .activity-card{overflow:visible}
+.portal-shell .candidate-plan-add{
   width:29px;
   height:29px;
   min-width:29px;
@@ -584,13 +584,13 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   flex:0 0 29px;
   transition:background .16s ease,border-color .16s ease,transform .16s ease;
 }
-.candidate-plan-refactor .candidate-plan-add:hover{
+.portal-shell .candidate-plan-add:hover{
   background:var(--primary-soft);
   border-color:color-mix(in srgb,var(--primary) 28%,var(--border));
   transform:translateY(-1px);
 }
-.candidate-plan-refactor .day-title-actions{display:flex;align-items:center;gap:8px}
-.candidate-plan-refactor .candidate-plan-sync-state{margin:0 0 14px}
+.portal-shell .day-title-actions{display:flex;align-items:center;gap:8px}
+.portal-shell .candidate-plan-sync-state{margin:0 0 14px}
 .candidate-plan-footer-actions{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -634,29 +634,54 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   color:var(--muted);
 }
 @media(max-width:1050px){
-  .candidate-plan-refactor .candidate-plan-weeks{grid-template-columns:minmax(0,1fr)}
-  .candidate-plan-refactor .candidate-plan-week{width:100%;max-width:760px;margin-inline:auto}
+  .portal-shell .candidate-plan-weeks{grid-template-columns:minmax(0,1fr)}
+  .portal-shell .candidate-plan-week{width:100%;max-width:760px;margin-inline:auto}
 }
 @media(max-width:640px){
-  .candidate-plan-refactor .candidate-plan-weeks{gap:15px}
-  .candidate-plan-refactor .candidate-plan-week-head{padding-inline:1px}
-  .candidate-plan-refactor .candidate-session-desktop-right,
-  .candidate-plan-refactor .candidate-session-desktop-tools{gap:5px}
-  .candidate-plan-refactor .planning-activity-menu{
+  .portal-shell .candidate-plan-weeks{gap:15px}
+  .portal-shell .candidate-plan-week-head{padding-inline:1px}
+  .portal-shell .candidate-session-desktop-right,
+  .portal-shell .candidate-session-desktop-tools{gap:5px}
+  .portal-shell .planning-activity-menu{
     right:17px;
     top:-3px;
     max-width:min(248px,calc(100vw - 66px));
     padding:5px 16px 5px 5px;
     gap:4px;
   }
-  .candidate-plan-refactor .planning-activity-action{width:32px;height:32px;border-radius:8px}
+  .portal-shell .planning-activity-action{width:32px;height:32px;border-radius:8px}
   .candidate-plan-footer-actions{gap:8px}
   .candidate-plan-footer-actions .planning-share-action,
   .candidate-plan-footer-actions .candidate-plan-submit{font-size:.68rem;padding:8px 7px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){
-  .candidate-plan-refactor .planning-activity-trigger,
-  .candidate-plan-refactor .planning-activity-menu,
-  .candidate-plan-refactor .planning-activity-action,
-  .candidate-plan-refactor .candidate-plan-add{transition:none!important}
+  .portal-shell .planning-activity-trigger,
+  .portal-shell .planning-activity-menu,
+  .portal-shell .planning-activity-action,
+  .portal-shell .candidate-plan-add{transition:none!important}
+}
+
+
+/* Portal planning: apply the Admin-parity layout to every agenda render path.
+   The agenda can be rendered by the candidate and approved-volunteer workflows,
+   which do not always share the same outer section class. */
+#app .volunteer-plan-days.candidate-plan-weeks{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start;
+  gap:18px;
+  min-width:0;
+}
+#app .volunteer-plan-days.candidate-plan-weeks>.candidate-plan-week:only-child{
+  grid-column:1/-1;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
+#app .volunteer-plan-days.candidate-plan-weeks>.candidate-plan-week{min-width:0;width:100%;max-width:none}
+#app .volunteer-plan-days.candidate-plan-weeks .candidate-plan-week-days{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+#app .volunteer-plan-days.candidate-plan-weeks .day-block{width:100%;min-width:0;max-width:none;margin:0}
+@media(max-width:1050px){
+  #app .volunteer-plan-days.candidate-plan-weeks{grid-template-columns:minmax(0,1fr)!important}
+  #app .volunteer-plan-days.candidate-plan-weeks>.candidate-plan-week{width:100%;max-width:760px;margin-inline:auto}
 }

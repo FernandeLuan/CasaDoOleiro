@@ -16,8 +16,8 @@
   }
 
   function actionMenuFromExistingButtons(card){
-    const actionRow=card.querySelector(':scope > .candidate-session-actions')
-      ||(state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null);
+    const actionRow=card.querySelector(':scope > .candidate-session-actions, :scope > .activity-actions')
+      ||card.querySelector('.candidate-session-actions, .activity-actions');
     if(!actionRow||card.querySelector('.candidate-session-desktop-tools'))return;
     const sourceButtons=[...actionRow.querySelectorAll('button')];
     /* Status-only controls (ex.: relógio desabilitado de mudança pendente)
