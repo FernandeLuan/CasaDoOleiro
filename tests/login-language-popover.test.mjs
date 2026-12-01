@@ -69,6 +69,6 @@ test('mobile language menu does not programmatically focus an option before the 
 
 
 test('mobile language trigger opens on pointerdown without waiting for a second tap', () => {
-  assert.ok(loginHtml.includes("onpointerdown=\"if(event.pointerType==='touch'){event.preventDefault();openLanguageModal(this)}\""));
-  assert.ok(loginHtml.includes("onclick=\"if(event.pointerType!=='touch')openLanguageModal(this)\""));
+  assert.ok(entry.includes("onpointerdown=\"if(event.pointerType==='touch'){event.preventDefault();openLanguageModal(this)}\""));
+  assert.ok(entry.includes("onclick=\"if(event.pointerType!=='touch')openLanguageModal(this)\""));
 });
