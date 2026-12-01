@@ -34,7 +34,9 @@ async function hydrateVolunteerPlanning(application,{force=false}={}){
   }
 }
 async function bootVolunteer(){
-  const session=await window.OleiroAuthGuard?.requireRole('volunteer');if(!session)return;state.role='volunteer';state.currentSession=session;state.currentApplication=session.application||null;state.volunteerMode=session.mode||'candidate';state.volunteerPlanStatus=planStatusFromApplication(session.application?.status);state.volunteerPage='home';state.activities=[];state.sessions=[];state.volunteerPlanningLoadedFor=null;state.volunteerPlanningFailedFor=null;state.projectOnboardingStep=0;state.projectLoading=true;render();Promise.allSettled([hydrateVolunteerPlanning(session.application),window.OleiroProjects?.loadOwn?.({force:true})]).then(results=>{state.projectLoading=false;const failure=results.find(result=>result.status==='rejected');if(failure)console.error('Falha ao carregar dados do Portal:',failure.reason);render()});
+  try{
+  const session=await window.OleiroAuthGuard?.requireRole('volunteer');if(!session)return;state.role='volunteer';state.currentSession=session;state.currentApplication=session.application||null;state.volunteerMode=session.mode||'candidate';state.volunteerPlanStatus=planStatusFromApplication(session.application?.status);state.volunteerPage='home';state.activities=[];state.sessions=[];state.volunteerPlanningLoadedFor=null;state.volunteerPlanningFailedFor=null;state.projectOnboardingStep=0;state.projectLoading=true;render();window.OleiroLoading?.releaseStartup?.();Promise.allSettled([hydrateVolunteerPlanning(session.application),window.OleiroProjects?.loadOwn?.({force:true})]).then(results=>{state.projectLoading=false;const failure=results.find(result=>result.status==='rejected');if(failure)console.error('Falha ao carregar dados do Portal:',failure.reason);render()});
+  }finally{window.OleiroLoading?.releaseStartup?.()}
 }
 function startVolunteerBoot(){void bootVolunteer()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startVolunteerBoot,{once:true});else startVolunteerBoot();
