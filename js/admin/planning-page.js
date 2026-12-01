@@ -37,7 +37,7 @@
   }
   function sanitizeCapturedBody(body,tab='plan'){
     const template=document.createElement('template');template.innerHTML=String(body||'');
-    template.content.querySelectorAll('.person-refactor-tabs,.planning-profile-tabs,.person-history-tabs').forEach(node=>node.remove());
+    template.content.querySelectorAll('.person-refactor-tabs,.planning-profile-tabs,.person-history-tabs,.planning-share-bar,.admin-planning-share-bar').forEach(node=>node.remove());
     if(tab==='plan')template.content.querySelectorAll('.admin-plan-review-footer,.planning-admin-footer').forEach(node=>node.remove());
     if(tab==='account')template.content.querySelectorAll('.account-status-line').forEach(node=>node.remove());
     return template.innerHTML;
@@ -184,7 +184,7 @@
     const loading=state.managerPlanningLoading&&!state.managerPlanningBody;
     return `<section class="section planning-detail-page compact-page-top" data-person-id="${escapeHtml(String(p.id))}">
       <header class="planning-profile-head"><div class="planning-profile-heading"><div class="planning-profile-copy"><div class="planning-profile-title-line"><h1>${escapeHtml(p.name||'Voluntário')}</h1></div><div class="planning-profile-meta"><span>${escapeHtml(p.country||'—')}</span><b>•</b><span>${escapeHtml(p.unit||p.unitName||'—')}</span><b>•</b><span class="planning-profile-period-status"><span>${escapeHtml(personDates(p))}</span><b>•</b>${personBadge(p)}</span></div></div></div><div class="planning-profile-actions"><button class="planning-close-button" type="button" onclick="closePlanningDetail()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>${profileTabs(p)}</header>
-      <div class="planning-page-content">${planningReviewToolbar(p)}${loading?'<div class="oleiro-skeleton planning-page-skeleton" aria-label="Carregando planejamento"><div class="oleiro-skeleton-grid"><section class="oleiro-skeleton-card"><span class="oleiro-skeleton-line medium"></span><span class="oleiro-skeleton-block tall"></span><span class="oleiro-skeleton-line short"></span></section><section class="oleiro-skeleton-card"><span class="oleiro-skeleton-line medium"></span><span class="oleiro-skeleton-block tall"></span><span class="oleiro-skeleton-line short"></span></section></div></div>':state.managerPlanningBody||'<div class="oleiro-skeleton planning-page-skeleton" aria-label="Carregando planejamento"><div class="oleiro-skeleton-card"><span class="oleiro-skeleton-line medium"></span><span class="oleiro-skeleton-block tall"></span></div></div>'}${!loading&&state.managerPlanningBody?adminPlanningShareBar(p):''}</div>
+      <div class="planning-page-content">${loading?'':planningReviewToolbar(p)}${loading?'<div class="oleiro-skeleton planning-page-skeleton" aria-label="Carregando planejamento"><div class="oleiro-skeleton-grid"><section class="oleiro-skeleton-card"><span class="oleiro-skeleton-line medium"></span><span class="oleiro-skeleton-block tall"></span><span class="oleiro-skeleton-line short"></span></section><section class="oleiro-skeleton-card"><span class="oleiro-skeleton-line medium"></span><span class="oleiro-skeleton-block tall"></span><span class="oleiro-skeleton-line short"></span></section></div></div>':state.managerPlanningBody||'<div class="oleiro-skeleton planning-page-skeleton" aria-label="Carregando planejamento"><div class="oleiro-skeleton-card"><span class="oleiro-skeleton-line medium"></span><span class="oleiro-skeleton-block tall"></span></div></div>'}${!loading&&state.managerPlanningBody?adminPlanningShareBar(p):''}</div>
     </section>`;
   }
 
@@ -245,16 +245,11 @@
     if(state.managerPage!=='planning')state.managerPlanningOrigin=state.managerPage||'volunteer';else if(!state.managerPlanningPersonId)state.managerPlanningOrigin='planning';
     state.managerPage='planning';state.managerPlanningPersonId=String(id);state.managerPlanningLoading=true;
     capturedProfileChanged=false;
-    if(!samePerson){
-      state.managerPlanningTab=tab;
-      state.managerPlanningBody='';
-      render();
-      if(typeof afterNavigation==='function')afterNavigation();
-    }else{
-      /* Enquanto o carregamento legado acontece, capturamos seus renders em memória
-         e só pintamos a nova aba uma vez, no final. */
-      deferProfileRender+=1;
-    }
+    state.managerPlanningBody='';
+    if(!samePerson)state.managerPlanningTab=tab;
+    render();
+    if(!samePerson){if(typeof afterNavigation==='function')afterNavigation()}
+    else deferProfileRender+=1;
     try{
       return await baseOpenPerson(id,tab);
     }finally{
