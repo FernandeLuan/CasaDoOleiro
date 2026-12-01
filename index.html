@@ -63,9 +63,16 @@
       </aside>
 
       <section class="login-card">
-        <button class="login-language-trigger" type="button" onclick="openLanguageModal()" aria-label="Idioma" aria-haspopup="dialog" aria-expanded="false" aria-controls="oleiroLanguageLayer">
-          <i class="fa-solid fa-language"></i><span class="current-language-code">PT</span>
-        </button>
+        <div class="login-language-control">
+          <div id="loginLanguageOptions" class="login-language-options" role="group" aria-label="Idioma">
+            <button class="login-language-option" type="button" data-language="pt" aria-label="Português" aria-pressed="false" title="Português" onclick="setLanguage('pt')">PT</button>
+            <button class="login-language-option" type="button" data-language="en" aria-label="English" aria-pressed="false" title="English" onclick="setLanguage('en')">EN</button>
+            <button class="login-language-option" type="button" data-language="es" aria-label="Español" aria-pressed="false" title="Español" onclick="setLanguage('es')">ES</button>
+          </div>
+          <button class="login-language-trigger" type="button" onclick="openLanguageModal(this)" aria-label="Idioma" aria-haspopup="true" aria-expanded="false" aria-controls="loginLanguageOptions">
+            <i class="fa-solid fa-language" aria-hidden="true"></i><span class="current-language-code">PT</span>
+          </button>
+        </div>
 
         <div class="login-card-brand">
           <span class="login-card-mark"><i class="fa-solid fa-seedling"></i></span>
