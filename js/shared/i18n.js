@@ -115,6 +115,12 @@ function translateText(value,lang=currentLanguage()){
 function shouldSkipI18nNode(node){const parent=node.parentElement;return !parent||['SCRIPT','STYLE','NOSCRIPT','TEXTAREA'].includes(parent.tagName)||parent.closest('[data-no-i18n]')}
 function applyI18n(root=document.body){if(!root)return;const lang=currentLanguage();document.documentElement.lang=OLEIRO_LANGUAGES[lang].html;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{if(!shouldSkipI18nNode(node))node.nodeValue=translateText(node.nodeValue,lang)});root.querySelectorAll?.('[placeholder],[aria-label],[title]').forEach(el=>{['placeholder','aria-label','title'].forEach(attr=>{if(el.hasAttribute(attr))el.setAttribute(attr,translateText(el.getAttribute(attr),lang))})});document.querySelectorAll('.current-language-code').forEach(el=>el.textContent=currentLanguageCode());const path=location.pathname;if(path.includes('/admin'))document.title=lang==='pt'?'Gestão • Casa do Oleiro':lang==='en'?'Management • Casa do Oleiro':'Gestión • Casa do Oleiro';else if(path.includes('/portal'))document.title=lang==='pt'?'Voluntariado • Casa do Oleiro':lang==='en'?'Volunteering • Casa do Oleiro':'Voluntariado • Casa do Oleiro'}
 function setLanguage(lang){const next=normalizeOleiroLanguage(lang)||'pt';oleiroLanguage=next;localStorage.setItem('oleiro-language',next);if(typeof state!=='undefined')state.language=next;closeLanguageModal();if(typeof render==='function')render();else applyI18n(document.body)}
+function isOleiroStandaloneApp(){
+  return window.matchMedia?.('(display-mode: standalone)').matches===true
+    || window.navigator.standalone===true;
+}
+if(isOleiroStandaloneApp())document.documentElement.classList.add('oleiro-standalone-app');
+
 let oleiroLanguageFocusTarget=null;
 
 function syncLoginLanguageOptions(){
