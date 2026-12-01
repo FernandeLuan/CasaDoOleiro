@@ -90,7 +90,7 @@
             const phoneDigits=phone.digits;
             const phoneText=[...detail.querySelectorAll('span,p,div')].find(node=>{
               if(node.children.length>0)return false;
-              const rendered=String(node.textContent||'').replace(/\\D/g,'');
+              const rendered=String(node.textContent||'').replace(/\D/g,'');
               return rendered.length>=8&&(rendered===phoneDigits||rendered.endsWith(phoneDigits)||phoneDigits.endsWith(rendered));
             });
             if(phoneText){
