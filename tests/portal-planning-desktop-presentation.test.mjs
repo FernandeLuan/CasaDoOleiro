@@ -240,3 +240,14 @@ test('activity row supporting text uses the requested 0.80rem size', () => {
   assert.ok(styles.includes('.activity-row p{font-size:.80rem;line-height:1.4;margin-top:3px;color:var(--muted)}'));
   assert.ok(!styles.includes('.activity-row p{font-size:.59rem;'));
 });
+
+
+test('candidate preview sidebar labels use the corrected readable size', () => {
+  assert.ok(preview.includes('font-size:1rem;font-weight:700'));
+  assert.ok(preview.includes('font-size:1rem;line-height:1.3;font-weight:600'));
+  assert.ok(!preview.includes('font-size:.67rem;font-weight:600'));
+});
+test('production portal refreshes desktop sidebar stylesheet after typography update', () => {
+  assert.ok(portal.includes('desktop-shell.js?v=sidebar-typography-20261201-1'));
+  assert.ok(shell.includes('.portal-sidebar-item span{font-size:1.05rem!important;line-height:1.3!important}'));
+});

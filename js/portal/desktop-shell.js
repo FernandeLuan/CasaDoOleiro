@@ -64,7 +64,7 @@
           box-shadow:var(--shadow);
         }
         .portal-sidebar-brand-copy{min-width:0}
-        .portal-sidebar-brand-copy strong{display:block;font-size:1rem!important;line-height:1.2}
+        .portal-sidebar-brand-copy strong{display:block;font-size:1.05rem!important;line-height:1.2}
         .portal-sidebar-brand-copy small{display:block;margin-top:4px;font-size:.78rem!important;color:var(--muted);font-family:var(--font-body)}
 
         .portal-sidebar-nav,.portal-sidebar-tools,.portal-sidebar-account{display:grid;gap:7px}
@@ -81,12 +81,12 @@
           gap:10px;
           align-items:center;
           text-align:left;
-          font-size:1rem!important;
+          font-size:1.05rem!important;
           line-height:1.3!important;
           font-weight:600;
           cursor:pointer;
         }
-        .portal-sidebar-item span{font-size:1rem!important;line-height:1.3!important}
+        .portal-sidebar-item span{font-size:1.05rem!important;line-height:1.3!important}
         .portal-sidebar-item i{width:26px;text-align:center;font-size:1rem!important}
         .portal-sidebar-item:hover{background:var(--surface-2);color:var(--text)}
         .portal-sidebar-item.active{background:var(--primary);color:#fff}
