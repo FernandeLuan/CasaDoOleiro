@@ -144,3 +144,13 @@ test('only transformed action rows are hidden; disabled pending status remains v
   assert.ok(!styles.includes('#app .activity-card .activity-actions{display:none!important;}'));
   assert.ok(module.includes("sourceButtons.some(button=>button.disabled||button.getAttribute('aria-disabled')==='true')"));
 });
+
+
+test('Portal renders Admin-sized white activity cards and hides only replaced edit/move/delete actions', () => {
+  assert.ok(styles.includes('#app .candidate-plan-week-days>.day-block>.activity-card'));
+  assert.ok(styles.includes('background:var(--surface)!important;'));
+  assert.ok(styles.includes('font-size:var(--ui-text-lg)!important;'));
+  assert.ok(styles.includes('font-size:var(--ui-text-sm)!important;'));
+  assert.ok(styles.includes('#app .activity-card:has(.candidate-session-desktop-tools) .candidate-session-actions{display:none!important}'));
+  assert.ok(!styles.includes('#app .candidate-session-actions{display:none!important}'));
+});
