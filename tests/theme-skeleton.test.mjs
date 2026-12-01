@@ -41,11 +41,9 @@ test('volunteer account exposes System, Light and Dark appearance controls', () 
   const theme = read('../js/shared/theme-preference.js');
   const portalCss = read('../css/portal.css');
   assert.match(profile, /setPortalTheme/);
-  assert.ok(profile.includes('data-portal-theme-choice="system"'));
-  assert.ok(profile.includes('data-portal-theme-choice="light"'));
-  assert.ok(profile.includes('data-portal-theme-choice="dark"'));
-  assert.match(profile, /document\.addEventListener\('click',[\s\S]*data-portal-theme-choice/);
-  assert.match(profile, /setPortalTheme\(button\.dataset\.portalThemeChoice\)/);
+  assert.match(profile, /onclick="window\.setPortalTheme\('system'\)"/);
+  assert.match(profile, /onclick="window\.setPortalTheme\('light'\)"/);
+  assert.match(profile, /onclick="window\.setPortalTheme\('dark'\)"/);
   assert.match(theme, /prefers-color-scheme: dark/);
   assert.ok(portalCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
 });
