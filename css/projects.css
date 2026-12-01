@@ -2795,3 +2795,8 @@ button.project-ui-row{appearance:none}
 @media(min-width:1024px){
  .projects-index-head h1{font-size:1.45rem!important;line-height:1.15!important;letter-spacing:normal!important;margin:3px 0 4px!important}
 }
+
+
+/* Estados transitórios discretos: só o skeleton aparece após o atraso configurado. */
+.projects-pending-loading{min-height:120px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:.72rem}.projects-pending-loading i{font-size:.8rem;color:var(--primary)}
+.portal-project-pending{min-height:180px;display:grid;place-items:center}
