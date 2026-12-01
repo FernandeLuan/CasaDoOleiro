@@ -5,29 +5,27 @@
   function whatsappPhone(value){
     const raw=String(value||'').trim();if(!raw)return null;
     const digits=raw.replace(/\D/g,'').replace(/^00/,'');
-    if(digits.length<10||digits.length>15)return null;
-    return {digits,display:raw}
+    if(digits.length===10||digits.length===11)return {digits:'55'+digits,display:raw};
+    if(digits.length>=12&&digits.length<=15)return {digits,display:raw};
+    return null;
   }
-  function ensureParticipantWhatsapp(row){
+  function ensureParticipantWhatsapp(row,phoneValue){
     if(!row||row.querySelector('.account-whatsapp-icon-r74'))return;
+    const phone=whatsappPhone(phoneValue);if(!phone)return;
     const walker=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);
     let node;
     while((node=walker.nextNode())){
-      const raw=String(node.nodeValue||''),display=raw.trim();
-      if(!/^\+\d[\d\s().-]{6,}\d$/.test(display))continue;
-      const digits=display.replace(/\D/g,'').replace(/^00/,'');
-      if(digits.length<8||digits.length>15)continue;
+      const display=String(node.nodeValue||'').trim(),digits=display.replace(/\D/g,'');
+      if(digits.length<8||!(digits===phoneValue.replace(/\D/g,'')||digits.endsWith(phoneValue.replace(/\D/g,''))||phoneValue.replace(/\D/g,'').endsWith(digits)))continue;
       const parent=node.parentElement;
       if(!parent||parent.closest('a,button,script,style'))continue;
-      const link=document.createElement('a');
-      link.className='account-whatsapp-icon-r74';
-      link.href='https://wa.me/'+digits;
+      const line=document.createElement('span');line.className='emergency-phone-line';
+      line.appendChild(document.createTextNode(display));
+      const link=document.createElement('a');link.className='account-whatsapp-icon-r74';link.href='https://wa.me/'+phone.digits;
       link.target='_blank';link.rel='noopener noreferrer';
-      link.setAttribute('aria-label','Conversar com '+(row.querySelector('strong')?.textContent||'voluntário')+' pelo WhatsApp');
+      link.setAttribute('aria-label','Conversar com '+(row.querySelector('strong,small')?.textContent||'voluntário')+' pelo WhatsApp');
       link.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
-      node.parentNode.replaceChild(link,node);
-      row.classList.add('account-person-main-r74');
-      return;
+      line.appendChild(link);node.parentNode.replaceChild(line,node);return;
     }
   }
   function genderLabel(value){return value==='female'?'Feminino':value==='male'?'Masculino':'Não informado'}
@@ -104,26 +102,7 @@
         if(!detail.querySelector('.account-person-gender')){const gender=participantGender(p,index);detail.insertAdjacentHTML('beforeend',`<div class="account-person-gender"><span>Gênero: ${escapeHtml(genderLabel(gender))}</span><button class="account-inline-edit" type="button" onclick="openVolunteerGenderEditor('${safe(p.id)}',${index})">Editar</button></div>`)}
         {
           const phones=Array.isArray(p.participantPhones)&&p.participantPhones.length?p.participantPhones:String(p.phone||'').split('/').map(v=>v.trim()).filter(Boolean);
-          const phone=whatsappPhone(phones[index]);
-          if(phone&&!detail.querySelector('.account-whatsapp-icon-r74')){
-            const phoneDigits=phone.digits;
-            const phoneText=[...detail.querySelectorAll('span,p,div')].find(node=>{
-              if(node.children.length>0)return false;
-              const rendered=String(node.textContent||'').replace(/\D/g,'');
-              return rendered.length>=8&&(rendered===phoneDigits||rendered.endsWith(phoneDigits)||phoneDigits.endsWith(rendered));
-            });
-            if(phoneText){
-              const link=document.createElement('a');
-              link.className='account-whatsapp-pill-r74';
-              link.href='https://wa.me/'+phone.digits;
-              link.target='_blank';link.rel='noopener noreferrer';
-              link.setAttribute('aria-label','Conversar com '+(row.querySelector('strong')?.textContent||'voluntário')+' pelo WhatsApp');
-              link.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>'+escapeHtml(phone.display)+'</span>';
-              phoneText.insertAdjacentElement('afterend',link);
-              detail.classList.add('account-person-main-r74');
-            }
-          }
-          ensureParticipantWhatsapp(row);
+          ensureParticipantWhatsapp(row,phones[index]||'');
           detail.querySelector('.account-whatsapp-link')?.remove();
           detail.querySelector('.account-phone-inline-r71')?.classList.remove('account-phone-inline-r71');
         }
