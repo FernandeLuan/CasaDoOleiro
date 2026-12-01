@@ -44,7 +44,7 @@ test('desktop Planning places schedule and actions in separate columns', () => {
 
 test('responsive Planning stylesheet is loaded only by the Portal entry point', () => {
   assert.ok(entry.includes('../css/portal-planning-layout.css?v=candidate-plan-layout-1'));
-  assert.ok(entry.includes('js/portal/planejamento.js?v=candidate-plan-layout-1'));
+  assert.ok(entry.includes('js/portal/planejamento.js?v=candidate-plan-layout-2'));
 });
 
 
