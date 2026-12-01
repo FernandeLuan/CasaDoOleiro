@@ -51,7 +51,7 @@ test('desktop uses a two-column layout while mobile keeps a single-column flow',
 });
 
 test('portal entry point loads the dedicated home layout stylesheet', () => {
-  assert.ok(entry.includes('../css/portal-home-layout.css?v=home-layouts-1'));
+  assert.ok(entry.includes('../css/portal-home-layout.css?v=equal-home-cards-5'));
 });
 
 
@@ -65,7 +65,7 @@ test('WhatsApp support card stays within the mobile viewport without breaking it
     '.home-unit-link-copy',
     'overflow-wrap:anywhere',
     '.home-unit-chevron',
-    'flex:0 0 auto',
+    'flex:none',
     '@media(max-width:760px)'
   ]) assert.ok(styles.includes(token), `missing mobile support-card constraint: ${token}`);
   assert.ok(home.includes('home-unit-support-link'));
@@ -81,8 +81,8 @@ test('candidate and approved states share the production support-card visual pat
     'background:var(--primary-soft)',
     'width:44px',
     'height:44px',
-    'font-size:.68rem',
-    'font-size:.57rem'
+    'font-size:.85rem',
+    'font-size:.62rem'
   ]) assert.ok(styles.includes(token), `missing production card treatment: ${token}`);
 });
 
@@ -96,8 +96,7 @@ test('mobile home uses one consistent vertical gap between its main blocks', () 
 
 
 test('candidate and approved mobile homes use equal stay and WhatsApp card heights and consistent gaps', () => {
-  assert.ok(styles.includes('.volunteer-home-mobile .volunteer-home-stay .grid-2>.card{'));
-  assert.ok(styles.includes('.volunteer-home-mobile .home-unit-support-link{'));
+  assert.ok(styles.includes('.volunteer-home-layout .volunteer-home-stay .grid-2>.card,\n.volunteer-home-layout .home-unit-support-link{'));
   assert.ok(styles.includes('min-height:112px'));
   assert.ok(styles.includes('height:112px'));
   assert.ok(styles.includes('gap:18px'));
