@@ -96,15 +96,15 @@ test('preview bootstraps the real DOM and state before applying fictitious appli
   const fixture = preview.indexOf('Object.assign(state,{');
   const rules = preview.indexOf('src="js/shared/domain-rules.js');
   assert.ok(dom >= 0 && state > dom && fixture > state && rules > fixture);
-  assert.equal((preview.match(/src="js\\/shared\\/dom\\.js/g)||[]).length,1);
-  assert.equal((preview.match(/src="js\\/shared\\/state\\.js/g)||[]).length,1);
+  assert.equal(preview.split('src="js/shared/dom.js').length-1,1);
+  assert.equal(preview.split('src="js/shared/state.js').length-1,1);
 });
 
 test('all preview scripts are drawn from the real Portal entry point and preserve its order', () => {
-  const productionScripts = [...entry.matchAll(/<script[^>]+src="\\.\\.\\/([^"]+)"/g)]
-    .map(match => match[1].split('?')[0]);
-  const previewScripts = [...preview.matchAll(/<script[^>]+src="([^"]+)"/g)]
-    .map(match => match[1].split('?')[0]);
+  const productionScripts = entry.split('<script src="../').slice(1)
+    .map(part => part.split('"')[0].split('?')[0]);
+  const previewScripts = preview.split('<script src="').slice(1)
+    .map(part => part.split('"')[0].split('?')[0]);
   let previous = -1;
   for (const path of previewScripts) {
     const index = productionScripts.indexOf(path);
