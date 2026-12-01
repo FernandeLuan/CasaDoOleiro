@@ -8,7 +8,7 @@ test('admin and volunteer navigation use one neutral transition with reduced-mot
   const navigation = read('../js/shared/navigation.js');
   for (const path of ['../admin/index.html', '../portal/index.html']) {
     const html = read(path);
-    assert.match(html, /navigation\.js\?v=consolidated-neutral-transitions-1/);
+    assert.match(html, /navigation\.js\?v=post-merge-navigation-2/);
   }
   assert.match(navigation, /oleiro-page-leave\{opacity:0!important;transform:scale\(\.995\)/);
   assert.match(navigation, /oleiro-page-enter\{animation:oleiroPageEnter 260ms/);
