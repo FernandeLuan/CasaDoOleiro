@@ -181,7 +181,6 @@ document.addEventListener('keydown',event=>{
   if(event.key!=='Escape')return;
   const control=document.querySelector('.login-language-control.is-open');
   if(control){event.preventDefault();setLoginLanguageOptionsOpen(control,false,true);return}
-  if(document.getElementById('oleiroLanguageLayer'))closeLanguageModal();
 });
 
 function openSharedLanguageDrawer(){
