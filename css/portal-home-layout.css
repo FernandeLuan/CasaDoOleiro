@@ -63,3 +63,57 @@
   .volunteer-home-desktop-primary,
   .volunteer-home-desktop-secondary{gap:14px}
 }
+
+
+/* Home support link: keep text and controls inside the card on narrow screens. */
+.volunteer-home-layout .home-unit-support-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow:hidden;
+  text-decoration:none;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-icon{
+  flex:0 0 52px;
+  min-width:52px;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-link-copy{
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-link-copy strong,
+.volunteer-home-layout .home-unit-support-link .home-unit-link-copy>span{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-chevron{
+  flex:0 0 auto;
+  margin-left:auto;
+}
+@media(max-width:760px){
+  .volunteer-home-layout .home-unit-support-link{
+    gap:10px;
+    padding:14px!important;
+  }
+  .volunteer-home-layout .home-unit-support-link .home-unit-icon{
+    flex-basis:44px;
+    min-width:44px;
+  }
+  .volunteer-home-layout .home-unit-support-link .home-unit-link-copy{
+    font-size:.82rem;
+    line-height:1.45;
+  }
+}
