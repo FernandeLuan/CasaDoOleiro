@@ -117,3 +117,86 @@
     line-height:1.45;
   }
 }
+
+
+/* Match the production support card pattern on both candidate and approved home states. */
+.volunteer-home-layout .home-unit-support-link{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 14px;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:82px;
+  padding:14px!important;
+  box-sizing:border-box;
+  overflow:hidden;
+  border-radius:24px;
+  text-decoration:none;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-icon{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  flex:none;
+  border-radius:12px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  font-size:1.05rem;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-link-copy{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-link-copy strong{
+  display:block;
+  min-width:0;
+  font-size:.68rem;
+  line-height:1.4;
+  font-weight:700;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-link-copy>span{
+  display:block;
+  min-width:0;
+  font-size:.57rem;
+  line-height:1.45;
+  color:var(--muted);
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.volunteer-home-layout .home-unit-support-link .home-unit-chevron{
+  justify-self:end;
+  align-self:center;
+  margin:0;
+  color:var(--muted);
+  font-size:.68rem;
+}
+.volunteer-home-mobile{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.volunteer-home-mobile>.section,
+.volunteer-home-mobile>.hero{
+  margin:0!important;
+}
+.volunteer-home-mobile>.home-unit-support-link{
+  margin:0!important;
+}
+@media(max-width:760px){
+  .volunteer-home-layout .home-unit-support-link{
+    grid-template-columns:44px minmax(0,1fr) 14px;
+    gap:10px;
+    min-height:82px;
+    padding:14px!important;
+  }
+}
