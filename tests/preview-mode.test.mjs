@@ -37,7 +37,7 @@ test('production projects use Firestore and do not store project data in localSt
   assert.ok(service.includes('isPreview:false'));
   assert.doesNotMatch(projects,/isPreview!==true/);
   assert.match(portal,/await window\.OleiroProjects\.saveOwn/);
-  assert.match(navigation,/OleiroProjects\?\.loadAll/);
+  assert.match(projects,/OleiroProjects\?\.loadAll/);\n  assert.doesNotMatch(navigation,/OleiroProjects\?\.loadAll/);
 });
 
 test('Firestore rules isolate project reads by owner or assigned unit and enforce lifecycle transitions',()=>{

@@ -10,7 +10,7 @@
     document.head.appendChild(style);
   }
 
-  function whatsappPhone(value){const raw=String(value||'').trim();if(!raw)return null;const explicitInternational=raw.startsWith('+')||raw.startsWith('00');if(!explicitInternational)return null;const digits=raw.replace(/\D/g,'').replace(/^00/,'');if(digits.length<8||digits.length>15)return null;const display=raw.startsWith('00')?'+'+digits:raw;return {digits,display}}
+  function whatsappPhone(value){const raw=String(value||'').trim();if(!raw)return null;const international=raw.startsWith('+')||raw.startsWith('00');let digits=raw.replace(/\D/g,'').replace(/^00/,'');if(!international&&(digits.length===10||digits.length===11))digits='55'+digits;if(digits.length<8||digits.length>15)return null;const display=raw.startsWith('00')?'+'+digits:raw;return {digits,display}}
   const inflight=new Map();
   const profileCache=new Map();
   const safe=value=>encodeURIComponent(String(value??''));

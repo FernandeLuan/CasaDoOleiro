@@ -248,15 +248,15 @@
     state.managerPlanningBody='';
     if(!samePerson)state.managerPlanningTab=tab;
     render();
-    if(!samePerson){if(typeof afterNavigation==='function')afterNavigation()}
-    else deferProfileRender+=1;
+    if(typeof afterNavigation==='function')afterNavigation();
+    if(samePerson)deferProfileRender+=1;
     try{
       return await baseOpenPerson(id,tab);
     }finally{
       if(samePerson)deferProfileRender=Math.max(0,deferProfileRender-1);
       state.managerPlanningLoading=false;
       if(state.managerPage==='planning'&&String(state.managerPlanningPersonId)===String(id)){
-        if(samePerson&&capturedProfileChanged)render();
+        if(samePerson&&capturedProfileChanged){render();if(typeof afterNavigation==='function')afterNavigation()}
         else if(!state.managerPlanningBody)render();
       }
       capturedProfileChanged=false;

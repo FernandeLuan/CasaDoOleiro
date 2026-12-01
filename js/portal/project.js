@@ -371,7 +371,8 @@
   }
 
   window.volunteerProject=function(){
-    if(state.projectLoading)return '<section class="section" aria-busy="true" aria-live="polite"><div class="oleiro-skeleton portal-project-loading-skeleton" aria-label="Carregando projeto"><div class="oleiro-skeleton-card"><div class="oleiro-skeleton-row"><span class="oleiro-skeleton-circle"></span><span class="oleiro-skeleton-line medium"></span></div><span class="oleiro-skeleton-line"></span><span class="oleiro-skeleton-line"></span><span class="oleiro-skeleton-block tall"></span></div></div></section>';
+    if(state.projectLoading&&!state.projectShowSkeleton)return '<section class="section portal-project-pending" aria-busy="true"><div class="projects-pending-loading"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i><span>Carregando projeto...</span></div></section>';
+    if(state.projectLoading&&state.projectShowSkeleton)return '<section class="section" aria-busy="true" aria-live="polite"><div class="oleiro-skeleton portal-project-loading-skeleton" aria-label="Carregando projeto"><div class="oleiro-skeleton-card"><div class="oleiro-skeleton-row"><span class="oleiro-skeleton-circle"></span><span class="oleiro-skeleton-line medium"></span></div><span class="oleiro-skeleton-line"></span><span class="oleiro-skeleton-line"></span><span class="oleiro-skeleton-block tall"></span></div></div></section>';
     const p=project();
     if(state.volunteerMode==='approved'&&p?.status==='completed')return statusPage(p);
     if(!window.OleiroProjects?.onboardingDone?.())return onboardingPage();
