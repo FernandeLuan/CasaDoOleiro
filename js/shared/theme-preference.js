@@ -4,5 +4,7 @@
  const media=window.matchMedia?.('(prefers-color-scheme: dark)');
  function apply(){const dark=preference==='dark'||(preference==='system'&&!!media?.matches);state.themePreference=preference;state.theme=dark?'dark':'light';document.documentElement.classList.toggle('dark',dark);document.documentElement.dataset.themePreference=preference;}
  window.setThemePreference=function(value){if(!valid.includes(value))return;preference=value;try{localStorage.setItem('oleiro-theme',value)}catch{}apply();};
+ /* Persiste a escolha por delegação, inclusive quando o botão é inserido depois do startup. */
+ document.addEventListener('click',event=>{const button=event.target?.closest?.('.portal-theme-switch [data-theme-choice]');if(!button)return;event.preventDefault();window.setThemePreference(button.dataset.themeChoice);document.querySelectorAll('.portal-theme-switch [data-theme-choice]').forEach(item=>{const selected=item.dataset.themeChoice===button.dataset.themeChoice;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});},true);
  media?.addEventListener?.('change',()=>{if(preference==='system')apply()});apply();
 })();
