@@ -8,23 +8,20 @@ function transitionContentRoot(){
 }
 function renderWithPageTransition(){
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true;
-  if(reduced){render();return}
+  const previous=transitionContentRoot();
+  if(reduced||!previous){render();return}
   if(typeof document.startViewTransition==='function'){
     try{document.startViewTransition(()=>render());return}catch(error){console.warn('Transição de tela indisponível; usando fallback.',error)}
   }
-  const previous=transitionContentRoot();
-  if(!previous){render();return}
+  /* Renderiza sem atraso e anima apenas a nova tela; evita tela vazia e salto de layout. */
   previous.classList.remove('oleiro-page-enter','oleiro-page-leave');
-  previous.classList.add('oleiro-page-leave');
-  window.setTimeout(()=>{
-    render();
-    const next=transitionContentRoot();
-    if(!next)return;
-    next.classList.remove('oleiro-page-leave','oleiro-page-enter');
-    void next.offsetWidth;
-    next.classList.add('oleiro-page-enter');
-    window.setTimeout(()=>next.classList.remove('oleiro-page-enter'),460);
-  },140);
+  render();
+  const next=transitionContentRoot();
+  if(!next)return;
+  next.classList.remove('oleiro-page-leave','oleiro-page-enter');
+  void next.offsetWidth;
+  next.classList.add('oleiro-page-enter');
+  window.setTimeout(()=>next.classList.remove('oleiro-page-enter'),280);
 }
 function installPageTransitionStyles(){
   if(document.getElementById('oleiroPageTransitionStyles'))return;
