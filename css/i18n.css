@@ -256,12 +256,15 @@ body.language-open{overflow:hidden!important;overscroll-behavior:none!important}
 
 /* Installed PWA: the language choices stack above the trigger, not to its left. */
 html.oleiro-standalone-app .login-language-control{
-  flex-direction:column;
-  align-items:flex-end;
-  justify-content:flex-start;
-  gap:5px;
+  display:block;
+  width:52px;
+  max-width:none;
 }
 html.oleiro-standalone-app .login-language-options{
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 5px);
+  display:flex;
   flex-direction:column;
   align-items:stretch;
   justify-content:flex-start;
