@@ -12,6 +12,7 @@ const [login, i18n, styles, entry] = await Promise.all([
 test('login welcome and sign-in actions have English and Spanish translations', () => {
   const required = [
     'Entre com sua conta autorizada para continuar.',
+    'Voluntariado com propósito',
     'Continuar com Google',
     'Continuar com e-mail',
     'ou',
