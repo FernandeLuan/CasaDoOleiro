@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const [home, styles, entry] = await Promise.all([
+  readFile(new URL('../js/portal/home.js', import.meta.url), 'utf8'),
+  readFile(new URL('../css/portal-home-layout.css', import.meta.url), 'utf8'),
+  readFile(new URL('../portal/index.html', import.meta.url), 'utf8')
+]);
+
+test('volunteer home has separate mobile and desktop compositions', () => {
+  assert.ok(home.includes('volunteer-home-mobile'));
+  assert.ok(home.includes('volunteer-home-desktop'));
+  assert.ok(home.includes('volunteer-home-desktop-primary'));
+  assert.ok(home.includes('volunteer-home-desktop-secondary'));
+  assert.ok(home.includes("window.matchMedia?.('(min-width: 1024px)').matches===true"));
+});
+
+test('both compositions reuse the same home data and existing volunteer actions', () => {
+  for (const token of [
+    'const application=state.currentApplication||{}',
+    'const hero=',
+    'const activitySection=',
+    'const planSection=',
+    'const staySection=',
+    'const infoSection=',
+    'const supportCard='
+  ]) assert.ok(home.includes(token), `missing shared home model fragment: ${token}`);
+  for (const action of [
+    "navigateVolunteer('agenda')",
+    "navigateVolunteer('plan')",
+    "navigateVolunteer('info')",
+    'wa.me/5547999504753'
+  ]) assert.ok(home.includes(action), `existing action was lost: ${action}`);
+});
+
+test('home switches its composition when the viewport crosses the desktop breakpoint', () => {
+  assert.ok(home.includes("window.matchMedia?.('(min-width: 1024px)')"));
+  assert.ok(home.includes('breakpoint.addEventListener(\'change\',rerender)'));
+  assert.ok(home.includes("state.volunteerPage!=='home'"));
+  assert.ok(home.includes('window.renderVolunteer()'));
+});
+
+test('desktop uses a two-column layout while mobile keeps a single-column flow', () => {
+  assert.ok(styles.includes('.volunteer-home-desktop{display:none}'));
+  assert.ok(styles.includes('.volunteer-home-mobile{display:block}'));
+  assert.ok(styles.includes('@media(min-width:1024px)'));
+  assert.ok(styles.includes('.volunteer-home-desktop-columns{'));
+  assert.ok(styles.includes('grid-template-columns:minmax(0,1.2fr) minmax(290px,.88fr)'));
+  assert.ok(styles.includes('.volunteer-home-mobile{display:none!important}'));
+});
+
+test('portal entry point loads the dedicated home layout stylesheet', () => {
+  assert.ok(entry.includes('../css/portal-home-layout.css?v=home-layouts-1'));
+});
