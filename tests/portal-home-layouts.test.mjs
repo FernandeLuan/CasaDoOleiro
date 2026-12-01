@@ -103,3 +103,28 @@ test('candidate and approved mobile homes use equal stay and WhatsApp card heigh
   assert.ok(styles.includes('gap:18px'));
   assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
 });
+
+
+test('arrival, departure and WhatsApp cards have equal dimensions in candidate and approved layouts', () => {
+  for (const token of [
+    '.volunteer-home-stay .grid-2>.card,',
+    '.home-unit-support-link{',
+    'height:112px;',
+    'min-height:112px;',
+    'max-height:112px;',
+    'padding:16px!important;',
+    'border-radius:24px;',
+    'gap:18px'
+  ]) assert.ok(styles.includes(token), `missing equal-card rule: ${token}`);
+  assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
+  assert.ok(home.includes("approved?'':infoSection"));
+});
+
+test('WhatsApp card keeps its icon, text and chevron in a fixed three-column layout', () => {
+  assert.ok(styles.includes('grid-template-columns:44px minmax(0,1fr) 14px'));
+  assert.ok(styles.includes('width:44px'));
+  assert.ok(styles.includes('height:44px'));
+  assert.ok(styles.includes('overflow-wrap:anywhere'));
+  assert.ok(styles.includes('justify-self:end'));
+  assert.ok(home.includes('wa.me/5547999504753'));
+});
