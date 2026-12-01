@@ -55,6 +55,7 @@ test('admin account links the participant phone to WhatsApp and keeps account ca
   const html = read('../admin/index.html');
   assert.match(profile, /ensureParticipantWhatsapp/);
   assert.match(profile, /https:\/\/wa\.me\//);
+  assert.match(profile, /\\\+\\d\[\\d\\s\(\)\.\-\]\{6,\}\\d/);
   assert.match(consolidated, /account-contact-card-r70 \.account-person-row\{height:auto!important;min-height:0!important/);
   assert.match(html, /candidate-profile-details\.js\?v=whatsapp-primary-contact-4/);
 });
