@@ -67,7 +67,8 @@ test('WhatsApp support card stays within the mobile viewport without breaking it
     'overflow-wrap:anywhere',
     '.home-unit-chevron',
     'flex:0 0 36px',
-    '@media(max-width:760px)'
+    'display:flex',
+    'justify-content:space-between'
   ]) assert.ok(styles.includes(token), `missing mobile support-card constraint: ${token}`);
   assert.ok(home.includes('home-unit-support-link'));
   assert.ok(home.includes('wa.me/5547999504753'));
