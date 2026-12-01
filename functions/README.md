@@ -19,6 +19,17 @@ No primeiro uso, se necessário:
 gcloud auth application-default login
 ```
 
+## Sincronizar último acesso do Authentication
+
+A tela Admin lê `users/{uid}.lastLoginAt`. O Firebase Authentication mantém o horário real em `metadata.lastSignInTime`, que só pode ser consultado com Admin SDK. Para preencher os registros históricos já existentes, execute a sincronização manual:
+
+```bash
+cd ~/CasaDoOleiro/functions
+npm run admin:sync-last-login
+```
+
+O script percorre as contas do Authentication em páginas, atualiza somente `lastLoginAt` dos documentos `users/{uid}` existentes e não altera permissões, status, perfis ou candidaturas. Contas sem `lastSignInTime` permanecem sem data. Pode ser executado novamente com segurança para atualizar os horários.
+
 ## Auditar um cadastro
 
 Somente leitura/diagnóstico:
