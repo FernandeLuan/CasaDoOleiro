@@ -404,177 +404,48 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
 }
 
 
-/* Candidate Planning desktop: same interaction pattern used by the Admin planning view.
-   The original Portal buttons remain the source; only their desktop presentation changes. */
-.candidate-plan-refactor .candidate-day-activity-grid{display:contents}
-.candidate-plan-refactor .candidate-session-desktop-right{display:none}
-.candidate-plan-refactor .candidate-session-desktop-tools{display:none}
-.candidate-plan-refactor .candidate-plan-add-desktop{display:none!important}
 
-@media(min-width:1280px){
-  .candidate-plan-refactor .candidate-day-activity-grid{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    align-items:stretch;
-    gap:10px;
-    min-width:0;
-  }
-  .candidate-plan-refactor .candidate-day-activity-grid>.activity-card{
-    height:100%;
-    min-width:0;
-    margin:0!important;
-  }
-  .candidate-plan-refactor .candidate-session-actions{display:none!important}
-  .candidate-plan-refactor .candidate-session-desktop-right{
-    display:flex;
-    align-items:flex-start;
-    justify-content:flex-end;
-    gap:6px;
-    flex:0 0 auto;
-    min-width:0;
-    margin-left:auto;
-  }
-  .candidate-plan-refactor .candidate-session-desktop-tools{
-    position:relative;
-    display:flex;
-    align-items:flex-start;
-    justify-content:flex-end;
-    gap:6px;
-    min-width:0;
-    isolation:isolate;
-  }
-  .candidate-plan-refactor .planning-activity-trigger{
-    position:relative;
-    z-index:143;
-    width:29px;
-    height:29px;
-    border:1px solid var(--border);
-    border-radius:9px;
-    background:var(--surface-soft);
-    color:var(--primary);
-    display:grid;
-    place-items:center;
-    cursor:pointer;
-    flex:0 0 auto;
-    transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
-  }
-  .candidate-plan-refactor .planning-activity-trigger:hover{
-    background:var(--primary-soft);
-    border-color:color-mix(in srgb,var(--primary) 28%,var(--border));
-    box-shadow:0 4px 12px rgba(24,42,32,.08);
-  }
-  .candidate-plan-refactor .planning-activity-trigger[aria-expanded="true"]{
-    background:var(--surface);
-    border-color:var(--border);
-    border-left-color:transparent;
-    box-shadow:none;
-    border-radius:8px 9px 9px 8px;
-  }
-  .candidate-plan-refactor .planning-activity-trigger i{
-    transition:transform .2s cubic-bezier(.22,.8,.3,1);
-  }
-  .candidate-plan-refactor .planning-activity-trigger[aria-expanded="true"] i{
-    transform:rotate(45deg) scale(1.18);
-  }
-  .candidate-plan-refactor .planning-activity-menu{
-    position:absolute;
-    right:18px;
-    top:-4px;
-    z-index:142;
-    display:flex;
-    align-items:center;
-    gap:5px;
-    flex-wrap:nowrap;
-    width:max-content;
-    max-width:min(255px,calc(100vw - 66px));
-    padding:6px 17px 6px 6px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:11px 8px 8px 11px;
-    box-shadow:0 12px 26px rgba(24,42,32,.16);
-    transform-origin:right center;
-    clip-path:inset(0 0 0 100% round 11px);
-    transform:translateX(10px) scaleX(.08);
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transition:clip-path .2s cubic-bezier(.22,.8,.3,1),transform .2s cubic-bezier(.22,.8,.3,1),opacity .12s ease,visibility 0s linear .2s;
-  }
-  .candidate-plan-refactor .planning-activity-menu.is-open{
-    clip-path:inset(0 0 0 0 round 11px);
-    transform:translateX(0) scaleX(1);
-    opacity:1;
-    visibility:visible;
-    pointer-events:auto;
-    transition-delay:0s;
-  }
-  .candidate-plan-refactor .planning-activity-action{
-    width:34px;
-    height:34px;
-    border:1px solid var(--border);
-    border-radius:9px;
-    background:var(--surface);
-    color:var(--text);
-    display:grid;
-    place-items:center;
-    cursor:pointer;
-    flex:0 0 auto;
-    font-size:var(--ui-text-md);
-    opacity:0;
-    transform:translateX(8px) scale(.94);
-    transition:opacity .14s ease,transform .18s cubic-bezier(.22,.8,.3,1),background .15s ease,border-color .15s ease;
-  }
-  .candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action{
-    opacity:1;
-    transform:translateX(0) scale(1);
-  }
-  .candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(1){transition-delay:.02s}
-  .candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(2){transition-delay:.04s}
-  .candidate-plan-refactor .planning-activity-menu.is-open .planning-activity-action:nth-last-child(3){transition-delay:.06s}
-  .candidate-plan-refactor .planning-activity-action:hover{background:var(--surface-soft)}
-  .candidate-plan-refactor .planning-activity-action.danger{
-    background:color-mix(in srgb,var(--danger) 15%,var(--surface));
-    color:var(--danger);
-    border-color:color-mix(in srgb,var(--danger) 34%,var(--border));
-  }
-  .candidate-plan-refactor .planning-activity-action.warning{
-    background:var(--primary-soft);
-    color:var(--primary);
-    border-color:transparent;
-  }
-  .candidate-plan-refactor .candidate-plan-add-mobile{display:none!important}
-  .candidate-plan-refactor .candidate-plan-add-desktop{
-    display:grid!important;
-    place-items:center;
-    width:29px;
-    height:29px;
-    min-width:29px;
-    min-height:29px;
-    padding:0!important;
-    border:1px solid var(--border);
-    border-radius:9px;
-    background:var(--surface-soft);
-    color:var(--primary);
-    cursor:pointer;
-    box-shadow:none;
-    flex:0 0 29px;
-    transition:background .16s ease,border-color .16s ease,transform .16s ease;
-  }
-  .candidate-plan-refactor .candidate-plan-add-desktop:hover{
-    background:var(--primary-soft);
-    border-color:color-mix(in srgb,var(--primary) 28%,var(--border));
-    transform:translateY(-1px);
-  }
+/* Planejamento do Portal: mesma composição semanal e ações contextuais do Admin. */
+.candidate-plan-refactor .candidate-plan-weeks{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+  min-width:0;
 }
-@media(prefers-reduced-motion:reduce){
-  .candidate-plan-refactor .planning-activity-trigger,
-  .candidate-plan-refactor .planning-activity-menu,
-  .candidate-plan-refactor .planning-activity-action,
-  .candidate-plan-refactor .candidate-plan-add-desktop{transition:none!important}
+.candidate-plan-refactor .candidate-plan-week{min-width:0}
+.candidate-plan-refactor .candidate-plan-week-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  padding:0 2px 9px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:10px;
 }
-
-
-/* Portal Planning: a mesma interação do Admin em desktop e no app. */
+.candidate-plan-refactor .candidate-plan-week-head>div{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  min-width:0;
+}
+.candidate-plan-refactor .candidate-plan-week-head span{
+  font-size:var(--ui-text-sm);
+  font-weight:800;
+  letter-spacing:.09em;
+  color:var(--primary);
+}
+.candidate-plan-refactor .candidate-plan-week-head strong{
+  font-size:var(--ui-text-md);
+  color:var(--muted);
+  font-weight:650;
+}
+.candidate-plan-refactor .candidate-plan-week-days{display:grid;gap:9px;min-width:0}
+.candidate-plan-refactor .volunteer-plan-days .day-block{
+  min-width:0;
+  width:100%;
+  margin:0;
+}
 .candidate-plan-refactor .candidate-session-actions{display:none!important}
 .candidate-plan-refactor .candidate-session-desktop-right{
   display:flex;
@@ -690,10 +561,7 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   border-color:transparent;
 }
 .candidate-plan-refactor .activity-card{overflow:visible}
-.candidate-plan-refactor .candidate-plan-add-mobile{display:none!important}
-.candidate-plan-refactor .candidate-plan-add-desktop{
-  display:grid!important;
-  place-items:center;
+.candidate-plan-refactor .candidate-plan-add{
   width:29px;
   height:29px;
   min-width:29px;
@@ -703,12 +571,14 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   border-radius:9px;
   background:var(--surface-soft);
   color:var(--primary);
+  display:grid;
+  place-items:center;
   cursor:pointer;
   box-shadow:none;
   flex:0 0 29px;
   transition:background .16s ease,border-color .16s ease,transform .16s ease;
 }
-.candidate-plan-refactor .candidate-plan-add-desktop:hover{
+.candidate-plan-refactor .candidate-plan-add:hover{
   background:var(--primary-soft);
   border-color:color-mix(in srgb,var(--primary) 28%,var(--border));
   transform:translateY(-1px);
@@ -724,11 +594,7 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   min-width:0;
 }
 .candidate-plan-footer-actions.is-single{grid-template-columns:minmax(0,1fr)}
-.candidate-plan-footer-actions .portal-planning-share-bar{
-  width:100%;
-  min-width:0;
-  margin:0;
-}
+.candidate-plan-footer-actions .portal-planning-share-bar{width:100%;min-width:0;margin:0}
 .candidate-plan-footer-actions .planning-share-action{
   width:100%;
   min-width:0;
@@ -761,8 +627,14 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   line-height:1.35;
   color:var(--muted);
 }
+@media(max-width:1050px){
+  .candidate-plan-refactor .candidate-plan-weeks{grid-template-columns:minmax(0,1fr)}
+  .candidate-plan-refactor .candidate-plan-week{width:100%;max-width:760px;margin-inline:auto}
+}
 @media(max-width:640px){
-  .candidate-plan-refactor .candidate-session-desktop-right{gap:5px}
+  .candidate-plan-refactor .candidate-plan-weeks{gap:15px}
+  .candidate-plan-refactor .candidate-plan-week-head{padding-inline:1px}
+  .candidate-plan-refactor .candidate-session-desktop-right,
   .candidate-plan-refactor .candidate-session-desktop-tools{gap:5px}
   .candidate-plan-refactor .planning-activity-menu{
     right:17px;
@@ -773,12 +645,12 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   }
   .candidate-plan-refactor .planning-activity-action{width:32px;height:32px;border-radius:8px}
   .candidate-plan-footer-actions{gap:8px}
-  .candidate-plan-footer-actions .planning-share-action{font-size:.68rem;padding:8px 7px;gap:5px}
+  .candidate-plan-footer-actions .planning-share-action,
   .candidate-plan-footer-actions .candidate-plan-submit{font-size:.68rem;padding:8px 7px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){
   .candidate-plan-refactor .planning-activity-trigger,
   .candidate-plan-refactor .planning-activity-menu,
   .candidate-plan-refactor .planning-activity-action,
-  .candidate-plan-refactor .candidate-plan-add-desktop{transition:none!important}
+  .candidate-plan-refactor .candidate-plan-add{transition:none!important}
 }

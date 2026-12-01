@@ -10,7 +10,7 @@ const [module, styles, planning, portal, preview] = await Promise.all([
   readFile(new URL('../portal-planning-preview.html', import.meta.url), 'utf8')
 ]);
 
-test('desktop candidate action menu reuses existing Portal action buttons and handlers', () => {
+test('Portal candidate and approved-volunteer action menus reuse existing buttons and handlers on every viewport', () => {
   assert.ok(module.includes("card.querySelector(':scope > .candidate-session-actions')"));
   assert.ok(module.includes("state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null"));
   assert.ok(module.includes("const candidateMode=()=>state?.role==='volunteer';"));
@@ -29,28 +29,33 @@ test('desktop candidate action menu reuses existing Portal action buttons and ha
   assert.ok(module.includes('candidateMode()'));
 });
 
-test('mobile and desktop use the same plus menu instead of visible edit, move and delete buttons', () => {
+test('mobile and desktop hide the original action row and expose the same Admin-style plus menu', () => {
   assert.ok(module.includes("actionRow.classList.add('candidate-session-actions')"));
   assert.ok(module.includes('menu.appendChild(action)'));
   assert.ok(styles.includes('.candidate-plan-refactor .candidate-session-actions{display:none!important}'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-session-desktop-tools{'));
+  assert.ok(styles.includes('.candidate-plan-refactor .planning-activity-menu.is-open{'));
   assert.match(styles, /\.candidate-plan-refactor \.candidate-session-desktop-tools\{[\s\S]*?display:flex/);
   assert.match(styles, /\.candidate-plan-refactor \.planning-activity-menu\.is-open/);
 });
 
-test('desktop Planning uses two activity columns only at the desktop breakpoint', () => {
-  assert.ok(styles.includes('.candidate-plan-refactor .candidate-day-activity-grid{display:contents}'));
-  assert.match(styles, /@media\(min-width:1280px\)\s*\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.ok(styles.includes('.candidate-plan-refactor .candidate-day-activity-grid>.activity-card'));
-  assert.ok(styles.includes('gap:10px;'));
+test('desktop Planning uses two week columns, not two activity columns', () => {
+  assert.ok(module.includes('candidate-plan-weeks'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-weeks{'));
+  assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-week-days{display:grid;gap:9px'));
+  assert.ok(!styles.includes('candidate-day-activity-grid'));
 });
-
-test('the Admin-style add-activity plus replaces the full-width button on mobile and desktop', () => {
-  assert.ok(module.includes('candidate-plan-add-desktop'));
-  assert.ok(module.includes('planning-person-add'));
-  assert.ok(module.includes('candidate-plan-add-mobile'));
-  assert.ok(module.includes('if(mobileAdd){'));
-  assert.match(styles, /\.candidate-plan-refactor \.candidate-plan-add-desktop\{[\s\S]*?display:grid!important/);
-  assert.match(styles, /\.candidate-plan-refactor \.candidate-plan-add-mobile\{display:none!important\}/);
+test('Portal agenda follows Admin weekly composition: two week columns, with full-width days inside each week', () => {
+  assert.ok(module.includes('candidate-plan-weeks'));
+  assert.ok(module.includes('candidate-plan-week-head'));
+  assert.ok(module.includes('mondayOf(date)'));
+  assert.ok(module.includes('shortDate(monday)+\' → \'+shortDate(addDays(monday,4))'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-weeks{'));
+  assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-week-days{display:grid;gap:9px'));
+  assert.ok(styles.includes('@media(max-width:1050px)'));
+  assert.ok(!styles.includes('candidate-day-activity-grid'));
 });
 
 test('candidate action menu follows the Admin open-close behavior and accessibility contract', () => {

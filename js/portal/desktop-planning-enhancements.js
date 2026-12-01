@@ -86,42 +86,82 @@
     globalThis.sessionCardVolunteer=wrappedSessionCard;
   }
 
+  function mondayOf(value){
+    const date=new Date(String(value)+'T12:00:00');
+    const day=date.getDay();
+    date.setDate(date.getDate()-((day+6)%7));
+    return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  }
+  function addDays(value,amount){
+    const date=new Date(String(value)+'T12:00:00');
+    date.setDate(date.getDate()+amount);
+    return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  }
+  function shortDate(value){
+    const parts=String(value).split('-');
+    return parts.length===3?parts[2]+'/'+parts[1]:String(value);
+  }
   function decorateAgenda(html,editable){
-    if(!candidateMode()||!editable||typeof html!=='string'||!html.includes('day-block'))return html;
+    if(!candidateMode()||typeof html!=='string'||!html.includes('day-block'))return html;
     const template=document.createElement('template');
     template.innerHTML=html;
-    template.content.querySelectorAll('.day-block[id^="vday-"]').forEach(day=>{
+    const days=[...template.content.querySelectorAll('.volunteer-plan-days > .day-block')];
+    if(!days.length)return html;
+
+    /* Reproduz a composição semanal da agenda individual do Admin:
+       duas semanas lado a lado no desktop, dias empilhados dentro de cada semana. */
+    const firstStayDate=volunteerStayDates()?.[0]||days[0].id.slice(5);
+    const firstMonday=mondayOf(firstStayDate);
+    const weeks=new Map();
+    days.forEach(day=>{
       const date=String(day.id||'').slice(5);
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+      const monday=mondayOf(date);
+      if(!weeks.has(monday))weeks.set(monday,[]);
+      weeks.get(monday).push(day);
 
-      const cards=[...day.children].filter(node=>node.classList?.contains('activity-card'));
-      if(cards.length&&!day.querySelector(':scope > .candidate-day-activity-grid')){
-        const grid=document.createElement('div');
-        grid.className='candidate-day-activity-grid';
-        cards.forEach(card=>grid.appendChild(card));
-        const title=day.querySelector(':scope > .day-title');
-        if(title)title.after(grid);else day.prepend(grid);
-      }
-
-      const mobileAdd=[...day.children].find(node=>node.matches?.('button.btn-block'));
-      if(mobileAdd){
-        mobileAdd.classList.add('candidate-plan-add-mobile');
-        const titleActions=day.querySelector(':scope > .day-title .day-title-actions');
-        if(titleActions&&!titleActions.querySelector('.candidate-plan-add-desktop')){
-          const add=document.createElement('button');
-          add.type='button';
-          add.className='planning-person-add candidate-plan-add-desktop';
-          add.title='Adicionar atividade em '+date;
-          add.setAttribute('aria-label',add.title);
-          add.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i>';
-          add.setAttribute('onclick',"event.preventDefault();event.stopPropagation();closeCandidatePlanningActions();openActivityModal('"+safe(date)+"')");
-          titleActions.appendChild(add);
-        }
+      const titleActions=day.querySelector(':scope > .day-title .day-title-actions');
+      const oldAdd=[...day.children].find(node=>node.matches?.('button.btn-block'));
+      if(oldAdd)oldAdd.remove();
+      const canAdd=editable&&typeof openActivityModal==='function'&&
+        !(typeof blockedDayReason==='function'&&blockedDayReason(date));
+      if(canAdd&&titleActions&&!titleActions.querySelector('.candidate-plan-add')){
+        const add=document.createElement('button');
+        add.type='button';
+        add.className='planning-person-add candidate-plan-add';
+        add.title='Adicionar atividade em '+shortDate(date);
+        add.setAttribute('aria-label',add.title);
+        add.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i>';
+        add.setAttribute('onclick',"event.preventDefault();event.stopPropagation();closeCandidatePlanningActions();openActivityModal('"+safe(date)+"')");
+        titleActions.appendChild(add);
       }
     });
+
+    const list=template.content.querySelector('.volunteer-plan-days');
+    if(!list)return html;
+    const weekGrid=document.createElement('div');
+    weekGrid.className='candidate-plan-weeks';
+    [...weeks.entries()].sort(([a],[b])=>a.localeCompare(b)).forEach(([monday,weekDays])=>{
+      const week=document.createElement('section');
+      week.className='candidate-plan-week';
+      const heading=document.createElement('header');
+      heading.className='candidate-plan-week-head';
+      const copy=document.createElement('div');
+      const label=document.createElement('span');
+      label.textContent='SEMANA '+(Math.floor((new Date(monday+'T12:00:00')-new Date(firstMonday+'T12:00:00'))/604800000)+1);
+      const range=document.createElement('strong');
+      range.textContent=shortDate(monday)+' → '+shortDate(addDays(monday,4));
+      copy.append(label,range);
+      heading.appendChild(copy);
+      const weekDaysRoot=document.createElement('div');
+      weekDaysRoot.className='candidate-plan-week-days';
+      weekDays.sort((a,b)=>a.id.localeCompare(b.id)).forEach(day=>weekDaysRoot.appendChild(day));
+      week.append(heading,weekDaysRoot);
+      weekGrid.appendChild(week);
+    });
+    list.replaceWith(weekGrid);
     return template.innerHTML;
   }
-
   const baseAgenda=window.volunteerAgendaContent||globalThis.volunteerAgendaContent;
   if(typeof baseAgenda==='function'){
     const wrappedAgenda=function(editable=false){
