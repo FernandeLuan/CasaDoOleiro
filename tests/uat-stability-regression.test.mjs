@@ -222,12 +222,16 @@ test('Admin history uses the compatible Firestore reader and surfaces query fail
 });
 
 
-test('volunteer WhatsApp links preserve explicit international dialing codes',async()=>{
+test('volunteer and emergency WhatsApp icons use normalized international numbers',async()=>{
   const profile=await read('../js/admin/candidate-profile-details.js');
-  assert.ok(profile.includes("raw.startsWith('+')||raw.startsWith('00')"));
+  const emergency=await read('../js/admin/emergency-contact.js');
+  assert.ok(profile.includes("raw.replace(/\\D/g,'').replace(/^00/,'')"));
+  assert.ok(profile.includes('account-whatsapp-icon-r74'));
   assert.ok(!profile.includes("digits='55'+digits"));
   assert.ok(profile.includes('https://wa.me/'));
   assert.ok(profile.includes('phone=whatsappPhone(phones[index])'));
+  assert.ok(emergency.includes('https://wa.me/'));
+  assert.ok(emergency.includes('account-whatsapp-icon-r74'));
 });
 
 test('desktop admin shell keeps native vertical page scrolling enabled',async()=>{
