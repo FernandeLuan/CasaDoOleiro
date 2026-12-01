@@ -11,6 +11,28 @@
     const display=raw.startsWith('00')?'+'+digits:raw;
     return {digits,display}
   }
+  function ensureParticipantWhatsapp(row){
+    if(!row||row.querySelector('.account-whatsapp-pill-r74'))return;
+    const walker=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){
+      const raw=String(node.nodeValue||''),display=raw.trim();
+      if(!/^\+\d[\d\s().-]{6,}\d$/.test(display))continue;
+      const digits=display.replace(/\\D/g,'');
+      if(digits.length<8||digits.length>15)continue;
+      const parent=node.parentElement;
+      if(!parent||parent.closest('a,button,script,style'))continue;
+      const link=document.createElement('a');
+      link.className='account-whatsapp-pill-r74';
+      link.href='https://wa.me/'+digits;
+      link.target='_blank';link.rel='noopener noreferrer';
+      link.setAttribute('aria-label','Conversar com '+(row.querySelector('strong')?.textContent||'voluntário')+' pelo WhatsApp');
+      link.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>'+escapeHtml(display)+'</span>';
+      node.parentNode.replaceChild(link,node);
+      row.classList.add('account-person-main-r74');
+      return;
+    }
+  }
   function genderLabel(value){return value==='female'?'Feminino':value==='male'?'Masculino':'Não informado'}
   function participantGender(p,index){const genders=Array.isArray(p?.participantGenders)?p.participantGenders:[];return genders[index]||(index===0?p?.gender:'')||''}
   if(!document.getElementById('accountWhatsappLinkStyles')){const style=document.createElement('style');style.id='accountWhatsappLinkStyles';style.textContent='.account-whatsapp-pill-r74{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:7px;width:max-content;max-width:100%;margin:4px 0 0;padding:5px 8px;border:1px solid #25D366;border-radius:10px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.62rem;font-weight:700;text-decoration:none;white-space:nowrap}.account-whatsapp-pill-r74 i{font-size:.88rem}.account-whatsapp-pill-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px}.account-person-main-r74{display:grid!important;justify-items:start;gap:3px}.account-phone-pill-row-r74{display:grid;justify-items:start;gap:2px}';document.head.appendChild(style)}
@@ -104,6 +126,7 @@
               detail.classList.add('account-person-main-r74');
             }
           }
+          ensureParticipantWhatsapp(row);
           detail.querySelector('.account-whatsapp-link')?.remove();
           detail.querySelector('.account-phone-inline-r71')?.classList.remove('account-phone-inline-r71');
         }

@@ -47,3 +47,24 @@ test('volunteer account exposes System, Light and Dark appearance controls', () 
   assert.match(theme, /prefers-color-scheme: dark/);
   assert.ok(portalCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
 });
+
+
+test('admin account links the participant phone to WhatsApp and keeps account cards content-sized', () => {
+  const profile = read('../js/admin/candidate-profile-details.js');
+  const consolidated = read('../js/admin/account-consolidated.js');
+  const html = read('../admin/index.html');
+  assert.match(profile, /ensureParticipantWhatsapp/);
+  assert.match(profile, /https:\/\/wa\.me\//);
+  assert.match(profile, /\\\+\\d\[\\d\\s\(\)\.\-\]\{6,\}\\d/);
+  assert.match(consolidated, /account-contact-card-r70 \.account-person-row\{height:auto!important;min-height:0!important/);
+  assert.match(html, /candidate-profile-details\.js\?v=whatsapp-primary-contact-4/);
+});
+
+test('profile navigation uses one neutral transition instead of opposite directional animations', () => {
+  const polish = read('../js/admin/profile-polish.js');
+  const html = read('../admin/index.html');
+  assert.match(polish, /ui-enter-forward/);
+  assert.match(polish, /ui-enter-back/);
+  assert.match(polish, /profileNeutralEnter/);
+  assert.match(html, /profile-polish\.js\?v=neutral-profile-motion-2/);
+});
