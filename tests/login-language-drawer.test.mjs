@@ -35,9 +35,12 @@ test('login language choices expand horizontally to the left of the trigger', ()
   for (const lang of ['pt', 'en', 'es']) assert.ok(entry.includes(`data-language="${lang}"`));
   assert.ok(i18n.includes("trigger?.closest?.('.login-language-control')"));
   assert.ok(i18n.includes('setLoginLanguageOptionsOpen'));
+  assert.ok(i18n.includes("translateText('Fechar opções de idioma')"));
   assert.ok(i18n.includes("document.addEventListener('click'"));
   assert.ok(i18n.includes("event.key!=='Escape'"));
-  assert.ok(!i18n.includes("document.body.classList.add('language-open')"));
+  const loginOpen = i18n.slice(i18n.indexOf('function openLanguageModal('), i18n.indexOf('function closeLoginLanguageOptions('));
+  assert.ok(!loginOpen.includes("document.body.classList.add('language-open')"));
+  assert.ok(i18n.includes('syncLoginLanguageOptions()'));
 });
 
 test('login language options animate from the trigger side and remain compact on mobile', () => {
