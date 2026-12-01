@@ -12,8 +12,8 @@
   }
   .volunteer-home-desktop-top{
     display:grid;
-    gap:16px;
-    margin-bottom:18px;
+    gap:12px;
+    margin-bottom:12px;
   }
   .volunteer-home-desktop .volunteer-home-hero{
     margin:0!important;
@@ -23,13 +23,13 @@
     display:grid;
     grid-template-columns:minmax(0,1.2fr) minmax(290px,.88fr);
     align-items:start;
-    gap:18px;
+    gap:12px;
   }
   .volunteer-home-desktop-primary,
   .volunteer-home-desktop-secondary{
     display:grid;
     align-content:start;
-    gap:18px;
+    gap:12px;
     min-width:0;
   }
   .volunteer-home-desktop .section{
@@ -43,7 +43,7 @@
   }
   .volunteer-home-desktop .volunteer-home-stay .grid-2{
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
+    gap:12px;
   }
   .volunteer-home-desktop .volunteer-home-stay .card{
     min-width:0;
@@ -58,10 +58,10 @@
 @media(min-width:1024px) and (max-width:1199px){
   .volunteer-home-desktop-columns{
     grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr);
-    gap:14px;
+    gap:12px;
   }
   .volunteer-home-desktop-primary,
-  .volunteer-home-desktop-secondary{gap:14px}
+  .volunteer-home-desktop-secondary{gap:12px}
 }
 
 
