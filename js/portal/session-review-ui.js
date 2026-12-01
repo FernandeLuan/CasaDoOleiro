@@ -56,7 +56,7 @@
       setActions(card,`<div class="activity-actions"><button class="btn btn-soft" type="button" disabled><i class="fa-solid fa-clock"></i>${escapeHtml(text('review.awaiting'))}</button></div>`);return root.innerHTML;
     }
     if(raw.adminAdjustmentStatus==='requested'){
-      card.classList.add('r31-card-warning');addBadge(card,text('portal.activity.adjustRequested'),'warning');insertReview(card,reviewBlock(text('review.adjustReason'),raw.adminAdjustmentNote||text('review.sessionAdjustment'),{tone:'warning'}));
+      card.classList.add('r31-card-warning');insertReview(card,reviewBlock(text('review.adjustReason'),raw.adminAdjustmentNote||text('review.sessionAdjustment'),{tone:'warning'}));
       setActions(card,`<div class="activity-actions candidate-session-actions"><button class="btn btn-outline review-action-warning" type="button" onclick="openR31VolunteerSessionEditor('${safe(raw.id)}')"><i class="fa-solid fa-pen"></i>${escapeHtml(text('review.adjustActivity'))}</button></div>`);return root.innerHTML;
     }
     if(raw.adminAdjustmentStatus==='analysis'){

@@ -818,22 +818,22 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   border:1px solid var(--border)!important;border-radius:12px!important;
   background:var(--surface)!important;color:var(--muted)!important;
   box-shadow:0 1px 5px rgba(30,48,38,.035)!important;text-align:center!important;
-  font-size:1rem!important;line-height:1.45!important;box-sizing:border-box!important
+  font-size:.94rem!important;line-height:1.45!important;box-sizing:border-box!important
 }
-#app .candidate-plan-week-days>.day-block>.activity-card .activity-row h4{font-size:1.2rem!important;line-height:1.32!important}
-#app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-main>span{font-size:1rem!important;line-height:1.45!important}
+#app .candidate-plan-week-days>.day-block>.activity-card .activity-row h4{font-size:1.1rem!important;line-height:1.32!important}
+#app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-main>span{font-size:.94rem!important;line-height:1.45!important}
 #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description,
-#app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description strong{font-size:1rem!important;line-height:1.5!important}
+#app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description strong{font-size:.94rem!important;line-height:1.5!important}
 #app .candidate-plan-week-days>.day-block>.volunteer-day-title{min-height:66px!important;padding:13px 17px!important}
-#app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{font-size:1.15rem!important}
-#app .candidate-plan-week-head span,#app .candidate-plan-week-head strong{font-size:1rem!important}
+#app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{font-size:1.05rem!important}
+#app .candidate-plan-week-head span,#app .candidate-plan-week-head strong{font-size:.94rem!important}
 #app .activity-card .r31-review-divider{margin:0 17px 11px!important;width:calc(100% - 34px)!important}
 #app .activity-card .r31-review-details{display:grid!important;gap:5px!important;padding:0 17px 16px!important;margin:0!important;box-sizing:border-box!important}
 #app .activity-card .r31-review-block{display:grid!important;gap:5px!important;min-width:0;padding:0!important;margin:0!important}
-#app .activity-card .r31-review-block>strong{font-size:1rem!important;line-height:1.4!important}
-#app .activity-card .r31-review-block>p{margin:0!important;padding:0!important;font-size:1rem!important;line-height:1.5!important}
+#app .activity-card .r31-review-block>strong{font-size:.94rem!important;line-height:1.4!important}
+#app .activity-card .r31-review-block>p{margin:0!important;padding:0!important;font-size:.94rem!important;line-height:1.5!important}
 #app .activity-card .planning-activity-trigger.is-direct{background:var(--primary-soft)!important;color:var(--primary)!important;border-color:color-mix(in srgb,var(--primary) 26%,var(--border))!important}
-#app .activity-card .planning-activity-trigger.is-direct i{transform:none!important;font-size:1rem!important}
+#app .activity-card .planning-activity-trigger.is-direct i{transform:none!important;font-size:.94rem!important}
 @media(max-width:1050px){
   #app .candidate-plan-week-days>.day-block>.activity-card .activity-row{padding:14px!important}
   #app .candidate-plan-week-days>.day-block>.candidate-empty-activity{padding:14px!important}
@@ -842,11 +842,11 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   #app .candidate-plan-week-days>.day-block>.activity-card{min-height:0!important}
   #app .candidate-plan-week-days>.day-block>.activity-card .activity-row{min-height:0;padding:11px!important}
   #app .candidate-plan-week-days>.day-block>.candidate-empty-activity{min-height:82px!important;margin:9px 9px 10px!important;padding:11px!important;font-size:.85rem!important}
-  #app .candidate-plan-week-days>.day-block>.activity-card .activity-row h4{font-size:1rem!important}
+  #app .candidate-plan-week-days>.day-block>.activity-card .activity-row h4{font-size:.94rem!important}
   #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-main>span,
   #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description,
   #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description strong{font-size:.85rem!important}
-  #app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{font-size:1rem!important}
+  #app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{font-size:.94rem!important}
   #app .candidate-plan-week-head span,#app .candidate-plan-week-head strong{font-size:.85rem!important}
   #app .activity-card .r31-review-divider{margin:0 11px 9px!important;width:calc(100% - 22px)!important}
   #app .activity-card .r31-review-details{padding:0 11px 12px!important}

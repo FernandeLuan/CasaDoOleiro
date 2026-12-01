@@ -204,3 +204,15 @@ test('desktop planning typography is enlarged and adjustment guidance aligns wit
   assert.ok(styles.includes('padding:0 17px 16px!important;'));
   assert.ok(styles.includes('#app .activity-card .r31-review-divider'));
 });
+
+
+test('requested adjustment card does not repeat its status as an inline badge', () => {
+  const requestedBlock=module.split("if(raw.adminAdjustmentStatus==='requested')")[1]?.split("if(raw.adminAdjustmentStatus==='analysis')")[0]||'';
+  assert.ok(requestedBlock.includes('insertReview(card'));
+  assert.ok(!requestedBlock.includes('addBadge(card'));
+});
+test('desktop planning typography uses a balanced intermediate scale', () => {
+  assert.ok(styles.includes('font-size:1.1rem!important;line-height:1.32!important'));
+  assert.ok(styles.includes('font-size:.94rem!important;line-height:1.45!important'));
+  assert.ok(!styles.includes('font-size:1.2rem!important;line-height:1.32!important'));
+});
