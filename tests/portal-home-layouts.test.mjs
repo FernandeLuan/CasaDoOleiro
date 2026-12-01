@@ -53,3 +53,21 @@ test('desktop uses a two-column layout while mobile keeps a single-column flow',
 test('portal entry point loads the dedicated home layout stylesheet', () => {
   assert.ok(entry.includes('../css/portal-home-layout.css?v=home-layouts-1'));
 });
+
+
+test('WhatsApp support card stays within the mobile viewport without breaking its controls', () => {
+  for (const token of [
+    '.home-unit-support-link{',
+    'max-width:100%',
+    'min-width:0',
+    'box-sizing:border-box',
+    'overflow:hidden',
+    '.home-unit-link-copy',
+    'overflow-wrap:anywhere',
+    '.home-unit-chevron',
+    'flex:0 0 auto',
+    '@media(max-width:760px)'
+  ]) assert.ok(styles.includes(token), `missing mobile support-card constraint: ${token}`);
+  assert.ok(home.includes('home-unit-support-link'));
+  assert.ok(home.includes('wa.me/5547999504753'));
+});
