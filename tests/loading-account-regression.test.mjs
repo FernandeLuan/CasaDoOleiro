@@ -42,8 +42,8 @@ test('changing a volunteer profile tab resets the page scroll', () => {
 test('primary and emergency contact phone numbers render WhatsApp links for Brazilian local numbers', () => {
   const account = read('../js/admin/candidate-detail-data.js');
   const emergency = read('../js/admin/account-emergency-live.js');
-  assert.match(account, /digits\.length===10\|\|digits\.length===11\)digits='55'\+digits/);
+  assert.match(account, /digits\.length===10\|\|digits\.length===11\)\)digits='55'\+digits/);
   assert.match(account, /account-emergency-whatsapp-r74/);
   assert.match(account, /accountPhoneMarkup\(person\.phone,person\.name\)/);
-  assert.match(emergency, /digits\.length===10\|\|digits\.length===11\)digits='55'\+digits/);
+  assert.match(emergency, /digits\.length===10\|\|digits\.length===11\)\)digits='55'\+digits/);
 });
