@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <meta name="theme-color" content="#315f48">
+  <title>Prévia visual — Planejamento do candidato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/i18n.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/modal-system.css">
+  <link rel="stylesheet" href="css/stable.css">
+  <link rel="stylesheet" href="css/ui-foundation.css">
+  <link rel="stylesheet" href="css/product-current.css">
+  <link rel="stylesheet" href="css/activity-flow.css">
+  <link rel="stylesheet" href="css/portal-home-layout.css">
+  <link rel="stylesheet" href="css/portal-planning-layout.css">
+  <style>
+    body{margin:0;background:var(--bg,#f3f6f2);font-family:var(--font-body,'Poppins',sans-serif)}
+    .planning-preview-toolbar{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+    .planning-preview-heading{min-width:0}
+    .planning-preview-heading strong{display:block;font-size:.76rem;color:var(--text)}
+    .planning-preview-heading small{display:block;margin-top:2px;font-size:.58rem;color:var(--muted)}
+    .planning-preview-states{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+    .planning-preview-states button{min-height:36px;border:1px solid var(--border);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--text);font:600 .61rem var(--font-body,'Poppins',sans-serif)}
+    .planning-preview-states button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+    .planning-preview-app{min-height:calc(100vh - 62px)}
+    .planning-preview-sidebar{display:none}
+    .planning-preview-app>.page{width:100%;max-width:none;margin:0;padding:18px 16px 44px}
+    .planning-preview-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:10px 14px;border-radius:12px;background:#26372d;color:white;font-size:.68rem;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .18s ease}
+    .planning-preview-toast.is-visible{opacity:1}
+    @media(min-width:1024px){
+      body{min-height:100dvh}
+      .planning-preview-app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100dvh - 61px)}
+      .planning-preview-sidebar{display:flex;flex-direction:column;gap:7px;padding:20px 14px;background:var(--surface);border-right:1px solid var(--border)}
+      .planning-preview-sidebar-brand{display:flex;align-items:center;gap:10px;padding:8px 6px 18px;margin-bottom:8px;border-bottom:1px solid var(--border);font-size:.78rem;font-weight:700}
+      .planning-preview-sidebar-brand i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--primary);color:white}
+      .planning-preview-sidebar-item{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 11px;border-radius:12px;color:var(--muted);font-size:.67rem;font-weight:600}
+      .planning-preview-sidebar-item.active{background:var(--primary);color:white}
+      .planning-preview-app>.page{min-width:0;padding:24px clamp(18px,2vw,32px) 48px}
+    }
+    @media(max-width:760px){
+      .planning-preview-toolbar{align-items:flex-start;flex-direction:column;gap:9px;padding:11px 14px}
+      .planning-preview-states{width:100%;overflow-x:auto}
+      .planning-preview-states button{flex:1;white-space:nowrap}
+      .planning-preview-app>.page{padding:14px 14px 32px}
+    }
+  </style>
+</head>
+<body>
+  <header class="planning-preview-toolbar">
+    <div class="planning-preview-heading">
+      <strong>Prévia visual — Planejamento do candidato</strong>
+      <small>Dados fictícios · Sem Firebase · Sem gravação de dados reais</small>
+    </div>
+    <div class="planning-preview-states" role="group" aria-label="Estado de demonstração do planejamento">
+      <button type="button" id="statusDraft" aria-pressed="false" onclick="setPlanningDemoStatus('draft')">Rascunho</button>
+      <button type="button" id="statusAdjustments" aria-pressed="true" onclick="setPlanningDemoStatus('adjustments')">Ajustes</button>
+      <button type="button" id="statusSubmitted" aria-pressed="false" onclick="setPlanningDemoStatus('submitted')">Enviado</button>
+    </div>
+  </header>
+
+  <div class="planning-preview-app">
+    <aside class="planning-preview-sidebar" aria-label="Navegação de demonstração">
+      <div class="planning-preview-sidebar-brand"><i class="fa-solid fa-seedling"></i><span>Casa do Oleiro</span></div>
+      <div class="planning-preview-sidebar-item"><i class="fa-solid fa-house"></i> Início</div>
+      <div class="planning-preview-sidebar-item active"><i class="fa-solid fa-calendar-plus"></i> Planejamento</div>
+      <div class="planning-preview-sidebar-item"><i class="fa-solid fa-seedling"></i> Projeto</div>
+      <div class="planning-preview-sidebar-item"><i class="fa-solid fa-user"></i> Conta</div>
+    </aside>
+    <main class="page" id="planningPreview"></main>
+  </div>
+  <div class="planning-preview-toast" id="planningPreviewToast" role="status" aria-live="polite"></div>
+
+  <script>
+    var state=window.state={
+      role:'volunteer',
+      volunteerMode:'candidate',
+      volunteerPage:'plan',
+      volunteerPlanStatus:'adjustments',
+      volunteerAgendaPageIndex:0,
+      volunteerAgendaPageCache:{},
+      volunteerPlanningLoadedFor:'demo-application',
+      volunteerPlanningFailedFor:null,
+      currentApplication:{
+        id:'demo-application',
+        status:'adjustments',
+        active:true,
+        unitId:'rodeio',
+        unitName:'Rodeio',
+        stayStart:'2026-12-01',
+        stayEnd:'2026-12-24',
+        planningSubmittedAt:null
+      },
+      currentSession:{uid:'demo-user',email:'voluntario@example.test',profile:{name:'Voluntário de demonstração'}},
+      activities:[
+        {id:'demo-act-1',name:'Organizar a biblioteca',description:'Apoiar a separação e organização dos livros e materiais',duration:60,period:'Manhã',dates:['2026-12-02','2026-12-07']},
+        {id:'demo-act-2',name:'Apoiar a organização dos espaços',description:'Preparar e organizar os ambientes para as atividades da unidade',duration:90,period:'Tarde',dates:['2026-12-03','2026-12-08']},
+        {id:'demo-act-3',name:'Acompanhar atividades em grupo',description:'Dar apoio aos responsáveis durante as atividades com os grupos',duration:60,period:'Manhã',dates:['2026-12-10']}
+      ],
+      sessions:[
+        {id:'demo-session-1',activityId:'demo-act-1',activityName:'Organizar a biblioteca',date:'2026-12-02',duration:60,period:'Manhã',status:'proposed',groupId:'A'},
+        {id:'demo-session-2',activityId:'demo-act-2',activityName:'Apoiar a organização dos espaços',date:'2026-12-03',duration:90,period:'Tarde',status:'proposed',groupId:'B'},
+        {id:'demo-session-3',activityId:'demo-act-1',activityName:'Organizar a biblioteca',date:'2026-12-07',duration:60,period:'Manhã',status:'proposed',groupId:'A'},
+        {id:'demo-session-4',activityId:'demo-act-2',activityName:'Apoiar a organização dos espaços',date:'2026-12-08',duration:90,period:'Tarde',status:'proposed',groupId:'B'},
+        {id:'demo-session-5',activityId:'demo-act-3',activityName:'Acompanhar atividades em grupo',date:'2026-12-10',duration:60,period:'Manhã',status:'proposed',groupId:'A'}
+      ]
+    };
+
+    function t(key,values){
+      var messages={
+        'portal.nav.planning':'Planejamento',
+        'portal.plan.title':'Meu planejamento',
+        'portal.plan.summary':'Resumo do planejamento',
+        'portal.plan.noPeriod':'Não há período de estadia definido.',
+        'portal.plan.noActivity':'Nenhuma atividade prevista para este dia.',
+        'portal.plan.adjust':'Ajustes solicitados',
+        'portal.plan.viewGuidance':'Ver orientação sobre os ajustes',
+        'portal.profile.preparing':'Em preparação',
+        'portal.profile.analysis':'Em análise pela equipe',
+        'portal.profile.adjustments':'Ajustes solicitados',
+        'portal.profile.approved':'Aprovado',
+        'portal.home.periodConfirm':'Período a confirmar',
+        'portal.home.submittedBody':'Seu planejamento foi enviado e está aguardando análise da equipe.',
+        'portal.plan.resendButton':'Reenviar planejamento',
+        'portal.plan.sendButton':'Enviar planejamento',
+        'portal.plan.addBeforeSend':'Adicione pelo menos uma atividade para enviar o planejamento.',
+        'portal.agenda.loadError':'Não foi possível carregar o planejamento.',
+        'common.loadingActivities':'Carregando atividades',
+        'common.retry':'Tentar novamente',
+        'action.addActivity':'Adicionar atividade',
+        'planning.share.whatsapp':'Compartilhar planejamento no WhatsApp',
+        'planning.share.heading':'Planejamento do voluntário',
+        'planning.share.status':'Status',
+        'planning.share.unit':'Unidade',
+        'planning.share.period':'Período',
+        'planning.share.observation':'Observação'
+      };
+      var value=messages[key]||key;
+      if(key==='portal.home.activitiesCount')return (values?.count||0)+' atividades';
+      if(key==='portal.home.sessionsCount')return (values?.count||0)+' sessões';
+      if(key==='portal.plan.hoursPlanned')return 'Horas planejadas';
+      if(key==='portal.session.group')return 'Grupo '+(values?.group||'');
+      return value;
+    }
+    function escapeHtml(value){
+      return String(value??'').replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]});
+    }
+    function currentLocale(){return 'pt-BR'}
+    function fmtDate(value,withWeekday){
+      if(!value)return '—';
+      var date=new Date(String(value).slice(0,10)+'T12:00:00');
+      return new Intl.DateTimeFormat('pt-BR',withWeekday?{weekday:'long',day:'2-digit',month:'short'}:{day:'2-digit',month:'short'}).format(date);
+    }
+    function dayName(value){return new Intl.DateTimeFormat('pt-BR',{weekday:'long'}).format(new Date(value+'T12:00:00'))}
+    function calendarMonthLabel(value){return new Intl.DateTimeFormat('pt-BR',{month:'short'}).format(new Date(value+'T12:00:00')).replace('.','').toUpperCase()}
+    function volunteerStayDates(){return window.planningEligibleDatesFor(state.currentApplication)}
+    function getSessions(date){
+      return state.sessions.filter(function(row){return row.date===date}).map(function(row){
+        var activity=state.activities.find(function(item){return String(item.id)===String(row.activityId)})||{};
+        return {sessionId:row.id,date:row.date,status:row.status,group:row.groupId,activity:activity,raw:row};
+      });
+    }
+    function sessionCardVolunteer(session,editable){
+      var activity=session.activity||{};
+      return '<article class="activity-card"><div class="activity-row"><div><h4>'+escapeHtml(activity.name||'Atividade')+'</h4><p>'+Number(activity.duration||60)+' min · '+escapeHtml(activity.period||'Sem preferência')+' · Grupo '+escapeHtml(session.group||'A definir')+'</p></div><span class="badge">Proposta</span></div>'+(editable?'<div class="activity-actions candidate-session-actions"><button class="btn btn-outline" type="button" onclick="showPlanningPreviewAction(\'Editar atividade\')">Editar</button><button class="btn btn-outline" type="button" onclick="showPlanningPreviewAction(\'Mover atividade\')">Mover</button><button class="btn btn-danger-soft" type="button" onclick="showPlanningPreviewAction(\'Excluir atividade\')">Excluir</button></div>':'')+'</article>';
+    }
+    function volunteerDayAdjustment(date){
+      if(state.volunteerPlanStatus!=='adjustments'||date!=='2026-12-10')return null;
+      return {note:'Revise a duração e a distribuição desta atividade.'};
+    }
+    function activityPeriodValue(session,activity){return session?.period||activity?.period||'Manhã'}
+    function blockedDayReason(date){return ''}
+    function openActivityModal(date){showPlanningPreviewAction('Adicionar atividade em '+fmtDate(date,true))}
+    function moveSessionById(){showPlanningPreviewAction('Mover atividade')}
+    function requestDeletePlanningSession(){showPlanningPreviewAction('Excluir atividade')}
+    function scrollPageTop(){window.scrollTo({top:0,behavior:'smooth'})}
+    function scrollToVolunteerDay(date){var item=document.getElementById('vday-'+date);item?.scrollIntoView({behavior:'smooth',block:'start'})}
+    var modalRoot={querySelectorAll:function(){return []},querySelector:function(){return null}};
+    function closeModal(){}
+    function render(){
+      var root=document.getElementById('planningPreview');
+      if(root&&typeof volunteerPlan==='function')root.innerHTML=volunteerPlan();
+    }
+    function showPlanningPreviewAction(label){
+      var toast=document.getElementById('planningPreviewToast');
+      toast.textContent='Demonstração visual: '+label+'.';
+      toast.classList.add('is-visible');
+      window.clearTimeout(window.__planningPreviewToastTimer);
+      window.__planningPreviewToastTimer=window.setTimeout(function(){toast.classList.remove('is-visible')},2200);
+    }
+    function showToast(message){showPlanningPreviewAction(message)}
+    function setPlanningDemoStatus(status){
+      state.volunteerPlanStatus=status;
+      state.currentApplication.status=status==='submitted'?'analysis':status;
+      state.currentApplication.planningSubmittedAt=status==='submitted'?'2026-11-30T12:00:00.000Z':null;
+      render();
+      ['draft','adjustments','submitted'].forEach(function(value){
+        document.getElementById('status'+value.charAt(0).toUpperCase()+value.slice(1))?.setAttribute('aria-pressed',String(value===status));
+      });
+    }
+  </script>
+  <script src="js/shared/domain-rules.js"></script>
+  <script src="js/shared/planning-days.js"></script>
+  <script src="js/portal/planejamento.js"></script>
+  <script src="js/portal/planning-days.js"></script>
+  <script>
+    // A demonstração não grava informações e não acessa Firebase.
+    window.submitPlan=function(){showPlanningPreviewAction('Enviar planejamento')};
+    window.sharePortalPlanningWhatsApp=function(){showPlanningPreviewAction('Compartilhar no WhatsApp')};
+    render();
+  </script>
+</body>
+</html>
