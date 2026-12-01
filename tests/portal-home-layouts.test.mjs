@@ -71,3 +71,25 @@ test('WhatsApp support card stays within the mobile viewport without breaking it
   assert.ok(home.includes('home-unit-support-link'));
   assert.ok(home.includes('wa.me/5547999504753'));
 });
+
+
+test('candidate and approved states share the production support-card visual pattern', () => {
+  assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
+  assert.ok(home.includes("approved?'':infoSection"));
+  for (const token of [
+    'grid-template-columns:44px minmax(0,1fr) 14px',
+    'background:var(--primary-soft)',
+    'width:44px',
+    'height:44px',
+    'font-size:.68rem',
+    'font-size:.57rem'
+  ]) assert.ok(styles.includes(token), `missing production card treatment: ${token}`);
+});
+
+test('mobile home uses one consistent vertical gap between its main blocks', () => {
+  assert.ok(styles.includes('.volunteer-home-mobile{'));
+  assert.ok(styles.includes('flex-direction:column'));
+  assert.ok(styles.includes('gap:18px'));
+  assert.ok(styles.includes('.volunteer-home-mobile>.section'));
+  assert.ok(styles.includes('margin:0!important'));
+});
