@@ -67,7 +67,7 @@
 
 
 /* Keep the mobile Home on a consistent vertical rhythm. */
-.volunteer-home-mobile{display:flex;flex-direction:column;gap:18px}
+.volunteer-home-mobile{display:flex;flex-direction:column;gap:12px}
 .volunteer-home-mobile>.section,.volunteer-home-mobile>.hero{margin:0!important}
 
 /* Reuse the original production WhatsApp card proportions and typography. */
