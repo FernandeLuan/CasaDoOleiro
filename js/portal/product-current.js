@@ -21,7 +21,8 @@
   };
 
   window.setPortalTheme=function(target){if(!['system','light','dark'].includes(target))return;try{localStorage.setItem('oleiro-theme',target)}catch{}if(typeof window.setThemePreference==='function')window.setThemePreference(target);else{state.themePreference=target;state.theme=target==='dark'||(target==='system'&&!!window.matchMedia?.('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.classList.toggle('dark',state.theme==='dark');document.documentElement.dataset.themePreference=target;}document.querySelectorAll('.portal-theme-switch button').forEach(button=>{const selected=button.dataset.themeChoice===target;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))})};
-  document.addEventListener('click',event=>{const button=event.target?.closest?.('.portal-theme-switch [data-theme-choice]');if(!button)return;event.preventDefault();window.setPortalTheme(button.dataset.themeChoice)},true);
+  /* O onclick inline chama setPortalTheme diretamente. O listener delegado removido
+     evita executar o mesmo clique duas vezes e permite persistir via handler inline. */
   volunteerProfile=function(){
     const session=state.currentSession||{},profile=session.profile||{},application=state.currentApplication||{},name=volunteerProfileName();
     const country=profile.country||profile.nationality||(Array.isArray(application.participantCountries)?application.participantCountries[0]:null)||'—';
