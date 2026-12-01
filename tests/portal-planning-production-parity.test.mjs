@@ -60,7 +60,7 @@ test('Planning preview does not replace production helpers with simplified local
 });
 
 test('Planning preview uses the Portal production stylesheets', () => {
-  const productionStyles = [...entry.matchAll(/href="\.\.\/(css\\/[^"]+)"/g)].map(match => match[1]);
+  const productionStyles = entry.split('href="../').map(part => part.split('"')[0]).filter(path => path.startsWith('css/'));
   assert.ok(productionStyles.length >= 20, 'Portal must keep its complete production stylesheet set');
   for (const path of productionStyles) {
     assert.ok(preview.includes('href="' + path + '"'), 'missing production stylesheet: ' + path);
