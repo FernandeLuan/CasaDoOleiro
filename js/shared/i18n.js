@@ -137,7 +137,7 @@ function setLoginLanguageOptionsOpen(control,open,restoreFocus=false){
   if(trigger){
     trigger.setAttribute('aria-expanded',String(open));
     if(open){
-      trigger.setAttribute('aria-label','Fechar opções de idioma');
+      trigger.setAttribute('aria-label',translateText('Fechar opções de idioma'));
       trigger.innerHTML='<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
     }else{
       trigger.setAttribute('aria-label',translateText('Idioma'));
@@ -237,4 +237,4 @@ function closeLanguageModal(){
   if(restore?.isConnected)restore.focus({preventScroll:true});
   window.setTimeout(()=>{if(layer.isConnected)layer.remove()},280);
 }
-document.addEventListener('DOMContentLoaded',()=>applyI18n(document.body));
+document.addEventListener('DOMContentLoaded',()=>{applyI18n(document.body);syncLoginLanguageOptions()});
