@@ -198,8 +198,9 @@ test('a single adjustment request uses a direct pencil action instead of the plu
   assert.ok(styles.includes('.planning-activity-trigger.is-direct'));
 });
 test('desktop planning typography is enlarged and adjustment guidance aligns with activity padding', () => {
-  assert.ok(styles.includes('font-size:1.2rem!important;'));
-  assert.ok(styles.includes('font-size:1rem!important;'));
+  assert.ok(styles.includes('font-size:1rem!important;line-height:1.3!important;'));
+  assert.ok(styles.includes('font-size:.82rem!important;line-height:1.4!important;'));
+  assert.ok(styles.includes('font-size:.88rem!important;line-height:1.48!important;'));
   assert.ok(styles.includes('#app .activity-card .r31-review-details'));
   assert.ok(styles.includes('padding:0 17px 16px!important;'));
   assert.ok(styles.includes('#app .activity-card .r31-review-divider'));
@@ -215,4 +216,13 @@ test('desktop planning typography uses a balanced intermediate scale', () => {
   assert.ok(styles.includes('font-size:1.1rem!important;line-height:1.32!important'));
   assert.ok(styles.includes('font-size:.94rem!important;line-height:1.45!important'));
   assert.ok(!styles.includes('font-size:1.2rem!important;line-height:1.32!important'));
+});
+
+
+test('desktop sidebar and top date strip use readable typography', () => {
+  assert.ok(shell.includes('font-size:.78rem;'));
+  assert.ok(shell.includes('font-size:.68rem;'));
+  assert.ok(styles.includes('#app .date-chip span{font-size:.66rem!important;'));
+  assert.ok(styles.includes('#app .date-chip strong{font-size:1rem!important;'));
+  assert.ok(styles.includes('volunteer-session-main>span{'));
 });
