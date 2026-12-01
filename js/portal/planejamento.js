@@ -129,13 +129,50 @@ function volunteerPlan(){
     }else if(status!=='rejected'){
       submitButton=`<button class="btn btn-soft btn-block candidate-plan-submit" type="button" disabled><i class="fa-solid fa-circle-info"></i>${escapeHtml(t('portal.plan.addBeforeSend'))}</button>`;
     }
-    return `<section class="section candidate-plan-refactor compact-page-top"><div class="candidate-plan-content">${volunteerAgendaContent(editable)}${portalPlanningShareBar()}</div>${submitButton}</section>`;
+
+    const planContent=volunteerAgendaContent(editable);
+    const shareBar=portalPlanningShareBar();
+    const desktop=window.matchMedia?.('(min-width:1024px)').matches===true;
+    if(desktop){
+      const statusLabel=status==='submitted'?t('portal.profile.analysis'):status==='adjustments'?t('portal.profile.adjustments'):status==='rejected'?'':t('portal.profile.preparing');
+      const statusBadge=statusLabel?`<span class="candidate-plan-status-badge ${status==='submitted'?'is-submitted':status==='adjustments'?'is-adjustments':'is-draft'}">${escapeHtml(statusLabel)}</span>`:'';
+      const overview=`<article class="card candidate-plan-overview">
+        <div class="candidate-plan-overview-head"><span class="eyebrow">${escapeHtml(t('portal.plan.summary'))}</span>${statusBadge}</div>
+        <div class="candidate-plan-metrics">
+          <div><strong>${acts.length}</strong><span>${escapeHtml(t('portal.home.activitiesCount',{count:acts.length}))}</span></div>
+          <div><strong>${(state.sessions||[]).length}</strong><span>${escapeHtml(t('portal.home.sessionsCount',{count:(state.sessions||[]).length}))}</span></div>
+          <div><strong>${hours}h</strong><span>${escapeHtml(t('portal.plan.hoursPlanned',{hours}))}</span></div>
+        </div>
+        ${submitButton}
+      </article>`;
+      return `<section class="section candidate-plan-desktop compact-page-top">
+        <header class="candidate-plan-desktop-header">
+          <div><span class="eyebrow">${escapeHtml(t('portal.nav.planning'))}</span><h2>${escapeHtml(t('portal.plan.title'))}</h2><p>${escapeHtml(periodLabel)}</p></div>
+          ${statusBadge}
+        </header>
+        <div class="candidate-plan-desktop-grid">
+          <main class="candidate-plan-desktop-main"><div class="candidate-plan-content">${planContent}</div></main>
+          <aside class="candidate-plan-desktop-sidebar">${overview}${shareBar}</aside>
+        </div>
+      </section>`;
+    }
+    return `<section class="section candidate-plan-refactor compact-page-top candidate-plan-mobile"><div class="candidate-plan-content">${planContent}${shareBar}</div>${submitButton}</section>`;
   }
 
   const notice=t('portal.plan.approvedNotice');
   const submitButton=`<button class="btn btn-soft btn-block" style="margin-top:12px" disabled><i class="fa-solid fa-circle-check"></i>${escapeHtml(t('portal.plan.approvedButton'))}</button>`;
   return `<section class="section volunteer-plan-page"><div class="plan-title-row"><div><h2>${escapeHtml(t('portal.plan.title'))}</h2><p>${escapeHtml(t('portal.plan.subtitle'))}</p></div><strong>${periodLabel}</strong></div><div class="notice"><i class="fa-solid fa-circle-info"></i><div>${escapeHtml(notice)}</div></div><div style="margin-top:14px">${volunteerAgendaContent(true)}${portalPlanningShareBar()}</div><div class="card plan-summary" style="margin-top:14px"><span class="eyebrow">${escapeHtml(t('portal.plan.summary'))}</span><div class="stat-row"><span class="stat-pill">${escapeHtml(t('portal.home.activitiesCount',{count:acts.length}))}</span><span class="stat-pill">${escapeHtml(t('portal.home.sessionsCount',{count:(state.sessions||[]).length}))}</span><span class="stat-pill">${escapeHtml(t('portal.plan.hoursPlanned',{hours}))}</span></div>${submitButton}</div></section>`;
 }
+
+(function bindCandidatePlanResponsiveLayout(){
+  const breakpoint=window.matchMedia?.('(min-width:1024px)');
+  if(!breakpoint)return;
+  const rerender=()=>{
+    if(state.role==='volunteer'&&state.volunteerPage==='plan'&&state.volunteerMode!=='approved'&&typeof render==='function')render();
+  };
+  if(typeof breakpoint.addEventListener==='function')breakpoint.addEventListener('change',rerender);
+  else breakpoint.addListener?.(rerender);
+})();
 function syncVolunteerApplicationCounts(){if(!state.currentApplication)return;state.currentApplication.sessionCount=(state.sessions||[]).length;state.currentApplication.activityCount=(state.activities||[]).length}
 function applySavedActivityResult(result,dates){
   if(!result)return;const activityId=String(result.activityId);state.sessions=(state.sessions||[]).filter(s=>String(s.activityId)!==activityId).concat(result.sessions||[]).sort(activityScheduleCompare);
