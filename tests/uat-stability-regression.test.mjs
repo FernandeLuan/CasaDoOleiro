@@ -240,9 +240,10 @@ test('desktop admin shell keeps native vertical page scrolling enabled',async()=
 test('page navigation uses smooth transitions and respects reduced motion',async()=>{
   const navigation=await read('../js/shared/navigation.js');
   assert.ok(navigation.includes('document.startViewTransition'));
-  assert.ok(navigation.includes('420ms cubic-bezier(.2,.75,.25,1)'));
+  assert.ok(navigation.includes('260ms cubic-bezier(.2,.7,.2,1)'));
+  assert.ok(navigation.includes('Renderiza sem atraso'));
   assert.ok(navigation.includes('oleiro-page-leave'));
-  assert.ok(navigation.includes('setTimeout(()=>{'));
+  assert.ok(navigation.includes('window.setTimeout(()=>next.classList.remove'));
   assert.ok(navigation.includes('transitionContentRoot'));
   assert.ok(navigation.includes('prefers-reduced-motion:reduce'));
   assert.ok(navigation.includes('renderWithPageTransition()'));
