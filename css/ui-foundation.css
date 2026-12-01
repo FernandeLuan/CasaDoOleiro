@@ -105,7 +105,7 @@ button{font-family:inherit}
 .activity-card{border:1px solid var(--border)!important;border-radius:14px!important;background:var(--surface-2)!important;padding:11px!important;margin-bottom:8px!important;box-shadow:none!important}
 .activity-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .activity-row h4{font-size:.7rem;line-height:1.35;margin:0;color:var(--text)}
-.activity-row p{font-size:.59rem;line-height:1.4;margin-top:3px;color:var(--muted)}
+.activity-row p{font-size:.80rem;line-height:1.4;margin-top:3px;color:var(--muted)}
 .candidate-session-actions{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
 .candidate-session-actions .btn{min-width:0!important;width:100%;min-height:38px;padding:7px 5px;font-size:.6rem}
 .plan-summary{border:1px solid var(--border)!important;background:var(--surface)!important}

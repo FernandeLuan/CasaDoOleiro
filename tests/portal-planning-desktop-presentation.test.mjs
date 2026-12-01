@@ -234,3 +234,9 @@ test('desktop sidebar labels are explicitly enlarged and protected from global f
   assert.ok(shell.includes('min-height:48px;'));
   assert.ok(shell.includes('.portal-sidebar-brand-copy strong{display:block;font-size:1rem!important;'));
 });
+
+
+test('activity row supporting text uses the requested 0.80rem size', () => {
+  assert.ok(styles.includes('.activity-row p{font-size:.80rem;line-height:1.4;margin-top:3px;color:var(--muted)}'));
+  assert.ok(!styles.includes('.activity-row p{font-size:.59rem;'));
+});
