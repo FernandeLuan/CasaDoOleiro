@@ -252,3 +252,53 @@ body.language-open{overflow:hidden!important;overscroll-behavior:none!important}
 @media(prefers-reduced-motion:reduce){
   .login-language-options,.login-language-option,.login-language-control .login-language-trigger{transition-duration:.01ms!important}
 }
+
+
+/* Installed PWA: the language choices stack above the trigger, not to its left. */
+html.oleiro-standalone-app .login-language-control{
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:flex-start;
+  gap:5px;
+}
+html.oleiro-standalone-app .login-language-options{
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  width:40px;
+  max-width:40px;
+  height:0;
+  max-height:0;
+  transform:translateY(10px);
+  transition:
+    height .26s cubic-bezier(.22,.72,.24,1),
+    max-height .26s cubic-bezier(.22,.72,.24,1),
+    opacity .18s ease,
+    transform .26s cubic-bezier(.22,.72,.24,1),
+    visibility 0s linear .26s;
+}
+html.oleiro-standalone-app .login-language-control.is-open .login-language-options{
+  width:40px;
+  max-width:40px;
+  height:124px;
+  max-height:124px;
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  pointer-events:auto;
+  transition:
+    height .26s cubic-bezier(.22,.72,.24,1),
+    max-height .26s cubic-bezier(.22,.72,.24,1),
+    opacity .2s ease .04s,
+    transform .26s cubic-bezier(.22,.72,.24,1),
+    visibility 0s;
+}
+html.oleiro-standalone-app .login-language-option{
+  flex:0 0 38px;
+  width:40px;
+  min-width:40px;
+  height:38px;
+}
+@media(prefers-reduced-motion:reduce){
+  html.oleiro-standalone-app .login-language-options{transition-duration:.01ms!important}
+}
