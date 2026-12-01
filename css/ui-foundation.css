@@ -105,7 +105,7 @@ button{font-family:inherit}
 .activity-card{border:1px solid var(--border)!important;border-radius:14px!important;background:var(--surface-2)!important;padding:11px!important;margin-bottom:8px!important;box-shadow:none!important}
 .activity-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .activity-row h4{font-size:.7rem;line-height:1.35;margin:0;color:var(--text)}
-.activity-row p{font-size:.59rem;line-height:1.4;margin-top:3px;color:var(--muted)}
+.activity-row p{font-size:.80rem;line-height:1.4;margin-top:3px;color:var(--muted)}
 .candidate-session-actions{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
 .candidate-session-actions .btn{min-width:0!important;width:100%;min-height:38px;padding:7px 5px;font-size:.6rem}
 .plan-summary{border:1px solid var(--border)!important;background:var(--surface)!important}
@@ -401,4 +401,486 @@ a[href^="mailto:"],a[href^="tel:"],a[href^="sms:"],a[x-apple-data-detectors],[x-
   .candidate-decision-actions{grid-template-columns:1fr!important}
   .planning-admin-footer{grid-template-columns:1fr!important}
   .planning-admin-footer .btn-primary{grid-column:auto}
+}
+
+
+
+/* Planejamento do Portal: mesma composição semanal e ações contextuais do Admin. */
+#app .candidate-plan-weeks{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+  min-width:0;
+}
+#app .candidate-plan-week{min-width:0}
+#app .candidate-plan-week:only-child{
+  grid-column:1/-1;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
+#app .candidate-plan-week-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  padding:0 2px 9px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:10px;
+}
+#app .candidate-plan-week-head>div{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  min-width:0;
+}
+#app .candidate-plan-week-head span{
+  font-size:var(--ui-text-sm);
+  font-weight:800;
+  letter-spacing:.09em;
+  color:var(--primary);
+}
+#app .candidate-plan-week-head strong{
+  font-size:var(--ui-text-md);
+  color:var(--muted);
+  font-weight:650;
+}
+#app .candidate-plan-week-days{display:grid;gap:9px;min-width:0}
+#app .volunteer-plan-days .day-block{
+  min-width:0;
+  width:100%;
+  margin:0;
+}
+
+#app .candidate-session-desktop-right{
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:6px;
+  flex:0 0 auto;
+  min-width:0;
+  margin-left:auto;
+}
+#app .candidate-session-desktop-tools{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:6px;
+  min-width:0;
+  isolation:isolate;
+}
+#app .planning-activity-trigger{
+  position:relative;
+  z-index:143;
+  width:29px;
+  height:29px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface-soft);
+  color:var(--primary);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  flex:0 0 auto;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#app .planning-activity-trigger i{transition:transform .2s cubic-bezier(.22,.8,.3,1)}
+#app .planning-activity-trigger:hover{
+  background:var(--primary-soft);
+  border-color:color-mix(in srgb,var(--primary) 28%,var(--border));
+  box-shadow:0 4px 12px rgba(24,42,32,.08);
+}
+#app .planning-activity-trigger[aria-expanded="true"]{
+  background:var(--surface);
+  border-color:var(--border);
+  border-left-color:transparent;
+  box-shadow:none;
+  border-radius:8px 9px 9px 8px;
+}
+#app .planning-activity-trigger[aria-expanded="true"] i{transform:rotate(45deg) scale(1.18)}
+#app .planning-activity-menu{
+  position:absolute;
+  right:18px;
+  top:-4px;
+  z-index:142;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:nowrap;
+  width:max-content;
+  max-width:min(255px,calc(100vw - 66px));
+  padding:6px 17px 6px 6px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:11px 8px 8px 11px;
+  box-shadow:0 12px 26px rgba(24,42,32,.16);
+  transform-origin:right center;
+  clip-path:inset(0 0 0 100% round 11px);
+  transform:translateX(10px) scaleX(.08);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:clip-path .2s cubic-bezier(.22,.8,.3,1),transform .2s cubic-bezier(.22,.8,.3,1),opacity .12s ease,visibility 0s linear .2s;
+}
+#app .planning-activity-menu.is-open{
+  clip-path:inset(0 0 0 0 round 11px);
+  transform:translateX(0) scaleX(1);
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transition-delay:0s;
+}
+#app .planning-activity-action{
+  width:34px;
+  height:34px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  flex:0 0 auto;
+  font-size:var(--ui-text-md);
+  opacity:0;
+  transform:translateX(8px) scale(.94);
+  transition:opacity .14s ease,transform .18s cubic-bezier(.22,.8,.3,1),background .15s ease,border-color .15s ease;
+}
+#app .planning-activity-menu.is-open .planning-activity-action{opacity:1;transform:translateX(0) scale(1)}
+#app .planning-activity-menu.is-open .planning-activity-action:nth-last-child(1){transition-delay:.02s}
+#app .planning-activity-menu.is-open .planning-activity-action:nth-last-child(2){transition-delay:.04s}
+#app .planning-activity-menu.is-open .planning-activity-action:nth-last-child(3){transition-delay:.06s}
+#app .planning-activity-menu.is-open .planning-activity-action:nth-last-child(4){transition-delay:.08s}
+#app .planning-activity-menu.is-open .planning-activity-action:nth-last-child(5){transition-delay:.10s}
+#app .planning-activity-menu.is-open .planning-activity-action:nth-last-child(6){transition-delay:.12s}
+#app .planning-activity-action:hover{background:var(--surface-soft)}
+#app .planning-activity-action.danger{
+  background:color-mix(in srgb,var(--danger) 15%,var(--surface));
+  color:var(--danger);
+  border-color:color-mix(in srgb,var(--danger) 34%,var(--border));
+}
+#app .planning-activity-action.warning{
+  background:var(--primary-soft);
+  color:var(--primary);
+  border-color:transparent;
+}
+#app .activity-card{overflow:visible}
+#app .candidate-plan-add{
+  width:29px;
+  height:29px;
+  min-width:29px;
+  min-height:29px;
+  padding:0!important;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface-soft);
+  color:var(--primary);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:none;
+  flex:0 0 29px;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+#app .candidate-plan-add:hover{
+  background:var(--primary-soft);
+  border-color:color-mix(in srgb,var(--primary) 28%,var(--border));
+  transform:translateY(-1px);
+}
+#app .day-title-actions{display:flex;align-items:center;gap:8px}
+#app .candidate-plan-sync-state{margin:0 0 14px}
+.candidate-plan-footer-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
+  margin-top:14px;
+  min-width:0;
+}
+.candidate-plan-footer-actions.is-single{grid-template-columns:minmax(0,1fr)}
+.candidate-plan-footer-actions .portal-planning-share-bar{width:100%;min-width:0;margin:0}
+.candidate-plan-footer-actions .planning-share-action{
+  width:100%;
+  min-width:0;
+  min-height:54px;
+  padding:10px 12px;
+  gap:7px;
+  font-size:.76rem;
+  line-height:1.2;
+  text-align:center;
+}
+.candidate-plan-footer-actions .planning-share-action span{min-width:0;overflow-wrap:anywhere}
+.candidate-plan-footer-actions .candidate-plan-submit{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  min-height:54px;
+  height:100%;
+  margin:0!important;
+  padding:10px 12px;
+  line-height:1.2;
+  white-space:normal;
+}
+.candidate-plan-footer-actions .planning-share-disabled-hint{
+  display:block;
+  margin:7px 2px 0;
+  font-size:.62rem;
+  line-height:1.35;
+  color:var(--muted);
+}
+@media(max-width:1050px){
+  #app .candidate-plan-weeks{grid-template-columns:minmax(0,1fr)}
+  #app .candidate-plan-week{width:100%;max-width:760px;margin-inline:auto}
+}
+@media(max-width:640px){
+  #app .candidate-plan-weeks{gap:15px}
+  #app .candidate-plan-week-head{padding-inline:1px}
+  #app .candidate-session-desktop-right,
+  #app .candidate-session-desktop-tools{gap:5px}
+  #app .planning-activity-menu{
+    right:17px;
+    top:-3px;
+    max-width:min(248px,calc(100vw - 66px));
+    padding:5px 16px 5px 5px;
+    gap:4px;
+  }
+  #app .planning-activity-action{width:32px;height:32px;border-radius:8px}
+  .candidate-plan-footer-actions{gap:8px}
+  .candidate-plan-footer-actions .planning-share-action,
+  .candidate-plan-footer-actions .candidate-plan-submit{font-size:.68rem;padding:8px 7px;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  #app .planning-activity-trigger,
+  #app .planning-activity-menu,
+  #app .planning-activity-action,
+  #app .candidate-plan-add{transition:none!important}
+}
+
+
+/* Portal planning: apply the Admin-parity layout to every agenda render path.
+   The agenda can be rendered by the candidate and approved-volunteer workflows,
+   which do not always share the same outer section class. */
+#app .volunteer-plan-days.candidate-plan-weeks{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start;
+  gap:18px;
+  min-width:0;
+}
+#app .volunteer-plan-days.candidate-plan-weeks>.candidate-plan-week:only-child{
+  grid-column:1/-1;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
+#app .volunteer-plan-days.candidate-plan-weeks>.candidate-plan-week{min-width:0;width:100%;max-width:none}
+#app .volunteer-plan-days.candidate-plan-weeks .candidate-plan-week-days{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+#app .volunteer-plan-days.candidate-plan-weeks .day-block{width:100%;min-width:0;max-width:none;margin:0}
+@media(max-width:1050px){
+  #app .volunteer-plan-days.candidate-plan-weeks{grid-template-columns:minmax(0,1fr)!important}
+  #app .volunteer-plan-days.candidate-plan-weeks>.candidate-plan-week{width:100%;max-width:760px;margin-inline:auto}
+}
+
+
+/* Typography and card surfaces copied from planning-person-agenda.css (Admin). */
+#app .activity-card .activity-row h4{font-size:var(--ui-text-lg)!important;line-height:1.28!important;color:var(--text)!important;font-weight:700!important}
+#app .activity-card .volunteer-session-main>span{font-size:var(--ui-text-sm)!important;line-height:1.4!important;color:var(--muted)!important}
+#app .activity-card .volunteer-session-description{font-size:var(--ui-text-sm)!important;line-height:1.45!important;color:var(--muted)!important}
+#app .activity-card .volunteer-session-description strong{color:var(--text)!important;font-weight:650!important}
+#app .activity-card .activity-row{background:transparent!important}
+#app .activity-card .candidate-session-actions{display:none!important}
+
+
+/* Replica da composição do cartão de dia e da atividade do Admin em produção. */
+#app .candidate-plan-week-days>.day-block{
+  display:block;
+  min-width:0;width:100%;margin:0;padding:0!important;
+  overflow:visible!important;
+  border:1px solid var(--border)!important;
+  border-radius:16px!important;
+  background:var(--surface)!important;
+  box-shadow:0 2px 10px rgba(30,48,38,.025)!important;
+}
+#app .candidate-plan-week-days>.day-block>.volunteer-day-title{
+  min-height:58px;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 29px;
+  gap:10px;
+  align-items:center!important;
+  margin:0!important;
+  padding:11px 15px!important;
+  border-bottom:1px solid var(--border);
+}
+#app .candidate-plan-week-days>.day-block>.volunteer-day-title>div:first-child{
+  display:flex;align-items:baseline;gap:9px;min-width:0;
+}
+#app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{
+  margin:0!important;color:var(--text)!important;
+  font-size:var(--ui-text-lg)!important;font-weight:700!important;line-height:1.2!important;
+}
+#app .candidate-plan-week-days>.day-block .day-title-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;
+}
+#app .candidate-plan-week-days>.day-block .day-title-actions>span{
+  color:var(--muted)!important;font-size:var(--ui-text-sm)!important;line-height:1.35!important;
+}
+#app .candidate-plan-week-days>.day-block>.activity-card{
+  position:relative!important;
+  margin:10px 12px 0!important;
+  padding:0!important;
+  border:1px solid var(--border)!important;
+  border-radius:12px!important;
+  background:var(--surface)!important;
+  box-shadow:0 1px 5px rgba(30,48,38,.035)!important;
+  overflow:visible!important;
+}
+#app .candidate-plan-week-days>.day-block>.activity-card:last-of-type{margin-bottom:12px!important}
+#app .activity-card .activity-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px!important;align-items:start!important;
+  padding:12px 13px!important;background:transparent!important;
+}
+#app .activity-card .volunteer-session-main{display:grid;gap:5px;min-width:0}
+#app .activity-card .activity-row h4{
+  margin:0!important;color:var(--text)!important;
+  font-size:var(--ui-text-lg)!important;font-weight:700!important;line-height:1.28!important;
+}
+#app .activity-card .volunteer-session-main>span{
+  margin:0!important;color:var(--muted)!important;
+  font-size:var(--ui-text-sm)!important;line-height:1.4!important;
+}
+#app .activity-card .volunteer-session-description{
+  margin:2px 0 0!important;color:var(--muted)!important;
+  font-size:var(--ui-text-sm)!important;line-height:1.45!important;
+}
+#app .activity-card .volunteer-session-description strong{color:var(--text)!important;font-weight:650!important}
+#app .activity-card:has(.candidate-session-desktop-tools) .candidate-session-actions{display:none!important}
+#app .candidate-session-desktop-right{
+  display:flex;align-items:flex-start;justify-content:flex-end;
+  gap:6px;min-width:29px;margin-left:auto;
+}
+#app .candidate-session-desktop-tools{
+  position:relative;display:flex;align-items:flex-start;justify-content:flex-end;
+  min-width:29px;isolation:isolate;
+}
+#app .activity-card .planning-activity-trigger{
+  width:29px;height:29px;flex:0 0 29px;
+  border:1px solid var(--border);border-radius:9px;
+  background:var(--surface-soft);color:var(--primary);
+  display:grid;place-items:center;cursor:pointer;
+}
+#app .activity-card .planning-activity-menu{
+  position:absolute;top:-4px;right:18px;z-index:142;
+  display:flex;align-items:center;gap:5px;width:max-content;
+  max-width:min(255px,calc(100vw - 66px));padding:6px 17px 6px 6px;
+  border:1px solid var(--border);border-radius:11px 8px 8px 11px;
+  background:var(--surface);box-shadow:0 12px 26px rgba(24,42,32,.16);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(10px) scaleX(.08);transform-origin:right center;
+  clip-path:inset(0 0 0 100% round 11px);
+  transition:clip-path .2s ease,transform .2s ease,opacity .12s ease,visibility 0s linear .2s;
+}
+#app .activity-card .planning-activity-menu.is-open{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateX(0) scaleX(1);clip-path:inset(0 0 0 0 round 11px);
+  transition-delay:0s;
+}
+#app .activity-card .planning-activity-action{
+  width:34px;height:34px;flex:0 0 34px;
+  display:grid;place-items:center;border:1px solid var(--border);
+  border-radius:9px;background:var(--surface);color:var(--text);
+  font-size:var(--ui-text-md);opacity:0;transform:translateX(8px) scale(.94);
+  transition:opacity .14s ease,transform .18s ease,background .15s ease;
+}
+#app .activity-card .planning-activity-menu.is-open .planning-activity-action{opacity:1;transform:translateX(0) scale(1)}
+#app .activity-card .planning-activity-action.danger{color:var(--danger);background:color-mix(in srgb,var(--danger) 15%,var(--surface))}
+#app .activity-card .planning-activity-action.warning{color:var(--primary);background:var(--primary-soft)}
+@media(max-width:640px){
+  #app .candidate-plan-week-days>.day-block>.activity-card{margin:9px 9px 0!important}
+  #app .activity-card .activity-row{padding:11px!important}
+  #app .activity-card .planning-activity-menu{right:17px;max-width:min(248px,calc(100vw - 66px));padding:5px 16px 5px 5px;gap:4px}
+  #app .activity-card .planning-activity-action{width:32px;height:32px;flex-basis:32px}
+}
+
+
+/* Refinamento desktop: cartões uniformes, vazio centralizado e tipografia ampliada. */
+#app .candidate-plan-week-days>.day-block>.activity-card{min-height:112px!important;box-sizing:border-box!important}
+#app .candidate-plan-week-days>.day-block>.activity-card .activity-row{min-height:110px;box-sizing:border-box;padding:16px 17px!important}
+#app .candidate-plan-week-days>.day-block>.candidate-empty-activity{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:112px!important;margin:10px 12px 12px!important;padding:16px 17px!important;
+  border:1px solid var(--border)!important;border-radius:12px!important;
+  background:var(--surface)!important;color:var(--muted)!important;
+  box-shadow:0 1px 5px rgba(30,48,38,.035)!important;text-align:center!important;
+  font-size:.94rem!important;line-height:1.45!important;box-sizing:border-box!important
+}
+#app .candidate-plan-week-days>.day-block>.activity-card .activity-row h4{font-size:1.1rem!important;line-height:1.32!important}
+#app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-main>span{font-size:.94rem!important;line-height:1.45!important}
+#app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description,
+#app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description strong{font-size:.94rem!important;line-height:1.5!important}
+#app .candidate-plan-week-days>.day-block>.volunteer-day-title{min-height:66px!important;padding:13px 17px!important}
+#app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{font-size:1.05rem!important}
+#app .candidate-plan-week-head span,#app .candidate-plan-week-head strong{font-size:.94rem!important}
+#app .activity-card .r31-review-divider{margin:0 17px 11px!important;width:calc(100% - 34px)!important}
+#app .activity-card .r31-review-details{display:grid!important;gap:5px!important;padding:0 17px 16px!important;margin:0!important;box-sizing:border-box!important}
+#app .activity-card .r31-review-block{display:grid!important;gap:5px!important;min-width:0;padding:0!important;margin:0!important}
+#app .activity-card .r31-review-block>strong{font-size:.94rem!important;line-height:1.4!important}
+#app .activity-card .r31-review-block>p{margin:0!important;padding:0!important;font-size:.94rem!important;line-height:1.5!important}
+#app .activity-card .planning-activity-trigger.is-direct{background:var(--primary-soft)!important;color:var(--primary)!important;border-color:color-mix(in srgb,var(--primary) 26%,var(--border))!important}
+#app .activity-card .planning-activity-trigger.is-direct i{transform:none!important;font-size:.94rem!important}
+@media(max-width:1050px){
+  #app .candidate-plan-week-days>.day-block>.activity-card .activity-row{padding:14px!important}
+  #app .candidate-plan-week-days>.day-block>.candidate-empty-activity{padding:14px!important}
+}
+@media(max-width:640px){
+  #app .candidate-plan-week-days>.day-block>.activity-card{min-height:0!important}
+  #app .candidate-plan-week-days>.day-block>.activity-card .activity-row{min-height:0;padding:11px!important}
+  #app .candidate-plan-week-days>.day-block>.candidate-empty-activity{min-height:82px!important;margin:9px 9px 10px!important;padding:11px!important;font-size:.85rem!important}
+  #app .candidate-plan-week-days>.day-block>.activity-card .activity-row h4{font-size:.94rem!important}
+  #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-main>span,
+  #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description,
+  #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description strong{font-size:.85rem!important}
+  #app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{font-size:.94rem!important}
+  #app .candidate-plan-week-head span,#app .candidate-plan-week-head strong{font-size:.85rem!important}
+  #app .activity-card .r31-review-divider{margin:0 11px 9px!important;width:calc(100% - 22px)!important}
+  #app .activity-card .r31-review-details{padding:0 11px 12px!important}
+  #app .activity-card .r31-review-block>strong,#app .activity-card .r31-review-block>p{font-size:.85rem!important}
+}
+
+
+/* Desktop: escala tipográfica equilibrada para cartões, metadados e calendário. */
+@media(min-width:1024px){
+  #app .candidate-plan-week-days>.day-block>.activity-card .activity-row h4{
+    font-size:1rem!important;line-height:1.3!important;
+  }
+  #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-main>span{
+    font-size:.82rem!important;line-height:1.4!important;
+  }
+  #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description,
+  #app .candidate-plan-week-days>.day-block>.activity-card .volunteer-session-description strong{
+    font-size:.88rem!important;line-height:1.48!important;
+  }
+  #app .candidate-plan-week-days>.day-block>.volunteer-day-title h3{
+    font-size:1rem!important;line-height:1.25!important;
+  }
+  #app .candidate-plan-week-days>.day-block .day-title-actions>span{
+    font-size:.82rem!important;
+  }
+  #app .candidate-plan-week-head span{font-size:.68rem!important}
+  #app .candidate-plan-week-head strong{font-size:.88rem!important}
+  #app .date-chip span{font-size:.66rem!important;line-height:1.25!important}
+  #app .date-chip strong{font-size:1rem!important;line-height:1.2!important}
+  #app .candidate-plan-week-days>.day-block>.candidate-empty-activity{
+    font-size:.88rem!important;line-height:1.45!important;
+  }
+  #app .activity-card .r31-review-block>strong,
+  #app .activity-card .r31-review-block>p{
+    font-size:.88rem!important;line-height:1.48!important;
+  }
 }

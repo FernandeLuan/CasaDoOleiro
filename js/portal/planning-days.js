@@ -1,6 +1,6 @@
 /* Round 17/28 — candidato e voluntário veem somente dias elegíveis; 10 dias úteis por página. */
 (function planningDaysR17Portal(){
-  const PAGE_SIZE=10;
+  const PAGE_SIZE=30;
   const CACHE_MS=5*60*1000;
   const baseOpenActivityModal=openActivityModal;
 

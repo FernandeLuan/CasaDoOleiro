@@ -121,20 +121,25 @@ function volunteerPlan(){
 
   if(!approved){
     const active=activeCandidateSessions();
-    let submitButton='';
+    let reviewNotice='',submitButton='';
     if(status==='submitted'){
-      submitButton=`<div class="notice candidate-plan-sync-state"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>${escapeHtml(t('portal.profile.analysis'))}</strong><br>${escapeHtml(t('portal.home.submittedBody'))}</div></div>`;
+      reviewNotice=`<div class="notice candidate-plan-sync-state"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>${escapeHtml(t('portal.profile.analysis'))}</strong><br>${escapeHtml(t('portal.home.submittedBody'))}</div></div>`;
     }else if(status!=='rejected'&&active.length){
       submitButton=`<button class="btn btn-primary btn-block candidate-plan-submit" type="button" onclick="submitPlan()"><i class="fa-solid fa-paper-plane"></i>${escapeHtml(status==='adjustments'?t('portal.plan.resendButton'):t('portal.plan.sendButton'))}</button>`;
     }else if(status!=='rejected'){
       submitButton=`<button class="btn btn-soft btn-block candidate-plan-submit" type="button" disabled><i class="fa-solid fa-circle-info"></i>${escapeHtml(t('portal.plan.addBeforeSend'))}</button>`;
     }
-    return `<section class="section candidate-plan-refactor compact-page-top"><div class="candidate-plan-content">${volunteerAgendaContent(editable)}${portalPlanningShareBar()}</div>${submitButton}</section>`;
+    const shareButton=portalPlanningShareBar();
+    const hasTwoActions=!!(shareButton&&submitButton);
+    const footerActions=shareButton||submitButton
+      ? `<div class="candidate-plan-footer-actions ${hasTwoActions?'has-two-actions':'is-single'}">${shareButton}${submitButton}</div>`
+      : '';
+    return `<section class="section candidate-plan-refactor compact-page-top"><div class="candidate-plan-content">${reviewNotice}${volunteerAgendaContent(editable)}</div>${footerActions}</section>`;
   }
 
   const notice=t('portal.plan.approvedNotice');
   const submitButton=`<button class="btn btn-soft btn-block" style="margin-top:12px" disabled><i class="fa-solid fa-circle-check"></i>${escapeHtml(t('portal.plan.approvedButton'))}</button>`;
-  return `<section class="section volunteer-plan-page"><div class="plan-title-row"><div><h2>${escapeHtml(t('portal.plan.title'))}</h2><p>${escapeHtml(t('portal.plan.subtitle'))}</p></div><strong>${periodLabel}</strong></div><div class="notice"><i class="fa-solid fa-circle-info"></i><div>${escapeHtml(notice)}</div></div><div style="margin-top:14px">${volunteerAgendaContent(true)}${portalPlanningShareBar()}</div><div class="card plan-summary" style="margin-top:14px"><span class="eyebrow">${escapeHtml(t('portal.plan.summary'))}</span><div class="stat-row"><span class="stat-pill">${escapeHtml(t('portal.home.activitiesCount',{count:acts.length}))}</span><span class="stat-pill">${escapeHtml(t('portal.home.sessionsCount',{count:(state.sessions||[]).length}))}</span><span class="stat-pill">${escapeHtml(t('portal.plan.hoursPlanned',{hours}))}</span></div>${submitButton}</div></section>`;
+  return `<section class="section volunteer-plan-page candidate-plan-refactor"><div class="plan-title-row"><div><h2>${escapeHtml(t('portal.plan.title'))}</h2><p>${escapeHtml(t('portal.plan.subtitle'))}</p></div><strong>${periodLabel}</strong></div><div class="notice"><i class="fa-solid fa-circle-info"></i><div>${escapeHtml(notice)}</div></div><div style="margin-top:14px">${volunteerAgendaContent(true)}${portalPlanningShareBar()}</div><div class="card plan-summary" style="margin-top:14px"><span class="eyebrow">${escapeHtml(t('portal.plan.summary'))}</span><div class="stat-row"><span class="stat-pill">${escapeHtml(t('portal.home.activitiesCount',{count:acts.length}))}</span><span class="stat-pill">${escapeHtml(t('portal.home.sessionsCount',{count:(state.sessions||[]).length}))}</span><span class="stat-pill">${escapeHtml(t('portal.plan.hoursPlanned',{hours}))}</span></div>${submitButton}</div></section>`;
 }
 function syncVolunteerApplicationCounts(){if(!state.currentApplication)return;state.currentApplication.sessionCount=(state.sessions||[]).length;state.currentApplication.activityCount=(state.activities||[]).length}
 function applySavedActivityResult(result,dates){
