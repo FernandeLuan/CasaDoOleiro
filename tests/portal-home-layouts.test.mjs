@@ -102,7 +102,7 @@ test('WhatsApp card restores the original production size, icon and typography',
 
 test('the Home keeps equal section gaps while the WhatsApp card retains natural production height', () => {
   assert.ok(styles.includes('flex-direction:column'));
-  assert.ok(styles.includes('gap:18px'));
+  assert.ok(styles.includes('gap:12px'));
   assert.ok(styles.includes('margin:0!important'));
   assert.ok(!styles.includes('min-height:112px'));
   assert.ok(!styles.includes('max-height:112px'));
