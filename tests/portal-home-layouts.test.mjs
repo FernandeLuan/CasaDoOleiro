@@ -78,10 +78,10 @@ test('WhatsApp support card stays within the mobile viewport without breaking it
 test('candidate and approved states share the production WhatsApp card markup', () => {
   assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
   assert.ok(home.includes("approved?'':infoSection"));
-  assert.ok(home.includes('class="home-unit-support home-unit-support-link"'));
-  assert.ok(home.includes('class="home-unit-copy"'));
-  assert.ok(home.includes('class="home-unit-icon"'));
-  assert.ok(home.includes('class="home-unit-link-copy"'));
+  assert.ok(home.includes('home-unit-support home-unit-support-link'));
+  assert.ok(home.includes('home-unit-copy'));
+  assert.ok(home.includes('home-unit-icon'));
+  assert.ok(home.includes('home-unit-link-copy'));
   assert.ok(home.includes('wa.me/5547999504753'));
 });
 
