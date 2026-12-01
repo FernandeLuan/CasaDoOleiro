@@ -52,7 +52,8 @@ test('Portal agenda follows balanced period composition: two columns, with full-
   assert.ok(module.includes('candidate-plan-week-head'));
   assert.ok(module.includes("label.textContent='PERÍODO '+(index+1)"));
   assert.ok(module.includes('const splitAt=Math.ceil(orderedDays.length/2)'));
-  assert.ok(module.includes('shortDate(monday)+\' → \'+shortDate(addDays(monday,4))'));
+  assert.ok(module.includes('orderedDays.slice(0,splitAt)'));
+  assert.ok(module.includes('orderedDays.slice(splitAt)'));
   assert.ok(styles.includes('#app .candidate-plan-weeks{'));
   assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
   assert.ok(styles.includes('#app .candidate-plan-week-days{display:grid;gap:9px'));
