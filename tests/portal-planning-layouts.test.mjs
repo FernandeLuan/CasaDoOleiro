@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
 import { readFile } from 'node:fs/promises';
 
 const [planning, days, styles, entry] = await Promise.all([
@@ -60,4 +61,30 @@ test('planning preview reports runtime rendering errors instead of leaving a bla
   assert.ok(preview.includes('Erro ao renderizar prévia do planejamento:'));
   assert.ok(preview.includes('Não foi possível carregar o planejamento.'));
   assert.ok(preview.includes('escapeHtml(error?.message'));
+});
+
+
+test('volunteerActivities returns only activities with valid active sessions', () => {
+  const state = {
+    activities: [
+      { id: 'active-activity', name: 'Atividade válida' },
+      { id: 'rejected-activity', name: 'Atividade rejeitada' },
+      { id: 'orphan-activity', name: 'Atividade sem sessão' }
+    ],
+    sessions: [
+      { id: 's1', activityId: 'active-activity', date: '2026-12-02', status: 'proposed' },
+      { id: 's2', activityId: 'rejected-activity', date: '2026-12-03', status: 'rejected' },
+      { id: 's3', activityId: 'orphan-activity', date: 'invalid-date', status: 'proposed' }
+    ]
+  };
+  const context = {
+    state,
+    window: { addEventListener() {} },
+    document: { addEventListener() {} },
+    Date,
+    console
+  };
+  runInNewContext(planning, context);
+  const result = Array.from(context.volunteerActivities());
+  assert.deepEqual(result.map(activity => activity.id), ['active-activity']);
 });
