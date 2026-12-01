@@ -86,11 +86,23 @@
         {
           const phones=Array.isArray(p.participantPhones)&&p.participantPhones.length?p.participantPhones:String(p.phone||'').split('/').map(v=>v.trim()).filter(Boolean);
           const phone=whatsappPhone(phones[index]);
-          const phoneDigits=phone?.digits||'',phoneNode=phoneDigits?[...detail.querySelectorAll('span')].find(node=>{const rendered=String(node.textContent||'').replace(/\D/g,'');return rendered.length>0&&(rendered===phoneDigits||rendered.endsWith(phoneDigits)||phoneDigits.endsWith(rendered))}):null;
-          if(phone&&phoneNode){phoneNode.outerHTML=`<span class="account-phone-pill-row-r74"><a class="account-whatsapp-pill-r74" href="https://wa.me/${phone.digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.querySelector('strong')?.textContent||'voluntário')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>${escapeHtml(phone.display)}</span></a></span>`;detail.classList.add('account-person-main-r74')}
-          else if(phone&&!detail.querySelector('.account-whatsapp-pill-r74')){
-            const phoneText=[...detail.querySelectorAll('span')].find(node=>/\+|00\d/.test(node.textContent||''));
-            if(phoneText){phoneText.outerHTML=`<span class="account-phone-pill-row-r74"><a class="account-whatsapp-pill-r74" href="https://wa.me/${phone.digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.querySelector('strong')?.textContent||'voluntário')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>${escapeHtml(phone.display)}</span></a></span>`;detail.classList.add('account-person-main-r74')}
+          if(phone&&!detail.querySelector('.account-whatsapp-pill-r74')){
+            const phoneDigits=phone.digits;
+            const phoneText=[...detail.querySelectorAll('span,p,div')].find(node=>{
+              if(node.children.length>0)return false;
+              const rendered=String(node.textContent||'').replace(/\\D/g,'');
+              return rendered.length>=8&&(rendered===phoneDigits||rendered.endsWith(phoneDigits)||phoneDigits.endsWith(rendered));
+            });
+            if(phoneText){
+              const link=document.createElement('a');
+              link.className='account-whatsapp-pill-r74';
+              link.href='https://wa.me/'+phone.digits;
+              link.target='_blank';link.rel='noopener noreferrer';
+              link.setAttribute('aria-label','Conversar com '+(row.querySelector('strong')?.textContent||'voluntário')+' pelo WhatsApp');
+              link.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>'+escapeHtml(phone.display)+'</span>';
+              phoneText.insertAdjacentElement('afterend',link);
+              detail.classList.add('account-person-main-r74');
+            }
           }
           detail.querySelector('.account-whatsapp-link')?.remove();
           detail.querySelector('.account-phone-inline-r71')?.classList.remove('account-phone-inline-r71');
