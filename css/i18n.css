@@ -263,7 +263,7 @@ body.language-open{overflow:hidden!important;overscroll-behavior:none!important}
   }
   .login-language-options{
     position:absolute;
-    right:0;
+    right:6px;
     bottom:calc(100% + 5px);
     display:flex;
     flex-direction:column;
