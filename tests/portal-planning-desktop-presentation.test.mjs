@@ -100,3 +100,8 @@ test('approved volunteers receive the same responsive activity action menu witho
   assert.ok(planning.includes('volunteer-plan-page candidate-plan-refactor'));
   assert.ok(module.includes("state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null"));
 });
+
+test('disabled pending-change indicators remain visible and are not hidden inside the plus menu', () => {
+  assert.ok(module.includes("sourceButtons.some(button=>button.disabled||button.getAttribute('aria-disabled')==='true')"));
+  assert.ok(module.indexOf("sourceButtons.some(button=>") < module.indexOf("actionRow.classList.add('candidate-session-actions')"));
+});

@@ -19,9 +19,11 @@
     const actionRow=card.querySelector(':scope > .candidate-session-actions')
       ||(state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null);
     if(!actionRow||card.querySelector('.candidate-session-desktop-tools'))return;
-    actionRow.classList.add('candidate-session-actions');
     const sourceButtons=[...actionRow.querySelectorAll('button')];
-    if(!sourceButtons.length)return;
+    /* Status-only controls (ex.: relógio desabilitado de mudança pendente)
+       não são ações de menu e precisam continuar visíveis no cartão. */
+    if(!sourceButtons.length||sourceButtons.some(button=>button.disabled||button.getAttribute('aria-disabled')==='true'))return;
+    actionRow.classList.add('candidate-session-actions');
 
     const tools=document.createElement('div');
     tools.className='planning-activity-tools candidate-session-desktop-tools';
