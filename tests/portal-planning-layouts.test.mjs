@@ -46,3 +46,18 @@ test('responsive Planning stylesheet is loaded only by the Portal entry point', 
   assert.ok(entry.includes('../css/portal-planning-layout.css?v=candidate-plan-layout-1'));
   assert.ok(entry.includes('js/portal/planejamento.js?v=candidate-plan-layout-1'));
 });
+
+
+test('candidate planning has a real activity aggregation helper for valid sessions', () => {
+  assert.match(planning, /function volunteerActivities\(\)\s*\{/);
+  assert.match(planning, /const activeIds=new Set\(activeCandidateSessions\(\)/);
+  assert.match(planning, /\.filter\(activity=>activeIds\.has\(String\(activity\.id\|\|''\)\)\)/);
+});
+
+test('planning preview reports runtime rendering errors instead of leaving a blank page', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const preview = await readFile(new URL('../portal-planning-preview.html', import.meta.url), 'utf8');
+  assert.ok(preview.includes('Erro ao renderizar prévia do planejamento:'));
+  assert.ok(preview.includes('Não foi possível carregar o planejamento.'));
+  assert.ok(preview.includes('escapeHtml(error?.message'));
+});
