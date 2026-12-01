@@ -32,7 +32,7 @@
   }
   function profileTabs(p){
     const id=encodeURIComponent(String(p?.id||'')),tab=String(state.managerPlanningTab||'plan');
-    const item=(value,label)=>`<button class="${tab===value?'active':''}" type="button" aria-current="${tab===value?'page':'false'}" onclick="openPerson(decodeURIComponent('${id}'),'${value}')">${label}</button>`;
+    const item=(value,label)=>value==='history'?`<button class="${tab===value?'active':''}" type="button" aria-current="${tab===value?'page':'false'}" data-r71-direct-handler="1" onclick="openPlanningHistoryR71(decodeURIComponent('${id}'))">${label}</button>`:`<button class="${tab===value?'active':''}" type="button" aria-current="${tab===value?'page':'false'}" onclick="openPerson(decodeURIComponent('${id}'),'${value}')">${label}</button>`;
     return `<div class="person-refactor-tabs planning-profile-tabs" role="tablist" aria-label="Seções do voluntário">${item('plan','Planejamento')}${isActivityAssistant()?'':item('account','Conta')+item('history','Histórico')}</div>`;
   }
   function sanitizeCapturedBody(body,tab='plan'){
