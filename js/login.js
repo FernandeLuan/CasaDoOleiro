@@ -3,6 +3,7 @@
   if(typeof OLEIRO_TRANSLATIONS==='undefined')return;
   Object.assign(OLEIRO_TRANSLATIONS.en,{
     'Acesso à Casa do Oleiro':'Access to Casa do Oleiro',
+    'Voluntariado com propósito':'Volunteering with purpose',
     'SEU ESPAÇO NA CASA':'YOUR PLACE AT THE HOUSE',
     'Servir começa com cuidado.':'Serving starts with care.',
     'Planejamento, estadia e rotina em um único lugar.':'Planning, stay and routine in one place.',
@@ -32,6 +33,7 @@
   });
   Object.assign(OLEIRO_TRANSLATIONS.es,{
     'Acesso à Casa do Oleiro':'Acceso a Casa do Oleiro',
+    'Voluntariado com propósito':'Voluntariado con propósito',
     'SEU ESPAÇO NA CASA':'TU ESPACIO EN LA CASA',
     'Servir começa com cuidado.':'Servir empieza con cuidado.',
     'Planejamento, estadia e rotina em um único lugar.':'Planificación, estadía y rutina en un solo lugar.',
