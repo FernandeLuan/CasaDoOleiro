@@ -9,7 +9,8 @@
     "admin:update-email": "node tools/update-volunteer-email.js",
     "admin:audit": "node tools/audit-volunteer.js",
     "admin:audit-schedule": "node tools/audit-activity-schedule.js",
-    "admin:staff": "node tools/upsert-staff.js"
+    "admin:staff": "node tools/upsert-staff.js",
+    "admin:sync-last-login": "node tools/sync-auth-last-login.js"
   },
   "dependencies": {
     "firebase-admin": "^13.0.0"
