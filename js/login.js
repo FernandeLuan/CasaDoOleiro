@@ -59,6 +59,34 @@
     'Sessão inválida.':'Sesión inválida.',
     'Não foi possível entrar.':'No fue posible ingresar.'
   });
+  Object.assign(OLEIRO_TRANSLATIONS.en,{
+    'Entre com sua conta autorizada para continuar.':'Sign in with your authorized account to continue.',
+    'Continuar com Google':'Continue with Google',
+    'Continuar com e-mail':'Continue with email',
+    'ou':'or',
+    'Preparando seu espaço...':'Getting your space ready...',
+    'Conectando ao Google...':'Connecting to Google...',
+    'Ocultar acesso por e-mail':'Hide email sign-in',
+    'Vincular Google com senha':'Link Google with password',
+    'Autenticação Google indisponível. Atualize a página e tente novamente.':'Google sign-in is unavailable. Refresh the page and try again.',
+    'Não foi possível validar seu acesso.':'We could not verify your access.',
+    'Não foi possível concluir o acesso.':'Unable to complete sign-in.',
+    'Não foi possível entrar com Google.':'Unable to sign in with Google.'
+  });
+  Object.assign(OLEIRO_TRANSLATIONS.es,{
+    'Entre com sua conta autorizada para continuar.':'Inicia sesión con tu cuenta autorizada para continuar.',
+    'Continuar com Google':'Continuar con Google',
+    'Continuar com e-mail':'Continuar con correo electrónico',
+    'ou':'o',
+    'Preparando seu espaço...':'Preparando tu espacio...',
+    'Conectando ao Google...':'Conectando con Google...',
+    'Ocultar acesso por e-mail':'Ocultar acceso por correo electrónico',
+    'Vincular Google com senha':'Vincular Google con contraseña',
+    'Autenticação Google indisponível. Atualize a página e tente novamente.':'El inicio de sesión con Google no está disponible. Actualiza la página e inténtalo de nuevo.',
+    'Não foi possível validar seu acesso.':'No pudimos verificar tu acceso.',
+    'Não foi possível concluir o acesso.':'No fue posible completar el inicio de sesión.',
+    'Não foi possível entrar com Google.':'No fue posible iniciar sesión con Google.'
+  });
 })();
 
 setLanguage=function(lang){const next=typeof normalizeOleiroLanguage==='function'?(normalizeOleiroLanguage(lang)||'pt'):lang;localStorage.setItem('oleiro-language',next);if(typeof closeLanguageModal==='function')closeLanguageModal();location.reload();};
