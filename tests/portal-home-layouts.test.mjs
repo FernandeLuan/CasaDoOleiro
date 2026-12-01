@@ -93,3 +93,13 @@ test('mobile home uses one consistent vertical gap between its main blocks', () 
   assert.ok(styles.includes('.volunteer-home-mobile>.section'));
   assert.ok(styles.includes('margin:0!important'));
 });
+
+
+test('candidate and approved mobile homes use equal stay and WhatsApp card heights and consistent gaps', () => {
+  assert.ok(styles.includes('.volunteer-home-mobile .volunteer-home-stay .grid-2>.card{'));
+  assert.ok(styles.includes('.volunteer-home-mobile .home-unit-support-link{'));
+  assert.ok(styles.includes('min-height:112px'));
+  assert.ok(styles.includes('height:112px'));
+  assert.ok(styles.includes('gap:18px'));
+  assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
+});
