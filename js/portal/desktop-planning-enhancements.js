@@ -141,8 +141,8 @@
 
     const list=template.content.querySelector('.volunteer-plan-days');
     if(!list)return html;
-    const weekGrid=document.createElement('div');
-    weekGrid.className='candidate-plan-weeks';
+    list.classList.add('candidate-plan-weeks');
+    list.replaceChildren();
     [...weeks.entries()].sort(([a],[b])=>a.localeCompare(b)).forEach(([monday,weekDays])=>{
       const week=document.createElement('section');
       week.className='candidate-plan-week';
@@ -159,9 +159,8 @@
       weekDaysRoot.className='candidate-plan-week-days';
       weekDays.sort((a,b)=>a.id.localeCompare(b.id)).forEach(day=>weekDaysRoot.appendChild(day));
       week.append(heading,weekDaysRoot);
-      weekGrid.appendChild(week);
+      list.appendChild(week);
     });
-    list.replaceWith(weekGrid);
     return template.innerHTML;
   }
   const baseAgenda=window.volunteerAgendaContent||globalThis.volunteerAgendaContent;
