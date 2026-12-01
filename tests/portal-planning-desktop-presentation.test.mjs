@@ -77,9 +77,9 @@ test('desktop scroll stays on the document and does not create a nested scroll p
 });
 
 test('the desktop presentation module is loaded after the Portal workflows and in the preview', () => {
-  const productionIndex = portal.indexOf('desktop-planning-enhancements.js?v=planning-desktop-actions-1');
+  const productionIndex = portal.indexOf('desktop-planning-enhancements.js?v=planning-weekly-parity-2');
   const lastWorkflow = portal.indexOf('release-notes.js?v=unified-whats-new-412');
-  const previewIndex = preview.indexOf('js/portal/desktop-planning-enhancements.js?v=planning-desktop-actions-1');
+  const previewIndex = preview.indexOf('js/portal/desktop-planning-enhancements.js?v=planning-weekly-parity-2');
   const previewLastModule = preview.indexOf('js/portal/meeting-activity.js?v=20260902-r51');
   assert.ok(productionIndex > lastWorkflow);
   assert.ok(previewIndex > previewLastModule);
@@ -104,4 +104,11 @@ test('approved volunteers receive the same responsive activity action menu witho
 test('disabled pending-change indicators remain visible and are not hidden inside the plus menu', () => {
   assert.ok(module.includes("sourceButtons.some(button=>button.disabled||button.getAttribute('aria-disabled')==='true')"));
   assert.ok(module.indexOf("sourceButtons.some(button=>") < module.indexOf("actionRow.classList.add('candidate-session-actions')"));
+});
+
+test('Portal production and preview bust cached weekly-planning assets together', () => {
+  assert.ok(portal.includes('ui-foundation.css?v=planning-weekly-parity-2'));
+  assert.ok(portal.includes('desktop-planning-enhancements.js?v=planning-weekly-parity-2'));
+  assert.ok(preview.includes('ui-foundation.css?v=planning-weekly-parity-2'));
+  assert.ok(preview.includes('desktop-planning-enhancements.js?v=planning-weekly-parity-2'));
 });
