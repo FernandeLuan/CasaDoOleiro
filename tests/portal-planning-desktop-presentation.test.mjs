@@ -174,3 +174,10 @@ test('arrival, departure and weekends remain excluded by the existing planning e
   assert.ok(agenda.includes("if(date===last)return t('portal.blocked.departure')"));
   assert.ok(agenda.includes('if(day===0||day===6)return t(\'portal.blocked.weekend\')'));
 });
+
+
+test('balanced planning columns retain all rendered weekday cards with valid date IDs', () => {
+  assert.ok(module.includes(".filter(day=>/^vday-\\d{4}-\\d{2}-\\d{2}$/.test(String(day.id||'')))"));
+  assert.ok(module.includes('const splitAt=Math.ceil(orderedDays.length/2)'));
+  assert.ok(module.includes('columnDays.forEach(day=>columnRoot.appendChild(day))'));
+});

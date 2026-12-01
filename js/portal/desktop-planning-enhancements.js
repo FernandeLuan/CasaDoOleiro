@@ -103,7 +103,7 @@
        A paginação entrega até 30 dias úteis: 15 por coluna quando a página está cheia.
        Para períodos menores, divide ao meio para evitar uma coluna quase vazia. */
     const orderedDays=days
-      .filter(day=>/^vday-\\d{4}-\\d{2}-\\d{2}$/.test(String(day.id||'')))
+      .filter(day=>/^vday-\d{4}-\d{2}-\d{2}$/.test(String(day.id||'')))
       .sort((a,b)=>a.id.localeCompare(b.id));
 
     orderedDays.forEach(day=>{
