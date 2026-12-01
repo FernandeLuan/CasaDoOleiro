@@ -30,7 +30,7 @@
   function participantContact(p,index){return normalizedContact(p?.participantProfiles?.[index]?.emergencyContact)}
   function contactSummary(row){
     if(!hasContact(row))return `<span>${escapeHtml(text('emergency.none'))}</span>`;
-    const phone=String(row.phone||'').trim(),rawDigits=phone.replace(/\\D/g,'').replace(/^00/,'');
+    const phone=String(row.phone||'').trim(),rawDigits=phone.replace(/\D/g,'').replace(/^00/,'');
     const digits=(rawDigits.length===10||rawDigits.length===11)?'55'+rawDigits:rawDigits;
     const valid=digits.length>=12&&digits.length<=15;
     const phoneLine=phone?(valid?`<span class="emergency-phone-line">${escapeHtml(phone)}<a class="account-whatsapp-icon-r74" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.name||'contato de emergência')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></span>`:`<span>${escapeHtml(phone)}</span>`):'';
