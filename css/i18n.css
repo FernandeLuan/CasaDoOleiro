@@ -307,3 +307,13 @@ body.language-open{overflow:hidden!important;overscroll-behavior:none!important}
 @media(prefers-reduced-motion:reduce){
   .login-language-options{transition-duration:.01ms!important}
 }
+
+
+/* Mobile Safari: do not require a focus-only tap before activating language options. */
+@media(max-width:760px){
+  .login-language-option,
+  .login-language-control .login-language-trigger{
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+}
