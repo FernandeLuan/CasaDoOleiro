@@ -227,9 +227,9 @@ test('volunteer and emergency WhatsApp icons use normalized international number
   const emergency=await read('../js/admin/emergency-contact.js');
   assert.ok(profile.includes("raw.replace(/\\D/g,'').replace(/^00/,'')"));
   assert.ok(profile.includes('account-whatsapp-icon-r74'));
-  assert.ok(!profile.includes("digits='55'+digits"));
-  assert.ok(profile.includes('https://wa.me/'));
-  assert.ok(profile.includes('phone=whatsappPhone(phones[index])'));
+  assert.ok(profile.includes("return {digits:'55'+digits,display:raw}"));
+  assert.ok(profile.includes("'https://wa.me/'+phone.digits"));
+  assert.ok(profile.includes('ensureParticipantWhatsapp(row,phones[index]||\'\')'));
   assert.ok(emergency.includes('https://wa.me/'));
   assert.ok(emergency.includes('account-whatsapp-icon-r74'));
 });
@@ -376,4 +376,19 @@ test('successful logins record lastLoginAt for volunteers and managers and expos
   assert.doesNotMatch(account, /Primeiro acesso realizado/);
   assert.match(access, /Último acesso:/);
   assert.match(admins, /date\.toLocaleString\('pt-BR'/);
+});
+
+
+test('Account tab links volunteer and emergency phones to WhatsApp using normalized Brazilian numbers', async () => {
+  const volunteer = await read('../js/admin/candidate-profile-details.js');
+  const emergency = await read('../js/admin/emergency-contact.js');
+  assert.match(volunteer, /function whatsappPhone\(value\)/);
+  assert.match(volunteer, /digits\.length===10\|\|digits\.length===11\)return \{digits:'55'\+digits/);
+  assert.match(volunteer, /ensureParticipantWhatsapp\(row,phones\[index\]\|\|''\)/);
+  assert.match(volunteer, /line\.appendChild\(link\)/);
+  assert.match(volunteer, /'https:\/\/wa\.me\/'\+phone\.digits/);
+  assert.match(emergency, /phone\.replace\(\/\\D\/g,''\)/);
+  assert.match(emergency, /\?\s*'55'\+rawDigits:rawDigits/);
+  assert.match(emergency, /https:\/\/wa\.me\/\$\{digits\}/);
+  assert.match(emergency, /account-whatsapp-icon-r74/);
 });

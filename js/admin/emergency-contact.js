@@ -28,7 +28,15 @@
 
   function participantName(p,index){return (Array.isArray(p?.participantNames)?p.participantNames[index]:null)||p?.participantProfiles?.[index]?.name||p?.name||`Participante ${index+1}`}
   function participantContact(p,index){return normalizedContact(p?.participantProfiles?.[index]?.emergencyContact)}
-  function contactSummary(row){if(!hasContact(row))return `<span>${escapeHtml(text('emergency.none'))}</span>`;const phone=String(row.phone||'').trim(),digits=phone.replace(/\\D/g,'').replace(/^00/,''),phoneLink=digits.length>=10&&digits.length<=15?`<span class="emergency-phone-line">${escapeHtml(phone)}<a class="account-whatsapp-icon-r74" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.name||'contato de emergência')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></span>`:'';const parts=[row.name,row.relationship].filter(Boolean);return `<strong>${escapeHtml(parts[0]||text('emergency.none'))}</strong>${parts.slice(1).map(value=>`<span>${escapeHtml(value)}</span>`).join('')}${phoneLink|| (phone?`<span>${escapeHtml(phone)}</span>`:'')}`}
+  function contactSummary(row){
+    if(!hasContact(row))return `<span>${escapeHtml(text('emergency.none'))}</span>`;
+    const phone=String(row.phone||'').trim(),rawDigits=phone.replace(/\D/g,'').replace(/^00/,'');
+    const digits=(rawDigits.length===10||rawDigits.length===11)?'55'+rawDigits:rawDigits;
+    const valid=digits.length>=12&&digits.length<=15;
+    const phoneLine=phone?(valid?`<span class="emergency-phone-line">${escapeHtml(phone)}<a class="account-whatsapp-icon-r74" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com ${escapeHtml(row.name||'contato de emergência')} pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></span>`:`<span>${escapeHtml(phone)}</span>`):'';
+    const parts=[row.name,row.relationship].filter(Boolean);
+    return `<strong>${escapeHtml(parts[0]||text('emergency.none'))}</strong>${parts.slice(1).map(value=>`<span>${escapeHtml(value)}</span>`).join('')}${phoneLine}`;
+  }
 
   async function ensureProfiles(p){
     if(!p?.id||p.emergencyProfilesLoaded)return p?.participantProfiles||[];const key=String(p.id);if(loadPromises.has(key))return loadPromises.get(key);
