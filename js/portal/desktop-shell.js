@@ -64,28 +64,30 @@
           box-shadow:var(--shadow);
         }
         .portal-sidebar-brand-copy{min-width:0}
-        .portal-sidebar-brand-copy strong{display:block;font-size:.9rem;line-height:1.15}
-        .portal-sidebar-brand-copy small{display:block;margin-top:3px;font-size:.68rem;color:var(--muted);font-family:var(--font-body)}
+        .portal-sidebar-brand-copy strong{display:block;font-size:1rem!important;line-height:1.2}
+        .portal-sidebar-brand-copy small{display:block;margin-top:4px;font-size:.78rem!important;color:var(--muted);font-family:var(--font-body)}
 
-        .portal-sidebar-nav,.portal-sidebar-tools,.portal-sidebar-account{display:grid;gap:5px}
+        .portal-sidebar-nav,.portal-sidebar-tools,.portal-sidebar-account{display:grid;gap:7px}
         .portal-sidebar-item{
           width:100%;
-          min-height:44px;
+          min-height:48px;
           border:0;
           background:transparent;
           color:var(--muted);
           border-radius:13px;
           padding:0 12px;
           display:grid;
-          grid-template-columns:24px minmax(0,1fr);
-          gap:9px;
+          grid-template-columns:26px minmax(0,1fr);
+          gap:10px;
           align-items:center;
           text-align:left;
-          font-size:.78rem;
+          font-size:1rem!important;
+          line-height:1.3!important;
           font-weight:600;
           cursor:pointer;
         }
-        .portal-sidebar-item i{width:24px;text-align:center;font-size:.9rem}
+        .portal-sidebar-item span{font-size:1rem!important;line-height:1.3!important}
+        .portal-sidebar-item i{width:26px;text-align:center;font-size:1rem!important}
         .portal-sidebar-item:hover{background:var(--surface-2);color:var(--text)}
         .portal-sidebar-item.active{background:var(--primary);color:#fff}
         .portal-sidebar-spacer{flex:1;min-height:28px}

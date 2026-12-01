@@ -226,3 +226,11 @@ test('desktop sidebar and top date strip use readable typography', () => {
   assert.ok(styles.includes('#app .date-chip strong{font-size:1rem!important;'));
   assert.ok(styles.includes('volunteer-session-main>span{'));
 });
+
+
+test('desktop sidebar labels are explicitly enlarged and protected from global font overrides', () => {
+  assert.ok(shell.includes('font-size:1rem!important;'));
+  assert.ok(shell.includes('.portal-sidebar-item span{font-size:1rem!important;line-height:1.3!important}'));
+  assert.ok(shell.includes('min-height:48px;'));
+  assert.ok(shell.includes('.portal-sidebar-brand-copy strong{display:block;font-size:1rem!important;'));
+});
