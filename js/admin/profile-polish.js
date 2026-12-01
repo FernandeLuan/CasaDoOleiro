@@ -215,6 +215,29 @@
       .account-emergency-action-r72{border:0;background:transparent;color:var(--primary);padding:2px 0;min-height:auto;display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;white-space:nowrap}
       .account-emergency-action-r72:hover{text-decoration:underline}.account-emergency-action-r72 i{font-size:.68rem}
       .planning-detail-page .account-person-emergency-inline-r71 .account-person-section-head-r70{align-items:center!important}
+
+      /* Conta: o cartão acompanha o conteúdo real, sem reservar altura vazia. */
+      .planning-detail-page .account-contact-card-r70 .account-person-row,
+      .planning-detail-page .account-contact-card-r70 .account-person-row>div:last-child,
+      .planning-detail-page .account-contact-card-r70 .account-person-sections-r70{
+        height:auto!important;min-height:0!important;align-content:start!important;
+        grid-auto-rows:min-content!important;
+      }
+      .planning-detail-page .account-contact-card-r70 .account-person-row{padding-bottom:14px!important}
+      .planning-detail-page .account-contact-card-r70 .account-person-sections-r70{margin-bottom:0!important;padding-bottom:0!important}
+      /* Todas as transições de navegação usam a mesma entrada neutra, sem direções opostas. */
+      .ui-smart-interactions .ui-page-motion.ui-enter-forward,
+      .ui-smart-interactions .ui-page-motion.ui-enter-back,
+      .ui-smart-interactions .ui-page-motion.ui-enter-tab-forward,
+      .ui-smart-interactions .ui-page-motion.ui-enter-tab-back{
+        animation:profileNeutralEnter 180ms ease-out both!important;
+      }
+      @keyframes profileNeutralEnter{from{opacity:.94}to{opacity:1}}
+      .ui-smart-interactions details[open]>*:not(summary){animation:profileNeutralEnter 180ms ease-out both!important}
+      @media(prefers-reduced-motion:reduce){
+        .ui-smart-interactions .ui-page-motion,
+        .ui-smart-interactions details[open]>*:not(summary){animation:none!important;transition:none!important}
+      }
     `;
     document.head.appendChild(style);
   }
