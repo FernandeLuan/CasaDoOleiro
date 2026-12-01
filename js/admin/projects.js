@@ -9,6 +9,7 @@
     in_progress:['Em execução','primary'],
     completed:['Concluído','success']
   };
+  let projectSkeletonTimer=null;
   const PROJECT_STATUS_OPTIONS=[
     ['all','Todos os status'],
     ['analysis','Em análise'],
@@ -29,8 +30,10 @@
     if(!window.OleiroProjects?.loadAll){state.projectError='Serviço de projetos indisponível.';return Promise.resolve([])}
     if(state.projectLoadPromise&&!force)return state.projectLoadPromise;
     if(state.projectLoaded&&!force)return Promise.resolve(window.OleiroProjects.list?.()||[]);
-    state.projectLoading=true;state.projectShowSkeleton=true;state.projectError='';
-    const task=Promise.resolve().then(()=>window.OleiroProjects.loadAll({force})).then(rows=>{state.projectLoaded=true;state.projectError='';return rows||[]}).catch(error=>{console.error('Falha ao carregar projetos do Firestore:',error);state.projectLoaded=false;state.projectError=error?.message||'Verifique as permissões do Firestore.';throw error}).finally(()=>{state.projectLoading=false;state.projectShowSkeleton=false;state.projectLoadPromise=null;if(state.managerPage==='projects')render()});
+    state.projectLoading=true;state.projectShowSkeleton=false;state.projectError='';
+    if(projectSkeletonTimer!==null)clearTimeout(projectSkeletonTimer);
+    projectSkeletonTimer=setTimeout(()=>{projectSkeletonTimer=null;if(state.projectLoading&&!state.projectLoaded){state.projectShowSkeleton=true;if(state.managerPage==='projects')render()}},220);
+    const task=Promise.resolve().then(()=>window.OleiroProjects.loadAll({force})).then(rows=>{state.projectLoaded=true;state.projectError='';return rows||[]}).catch(error=>{console.error('Falha ao carregar projetos do Firestore:',error);state.projectLoaded=false;state.projectError=error?.message||'Verifique as permissões do Firestore.';throw error}).finally(()=>{if(projectSkeletonTimer!==null){clearTimeout(projectSkeletonTimer);projectSkeletonTimer=null}state.projectLoading=false;state.projectShowSkeleton=false;state.projectLoadPromise=null;if(state.managerPage==='projects')render()});
     state.projectLoadPromise=task;return task;
   }
   window.refreshLegacyProjects=function(){state.projectLoaded=false;return ensureProjectsLoaded({force:true}).catch(()=>[])};
@@ -162,7 +165,8 @@
     if(!state.projectLoaded&&!state.projectLoading)ensureProjectsLoaded().catch(()=>{});
     if(state.projectError)return '<section class="section legacy-admin-page compact-page-top"><div class="notice danger"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Não foi possível carregar os projetos.</strong><br>'+esc(state.projectError)+'</div></div><button class="btn btn-primary btn-block" type="button" onclick="refreshLegacyProjects()">Tentar novamente</button></section>';
 
-    if(state.projectLoading&&state.projectShowSkeleton)return `<section class="section legacy-admin-page legacy-admin-page-clean compact-page-top" aria-busy="true" aria-live="polite"><div class="oleiro-skeleton projects-loading-skeleton" aria-label="Carregando projetos"><div class="oleiro-skeleton-grid">${Array.from({length:3},()=>'<section class="oleiro-skeleton-card"><div class="oleiro-skeleton-row"><span class="oleiro-skeleton-circle"></span><span class="oleiro-skeleton-line medium"></span></div><span class="oleiro-skeleton-line"></span><span class="oleiro-skeleton-line short"></span></section>').join('')}</div></div></section>`;
+    if(state.projectLoading&&!state.projectLoaded&&!state.projectShowSkeleton)return '<section class="section legacy-admin-page compact-page-top" aria-busy="true"><div class="projects-pending-loading"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i><span>Carregando projetos...</span></div></section>';
+    if(state.projectLoading&&!state.projectLoaded&&state.projectShowSkeleton)return `<section class="section legacy-admin-page legacy-admin-page-clean compact-page-top" aria-busy="true" aria-live="polite"><div class="oleiro-skeleton projects-loading-skeleton" aria-label="Carregando projetos"><div class="oleiro-skeleton-grid">${Array.from({length:3},()=>'<section class="oleiro-skeleton-card"><div class="oleiro-skeleton-row"><span class="oleiro-skeleton-circle"></span><span class="oleiro-skeleton-line medium"></span></div><span class="oleiro-skeleton-line"></span><span class="oleiro-skeleton-line short"></span></section>').join('')}</div></div></section>`;
     state.projectFilter=normalizeProjectFilter(state.projectFilter);
     state.projectUnit=normalizeProjectUnit(state.projectUnit);
     const list=rows(),activeFilter=state.projectFilter!=='all'||state.projectUnit!=='all';
