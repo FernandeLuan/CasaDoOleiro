@@ -41,7 +41,7 @@ jobs:
         run: find site-dist/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Upload visual preview artifact
-        uses: actions/upload-artifact@ea0a9b3b0bbe831d6e5f5a5e3a0f2f0c4f5e3d6a # v4
+        uses: actions/upload-artifact@v4
         with:
           name: casa-do-oleiro-preview-${{ github.event.pull_request.number || github.run_number }}
           path: site-dist
