@@ -31,6 +31,10 @@ function activeCandidateSessions(){
   const rows=Array.isArray(state.sessions)?state.sessions:[];
   return rows.filter(portalShareableSession);
 }
+function volunteerActivities(){
+  const activeIds=new Set(activeCandidateSessions().map(row=>String(row.activityId||'')).filter(Boolean));
+  return (Array.isArray(state.activities)?state.activities:[]).filter(activity=>activeIds.has(String(activity.id||'')));
+}
 function portalPlanningShareAllowed(){const application=state.currentApplication||{};return application.status!=='rejected'&&application.active!==false&&!application.inactive}
 function portalPlanningShareStatus(){
   const application=state.currentApplication||{},status=String(application.status||''),plan=String(state.volunteerPlanStatus||'draft');
