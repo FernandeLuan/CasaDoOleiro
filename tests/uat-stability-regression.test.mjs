@@ -386,7 +386,7 @@ test('Account tab links volunteer and emergency phones to WhatsApp using normali
   assert.match(volunteer, /digits\.length===10\|\|digits\.length===11\)return \{digits:'55'\+digits/);
   assert.match(volunteer, /ensureParticipantWhatsapp\(row,phones\[index\]\|\|''\)/);
   assert.match(volunteer, /line\.appendChild\(link\)/);
-  assert.match(volunteer, /https:\/\/wa\.me\/\+phone\.digits/);
+  assert.match(volunteer, /'https:\/\/wa\.me\/'\+phone\.digits/);
   assert.match(emergency, /phone\.replace\(\/\\D\/g,''\)/);
   assert.match(emergency, /\?\s*'55'\+rawDigits:rawDigits/);
   assert.match(emergency, /https:\/\/wa\.me\/\$\{digits\}/);
