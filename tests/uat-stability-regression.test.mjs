@@ -227,9 +227,9 @@ test('volunteer and emergency WhatsApp icons use normalized international number
   const emergency=await read('../js/admin/emergency-contact.js');
   assert.ok(profile.includes("raw.replace(/\\D/g,'').replace(/^00/,'')"));
   assert.ok(profile.includes('account-whatsapp-icon-r74'));
-  assert.ok(!profile.includes("digits='55'+digits"));
-  assert.ok(profile.includes('https://wa.me/'));
-  assert.ok(profile.includes('phone=whatsappPhone(phones[index])'));
+  assert.ok(profile.includes("return {digits:'55'+digits,display:raw}"));
+  assert.ok(profile.includes("'https://wa.me/'+phone.digits"));
+  assert.ok(profile.includes('ensureParticipantWhatsapp(row,phones[index]||\'\')'));
   assert.ok(emergency.includes('https://wa.me/'));
   assert.ok(emergency.includes('account-whatsapp-icon-r74'));
 });
@@ -244,9 +244,9 @@ test('desktop admin shell keeps native vertical page scrolling enabled',async()=
 test('page navigation uses smooth transitions and respects reduced motion',async()=>{
   const navigation=await read('../js/shared/navigation.js');
   assert.ok(navigation.includes('document.startViewTransition'));
-  assert.ok(navigation.includes('420ms cubic-bezier(.2,.75,.25,1)'));
+  assert.ok(navigation.includes('260ms cubic-bezier(.2,.7,.2,1)'));
   assert.ok(navigation.includes('oleiro-page-leave'));
-  assert.ok(navigation.includes('setTimeout(()=>{'));
+  assert.ok(navigation.includes('window.setTimeout(()=>next.classList.remove'));
   assert.ok(navigation.includes('transitionContentRoot'));
   assert.ok(navigation.includes('prefers-reduced-motion:reduce'));
   assert.ok(navigation.includes('renderWithPageTransition()'));
