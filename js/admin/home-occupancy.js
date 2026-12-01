@@ -4,6 +4,8 @@
   if(!/\/admin\//.test(location.pathname))return;
 
   const UNIT_KEY='oleiro.admin.home-occupancy-unit.v1';
+  const OCCUPANCY_START_MONTH='2026-11';
+  const OCCUPANCY_END_MONTH='2027-11';
   const allowedUnits=['rodeio','indaial'];
   function visibleUnits(){
     const scope=window.OleiroServices?.accessScope;
@@ -26,10 +28,15 @@
     if(!window.state)return;
     const units=visibleUnits();if(!units.includes(String(state.homeOccupancyUnit||'').toLowerCase()))state.homeOccupancyUnit=storedUnit();
     if(!/^\d{4}-\d{2}$/.test(String(state.homeOccupancyMonth||'')))state.homeOccupancyMonth=String(_oleiroToday).slice(0,7);
+    state.homeOccupancyMonth=clampMonth(state.homeOccupancyMonth);
     if(!Array.isArray(state.homeOccupancyRows))state.homeOccupancyRows=[];
     if(typeof state.homeOccupancyLoading!=='boolean')state.homeOccupancyLoading=true;
     if(typeof state.homeOccupancyError!=='string')state.homeOccupancyError='';
     if(typeof state.homeOccupancyLoadedKey!=='string')state.homeOccupancyLoadedKey='';
+  }
+  function clampMonth(value){
+    const normalized=/^\d{4}-\d{2}$/.test(String(value||''))?String(value):OCCUPANCY_START_MONTH;
+    return normalized<OCCUPANCY_START_MONTH?OCCUPANCY_START_MONTH:normalized>OCCUPANCY_END_MONTH?OCCUPANCY_END_MONTH:normalized;
   }
   function monthParts(value=state.homeOccupancyMonth){
     const [year,month]=String(value||'').split('-').map(Number);
@@ -47,9 +54,12 @@
     return text.charAt(0).toUpperCase()+text.slice(1);
   }
   function monthOptions(){
-    const selected=state.homeOccupancyMonth,{year,monthIndex}=monthParts(selected),rows=[];
-    for(let offset=-12;offset<=12;offset++){
-      const date=new Date(year,monthIndex+offset,1,12),value=isoMonth(date);
+    const selected=state.homeOccupancyMonth,rows=[];
+    const [startYear,startMonth]=OCCUPANCY_START_MONTH.split('-').map(Number);
+    const [endYear,endMonth]=OCCUPANCY_END_MONTH.split('-').map(Number);
+    const start=new Date(startYear,startMonth-1,1,12),end=new Date(endYear,endMonth-1,1,12);
+    for(let date=new Date(start);date<=end;date.setMonth(date.getMonth()+1)){
+      const value=isoMonth(date);
       rows.push(`<option value="${value}" ${value===selected?'selected':''}>${monthLabel(value)}</option>`);
     }
     return rows.join('');
@@ -162,8 +172,10 @@
   };
   window.setHomeOccupancyMonth=function(month){
     ensureState();
-    const normalized=String(month||'');
-    if(!/^\d{4}-\d{2}$/.test(normalized)||normalized===state.homeOccupancyMonth)return;
+    const raw=String(month||'');
+    if(!/^\d{4}-\d{2}$/.test(raw))return;
+    const normalized=clampMonth(raw);
+    if(normalized===state.homeOccupancyMonth)return;
     state.homeOccupancyMonth=normalized;state.homeOccupancyLoadedKey='';state.homeOccupancyRows=[];state.homeOccupancyError='';
     window.hydrateManagerHomeOccupancy({force:true});
   };
