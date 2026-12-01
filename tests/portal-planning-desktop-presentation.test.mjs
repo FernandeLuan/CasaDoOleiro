@@ -11,7 +11,7 @@ const [module, styles, planning, portal, preview] = await Promise.all([
 ]);
 
 test('Portal candidate and approved-volunteer action menus reuse existing buttons and handlers on every viewport', () => {
-  assert.ok(module.includes("card.querySelector(':scope > .candidate-session-actions')"));
+  assert.ok(module.includes("card.querySelector(':scope > .candidate-session-actions, :scope > .activity-actions')"));
   assert.ok(module.includes("state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null"));
   assert.ok(module.includes("const candidateMode=()=>state?.role==='volunteer';"));
   assert.ok(module.includes('sourceButtons'));
@@ -34,9 +34,9 @@ test('mobile and desktop hide the original action row and expose the same Admin-
   assert.ok(module.includes('menu.appendChild(action)'));
   assert.ok(styles.includes('.portal-shell .candidate-session-actions{display:none!important}'));
   assert.ok(styles.includes('.portal-shell .candidate-session-desktop-tools{'));
-  assert.ok(styles.includes('.candidate-plan-refactor .planning-activity-menu.is-open{'));
-  assert.match(styles, /\.candidate-plan-refactor \.candidate-session-desktop-tools\{[\s\S]*?display:flex/);
-  assert.match(styles, /\.candidate-plan-refactor \.planning-activity-menu\.is-open/);
+  assert.ok(styles.includes('.portal-shell .planning-activity-menu.is-open{'));
+  assert.match(styles, /\.portal-shell \.candidate-session-desktop-tools\{[\s\S]*?display:flex/);
+  assert.match(styles, /\.portal-shell \.planning-activity-menu\.is-open/);
 });
 
 test('desktop Planning uses two week columns, not two activity columns', () => {
@@ -51,9 +51,9 @@ test('Portal agenda follows Admin weekly composition: two week columns, with ful
   assert.ok(module.includes('candidate-plan-week-head'));
   assert.ok(module.includes('mondayOf(date)'));
   assert.ok(module.includes('shortDate(monday)+\' → \'+shortDate(addDays(monday,4))'));
-  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-weeks{'));
+  assert.ok(styles.includes('.portal-shell .candidate-plan-weeks{'));
   assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
-  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-week-days{display:grid;gap:9px'));
+  assert.ok(styles.includes('.portal-shell .candidate-plan-week-days{display:grid;gap:9px'));
   assert.ok(styles.includes('@media(max-width:1050px)'));
   assert.ok(styles.includes('.portal-shell .candidate-plan-week:only-child{'));
   assert.ok(styles.includes('grid-column:1/-1;'));
