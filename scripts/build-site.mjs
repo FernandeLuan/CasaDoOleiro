@@ -166,10 +166,11 @@ await rm(path.join(out,'js','demo'),{recursive:true,force:true});
 const previewEnabled=environment==='homologation';
 
 if(previewEnabled){
-  const visualPreview='portal-home-preview.html';
-  await checkSiteAssets(root,{entries:[visualPreview]});
-  await copyFile(path.join(root,visualPreview),path.join(out,visualPreview));
-  await checkSiteAssets(out,{entries:[visualPreview]});
+  for(const visualPreview of ['portal-home-preview.html','portal-planning-preview.html']){
+    await checkSiteAssets(root,{entries:[visualPreview]});
+    await copyFile(path.join(root,visualPreview),path.join(out,visualPreview));
+    await checkSiteAssets(out,{entries:[visualPreview]});
+  }
 }
 await rewrite('admin/index.html',source=>{
   if(source.includes('OLEIRO_PREVIEW_ENABLED'))throw new Error('Preview build flag already exists in Admin entry point.');
