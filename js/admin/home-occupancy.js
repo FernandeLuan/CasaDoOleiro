@@ -35,7 +35,7 @@
     if(typeof state.homeOccupancyLoadedKey!=='string')state.homeOccupancyLoadedKey='';
   }
   function clampMonth(value){
-    const normalized=/^\\d{4}-\\d{2}$/.test(String(value||''))?String(value):OCCUPANCY_START_MONTH;
+    const normalized=/^\d{4}-\d{2}$/.test(String(value||''))?String(value):OCCUPANCY_START_MONTH;
     return normalized<OCCUPANCY_START_MONTH?OCCUPANCY_START_MONTH:normalized>OCCUPANCY_END_MONTH?OCCUPANCY_END_MONTH:normalized;
   }
   function monthParts(value=state.homeOccupancyMonth){
