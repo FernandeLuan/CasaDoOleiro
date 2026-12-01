@@ -49,7 +49,8 @@ test('desktop Planning uses two week columns, not two activity columns', () => {
 test('Portal agenda follows Admin weekly composition: two week columns, with full-width days inside each week', () => {
   assert.ok(module.includes('candidate-plan-weeks'));
   assert.ok(module.includes('candidate-plan-week-head'));
-  assert.ok(module.includes('mondayOf(date)'));
+  assert.ok(module.includes("label.textContent='PERÍODO '+(index+1)"));
+  assert.ok(module.includes('const splitAt=Math.ceil(orderedDays.length/2)'));
   assert.ok(module.includes('shortDate(monday)+\' → \'+shortDate(addDays(monday,4))'));
   assert.ok(styles.includes('#app .candidate-plan-weeks{'));
   assert.ok(styles.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
@@ -153,4 +154,21 @@ test('Portal renders Admin-sized white activity cards and hides only replaced ed
   assert.ok(styles.includes('font-size:var(--ui-text-sm)!important;'));
   assert.ok(styles.includes('#app .activity-card:has(.candidate-session-desktop-tools) .candidate-session-actions{display:none!important}'));
   assert.ok(!styles.includes('#app .candidate-session-actions{display:none!important}'));
+});
+
+
+test('planning uses up to 30 eligible weekdays per page and balances them across two columns', () => {
+  assert.ok(planning.includes('const PAGE_SIZE=30;'));
+  assert.ok(module.includes('const splitAt=Math.ceil(orderedDays.length/2)'));
+  assert.ok(module.includes('orderedDays.slice(0,splitAt)'));
+  assert.ok(module.includes('orderedDays.slice(splitAt)'));
+  assert.ok(module.includes("label.textContent='PERÍODO '+(index+1)"));
+  assert.ok(module.includes("range.textContent=shortDate(columnDays[0].id.slice(5))"));
+  assert.ok(module.includes("orderedDays.sort((a,b)=>a.id.localeCompare(b.id))"));
+});
+
+test('arrival, departure and weekends remain excluded by the existing planning eligibility rules', () => {
+  assert.ok(agenda.includes("if(date===first)return t('portal.blocked.arrival')"));
+  assert.ok(agenda.includes("if(date===last)return t('portal.blocked.departure')"));
+  assert.ok(agenda.includes('if(day===0||day===6)return t(\'portal.blocked.weekend\')'));
 });
