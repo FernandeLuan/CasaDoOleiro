@@ -113,3 +113,9 @@ test('all preview scripts are drawn from the real Portal entry point and preserv
     previous = index;
   }
 });
+
+
+test('fixture preview keeps the production startup overlay hidden when real auth boot is intentionally omitted', () => {
+  assert.ok(preview.includes('<div id="globalLoading" class="global-loading" hidden'));
+  assert.ok(!preview.includes('<div id="globalLoading" class="global-loading" role='));
+});
