@@ -66,3 +66,9 @@ test('mobile language menu does not programmatically focus an option before the 
   assert.ok(styles.includes('touch-action:manipulation'));
   assert.ok(styles.includes('-webkit-tap-highlight-color:transparent'));
 });
+
+
+test('mobile language trigger opens on pointerdown without waiting for a second tap', () => {
+  assert.ok(loginHtml.includes("onpointerdown=\"if(event.pointerType==='touch'){event.preventDefault();openLanguageModal(this)}\""));
+  assert.ok(loginHtml.includes("onclick=\"if(event.pointerType!=='touch')openLanguageModal(this)\""));
+});
