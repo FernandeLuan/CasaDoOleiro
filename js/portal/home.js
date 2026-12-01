@@ -5,7 +5,7 @@ function portalDeadlineDays(){
   return Math.max(0,Math.ceil((date.getTime()-Date.now())/86400000));
 }
 function volunteerHomeSupportCard(unit){
-  return `<a class="card home-unit-support home-unit-support-link" href="https://wa.me/5547999504753" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('portal.support.support'))} WhatsApp"><span class="home-unit-icon"><i class="fa-brands fa-whatsapp"></i></span><span class="home-unit-link-copy"><strong class="home-unit-label">${escapeHtml(t('portal.support.unit'))}: ${escapeHtml(unit)}</strong><span>${escapeHtml(t('portal.support.support'))}: +55 47 99950-4753</span></span><i class="fa-solid fa-chevron-right home-unit-chevron" aria-hidden="true"></i></a>`;
+  return `<a class="card home-unit-support home-unit-support-link" href="https://wa.me/5547999504753" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('portal.support.support'))} WhatsApp"><span class="home-unit-copy"><span class="home-unit-icon"><i class="fa-brands fa-whatsapp"></i></span><span class="home-unit-link-copy"><strong class="home-unit-label">${escapeHtml(t('portal.support.unit'))}: ${escapeHtml(unit)}</strong><span>${escapeHtml(t('portal.support.support'))}: +55 47 99950-4753</span></span></span><i class="fa-solid fa-chevron-right home-unit-chevron" aria-hidden="true"></i></a>`;
 }
 function volunteerHome(){
   const application=state.currentApplication||{},approved=state.volunteerMode==='approved',meeting=!approved&&application.status==='meeting',planStatus=meeting?'submitted':(state.volunteerPlanStatus||'draft'),showPlanStatus=!approved&&planStatus!=='draft';
