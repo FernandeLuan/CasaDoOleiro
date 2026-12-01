@@ -14,6 +14,8 @@
       .planning-detail-page .account-side-r70{display:grid;gap:14px;align-content:start}
       .planning-detail-page .account-contact-card-r70{display:block!important;width:100%!important;min-width:0!important;gap:0!important;padding:0!important;overflow:hidden}
       .planning-detail-page .account-contact-card-r70 .account-person-row{display:block!important;width:100%!important;padding:14px!important;margin:0!important;border:0!important;text-align:left!important}
+      .planning-detail-page .account-contact-card-r70 .account-person-row{height:auto!important;min-height:0!important;align-content:start!important}
+      .planning-detail-page .account-contact-card-r70 .account-person-row>div:last-child{height:auto!important;min-height:0!important;align-content:start!important;grid-auto-rows:min-content!important}
       .planning-detail-page .account-contact-card-r70 .account-person-row+.account-person-row{border-top:1px solid var(--border)!important}
       .planning-detail-page .account-contact-card-r70 .account-person-row>.avatar,
       .planning-detail-page .account-emergency-card .avatar,
