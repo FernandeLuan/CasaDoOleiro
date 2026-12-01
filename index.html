@@ -69,7 +69,7 @@
             <button class="login-language-option" type="button" data-language="en" aria-label="English" aria-pressed="false" title="English" onclick="setLanguage('en')">EN</button>
             <button class="login-language-option" type="button" data-language="es" aria-label="Español" aria-pressed="false" title="Español" onclick="setLanguage('es')">ES</button>
           </div>
-          <button class="login-language-trigger" type="button" onclick="openLanguageModal(this)" aria-label="Idioma" aria-haspopup="true" aria-expanded="false" aria-controls="loginLanguageOptions">
+          <button class="login-language-trigger" type="button" onpointerdown="if(event.pointerType==='touch'){event.preventDefault();openLanguageModal(this)}" onclick="if(event.pointerType!=='touch')openLanguageModal(this)" aria-label="Idioma" aria-haspopup="true" aria-expanded="false" aria-controls="loginLanguageOptions">
             <i class="fa-solid fa-language" aria-hidden="true"></i><span class="current-language-code">PT</span>
           </button>
         </div>
