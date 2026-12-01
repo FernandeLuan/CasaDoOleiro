@@ -88,3 +88,28 @@ test('Planning preview is copied only to homologation and explicitly excluded fr
   assert.ok(block.includes('if(previewEnabled)'));
   assert.ok(production.includes('test ! -e _site/portal-planning-preview.html'));
 });
+
+
+test('preview bootstraps the real DOM and state before applying fictitious application data', () => {
+  const dom = preview.indexOf('src="js/shared/dom.js');
+  const state = preview.indexOf('src="js/shared/state.js');
+  const fixture = preview.indexOf('Object.assign(state,{');
+  const rules = preview.indexOf('src="js/shared/domain-rules.js');
+  assert.ok(dom >= 0 && state > dom && fixture > state && rules > fixture);
+  assert.equal((preview.match(/src="js\\/shared\\/dom\\.js/g)||[]).length,1);
+  assert.equal((preview.match(/src="js\\/shared\\/state\\.js/g)||[]).length,1);
+});
+
+test('all preview scripts are drawn from the real Portal entry point and preserve its order', () => {
+  const productionScripts = [...entry.matchAll(/<script[^>]+src="\\.\\.\\/([^"]+)"/g)]
+    .map(match => match[1].split('?')[0]);
+  const previewScripts = [...preview.matchAll(/<script[^>]+src="([^"]+)"/g)]
+    .map(match => match[1].split('?')[0]);
+  let previous = -1;
+  for (const path of previewScripts) {
+    const index = productionScripts.indexOf(path);
+    assert.ok(index >= 0, 'preview script is not part of the Portal entry point: ' + path);
+    assert.ok(index > previous, 'preview changed production script order at ' + path);
+    previous = index;
+  }
+});
