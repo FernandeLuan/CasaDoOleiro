@@ -30,7 +30,7 @@
     trigger.setAttribute('aria-label','Ações da atividade');
     trigger.setAttribute('aria-expanded','false');
     trigger.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i>';
-    trigger.addEventListener('click',event=>toggleCandidatePlanningActions(trigger,event));
+    trigger.setAttribute('onclick','toggleCandidatePlanningActions(this,event)');
 
     const menu=document.createElement('div');
     menu.className='planning-activity-menu';
@@ -49,7 +49,7 @@
       action.setAttribute('role','menuitem');
       action.innerHTML='<i class="fa-solid '+icon+'" aria-hidden="true"></i>';
       if(originalHandler)action.setAttribute('onclick','closeCandidatePlanningActions();'+originalHandler);
-      else action.addEventListener('click',closeCandidatePlanningActions);
+      else action.setAttribute('onclick','closeCandidatePlanningActions()');
       menu.appendChild(action);
     });
 
@@ -112,12 +112,7 @@
         add.title='Adicionar atividade em '+date;
         add.setAttribute('aria-label',add.title);
         add.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i>';
-        add.addEventListener('click',event=>{
-          event.preventDefault();
-          event.stopPropagation();
-          closeCandidatePlanningActions();
-          window.openActivityModal?.(date);
-        });
+        add.setAttribute('onclick',"event.preventDefault();event.stopPropagation();closeCandidatePlanningActions();openActivityModal('"+safe(date)+"')");
         titleActions.appendChild(add);
       }
     });
