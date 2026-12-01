@@ -181,3 +181,26 @@ test('balanced planning columns retain all rendered weekday cards with valid dat
   assert.ok(module.includes('const splitAt=Math.ceil(orderedDays.length/2)'));
   assert.ok(module.includes('columnDays.forEach(day=>columnRoot.appendChild(day))'));
 });
+
+
+test('empty planning days use the same activity-card surface and centered content', () => {
+  assert.ok(module.includes("day.querySelector(':scope > .empty')"));
+  assert.ok(module.includes("emptyCard.className='activity-card candidate-empty-activity'"));
+  assert.ok(module.includes("emptyState.replaceWith(emptyCard)"));
+  assert.ok(styles.includes('#app .candidate-plan-week-days>.day-block>.candidate-empty-activity'));
+  assert.ok(styles.includes('justify-content:center!important;'));
+  assert.ok(styles.includes('min-height:112px!important;'));
+});
+test('a single adjustment request uses a direct pencil action instead of the plus menu', () => {
+  assert.ok(module.includes('const isSingleAdjustment=sourceButtons.length===1&&/ajust|revis/i.test(firstLabel)'));
+  assert.ok(module.includes('fa-pen-to-square'));
+  assert.ok(module.includes("trigger.classList.add('is-direct','warning')"));
+  assert.ok(styles.includes('.planning-activity-trigger.is-direct'));
+});
+test('desktop planning typography is enlarged and adjustment guidance aligns with activity padding', () => {
+  assert.ok(styles.includes('font-size:1.2rem!important;'));
+  assert.ok(styles.includes('font-size:1rem!important;'));
+  assert.ok(styles.includes('#app .activity-card .r31-review-details'));
+  assert.ok(styles.includes('padding:0 17px 16px!important;'));
+  assert.ok(styles.includes('#app .activity-card .r31-review-divider'));
+});

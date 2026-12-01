@@ -36,28 +36,40 @@
     trigger.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i>';
     trigger.setAttribute('onclick','toggleCandidatePlanningActions(this,event)');
 
-    const menu=document.createElement('div');
-    menu.className='planning-activity-menu';
-    menu.setAttribute('role','menu');
-    menu.setAttribute('aria-hidden','true');
+    const firstSource=sourceButtons[0];
+    const firstLabel=(firstSource?.getAttribute('aria-label')||firstSource?.textContent||'Ação').trim();
+    const firstHandler=firstSource?.getAttribute('onclick')||'';
+    const isSingleAdjustment=sourceButtons.length===1&&/ajust|revis/i.test(firstLabel);
 
-    sourceButtons.forEach(source=>{
-      const action=source.cloneNode(true);
-      const label=(source.getAttribute('aria-label')||source.textContent||'Ação').trim();
-      const {icon,tone}=actionIcon(label);
-      const originalHandler=source.getAttribute('onclick')||'';
-      action.type='button';
-      action.className='planning-activity-action'+(tone?' '+tone:'');
-      action.title=label;
-      action.setAttribute('aria-label',label);
-      action.setAttribute('role','menuitem');
-      action.innerHTML='<i class="fa-solid '+icon+'" aria-hidden="true"></i>';
-      if(originalHandler)action.setAttribute('onclick','closeCandidatePlanningActions();'+originalHandler);
-      else action.setAttribute('onclick','closeCandidatePlanningActions()');
-      menu.appendChild(action);
-    });
-
-    tools.append(trigger,menu);
+    if(isSingleAdjustment){
+      trigger.classList.add('is-direct','warning');
+      trigger.title=firstLabel;
+      trigger.setAttribute('aria-label',firstLabel);
+      trigger.innerHTML='<i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>';
+      trigger.setAttribute('onclick','closeCandidatePlanningActions();'+firstHandler);
+      tools.appendChild(trigger);
+    }else{
+      const menu=document.createElement('div');
+      menu.className='planning-activity-menu';
+      menu.setAttribute('role','menu');
+      menu.setAttribute('aria-hidden','true');
+      sourceButtons.forEach(source=>{
+        const action=source.cloneNode(true);
+        const label=(source.getAttribute('aria-label')||source.textContent||'Ação').trim();
+        const {icon,tone}=actionIcon(label);
+        const originalHandler=source.getAttribute('onclick')||'';
+        action.type='button';
+        action.className='planning-activity-action'+(tone?' '+tone:'');
+        action.title=label;
+        action.setAttribute('aria-label',label);
+        action.setAttribute('role','menuitem');
+        action.innerHTML='<i class="fa-solid '+icon+'" aria-hidden="true"></i>';
+        if(originalHandler)action.setAttribute('onclick','closeCandidatePlanningActions();'+originalHandler);
+        else action.setAttribute('onclick','closeCandidatePlanningActions()');
+        menu.appendChild(action);
+      });
+      tools.append(trigger,menu);
+    }
     const row=card.querySelector('.activity-row');
     if(!row)return;
     const status=row.querySelector(':scope > .badge');
@@ -107,6 +119,15 @@
       .sort((a,b)=>a.id.localeCompare(b.id));
 
     orderedDays.forEach(day=>{
+      const emptyState=day.querySelector(':scope > .empty');
+      if(emptyState){
+        const emptyCard=document.createElement('div');
+        emptyCard.className='activity-card candidate-empty-activity';
+        emptyCard.setAttribute('role','status');
+        emptyCard.textContent=emptyState.textContent.trim();
+        emptyState.replaceWith(emptyCard);
+      }
+
       const date=String(day.id||'').slice(5);
       const titleActions=day.querySelector(':scope > .day-title .day-title-actions');
       const oldAdd=[...day.children].find(node=>node.matches?.('button.btn-block'));
