@@ -25,7 +25,7 @@ test('mobile and desktop reuse one planning content model and the same actions',
     'submitPlan()',
     'volunteerAgendaContent(editable)',
     'portalPlanningShareBar()',
-    'candidatePlanEditable',
+    'candidatePlanningEditable',
     'openActivityModal'
   ]) assert.ok(planning.includes(action), `missing existing planning behavior: ${action}`);
   assert.ok(days.includes('window.changeVolunteerPlanPage'));
