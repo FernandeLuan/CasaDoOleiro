@@ -16,9 +16,9 @@ test('admin and volunteer project views show reusable skeletons during loading',
   const projects = read('../js/admin/projects.js');
   const navigation = read('../js/shared/navigation.js');
   const portal = read('../js/portal/project.js');
-  assert.match(projects, /state\.projectLoading=true;state\.projectShowSkeleton=true/);
+  assert.match(projects, /projectSkeletonTimer=setTimeout/);
   assert.doesNotMatch(projects, /projects-loading-placeholder/);
-  assert.match(navigation, /state\.projectLoading=true;state\.projectShowSkeleton=true;render\(\)/);
+  assert.match(navigation, /state\.projectShowSkeleton=false/);\n  assert.match(navigation, /setTimeout\(\(\)=>\{if\(state\.volunteerPage==='project'&&state\.projectLoading\)/);
   assert.match(portal, /oleiro-skeleton portal-project-loading-skeleton/);
 });
 
