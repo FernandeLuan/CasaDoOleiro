@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const [module, styles, portal, preview] = await Promise.all([
+  readFile(new URL('../js/portal/desktop-planning-enhancements.js', import.meta.url), 'utf8'),
+  readFile(new URL('../css/ui-foundation.css', import.meta.url), 'utf8'),
+  readFile(new URL('../portal/index.html', import.meta.url), 'utf8'),
+  readFile(new URL('../portal-planning-preview.html', import.meta.url), 'utf8')
+]);
+
+test('desktop candidate action menu reuses existing Portal action buttons and handlers', () => {
+  assert.ok(module.includes("card.querySelector('.candidate-session-actions')"));
+  assert.ok(module.includes('sourceButtons'));
+  assert.ok(module.includes('source.cloneNode(true)'));
+  assert.ok(module.includes("source.getAttribute('onclick')"));
+  assert.ok(module.includes('closeCandidatePlanningActions();'));
+  assert.ok(module.includes('planning-activity-trigger'));
+  assert.ok(module.includes('planning-activity-menu'));
+  assert.ok(module.includes('fa-plus'));
+  assert.ok(module.includes('fa-arrows-up-down-left-right'));
+  assert.ok(module.includes('fa-trash'));
+  assert.ok(module.includes('candidateMode()'));
+});
+
+test('desktop activity actions preserve the original mobile action row', () => {
+  assert.ok(module.includes('actionRow'));
+  assert.ok(module.includes('menu.appendChild(action)'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-session-actions{display:none!important}'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-session-desktop-tools{display:none}'));
+  assert.ok(styles.includes('display:flex;'));
+});
+
+test('desktop Planning uses two activity columns only at the desktop breakpoint', () => {
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-day-activity-grid{display:contents}'));
+  assert.match(styles, /@media\(min-width:1280px\)\s*\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-day-activity-grid>.activity-card'));
+  assert.ok(styles.includes('gap:10px;'));
+});
+
+test('desktop add-activity uses the Admin-style plus in each day header while mobile keeps its full-width button', () => {
+  assert.ok(module.includes('candidate-plan-add-desktop'));
+  assert.ok(module.includes('planning-person-add'));
+  assert.ok(module.includes('candidate-plan-add-mobile'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-add-desktop{display:none!important}'));
+  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-add-mobile{display:none!important}'));
+});
+
+test('candidate action menu follows the Admin open-close behavior and accessibility contract', () => {
+  assert.ok(module.includes('window.toggleCandidatePlanningActions=toggleCandidatePlanningActions'));
+  assert.ok(module.includes("event.key==='Escape'"));
+  assert.ok(module.includes("document.addEventListener('click'"));
+  assert.ok(module.includes("window.addEventListener('scroll'"));
+  assert.ok(styles.includes('.candidate-plan-refactor .planning-activity-menu.is-open'));
+  assert.ok(styles.includes('aria-expanded'));
+});
+
+test('desktop scroll stays on the document and does not create a nested scroll panel', () => {
+  assert.ok(preview.includes('overflow-y:auto!important'));
+  assert.ok(preview.includes('overscroll-behavior-y:auto!important'));
+  assert.ok(preview.includes('touch-action:pan-y!important'));
+  assert.ok(preview.includes('.planning-preview-main,#app.portal-shell,#planningPreview{height:auto!important;max-height:none!important;overflow:visible!important}'));
+});
+
+test('the desktop presentation module is loaded after the Portal workflows and in the preview', () => {
+  const productionIndex = portal.indexOf('desktop-planning-enhancements.js?v=planning-desktop-actions-1');
+  const lastWorkflow = portal.indexOf('release-notes.js?v=unified-whats-new-412');
+  const previewIndex = preview.indexOf('js/portal/desktop-planning-enhancements.js?v=planning-desktop-actions-1');
+  const previewLastModule = preview.indexOf('js/portal/meeting-activity.js?v=20260902-r51');
+  assert.ok(productionIndex > lastWorkflow);
+  assert.ok(previewIndex > previewLastModule);
+});
