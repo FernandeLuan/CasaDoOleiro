@@ -244,9 +244,9 @@ test('desktop admin shell keeps native vertical page scrolling enabled',async()=
 test('page navigation uses smooth transitions and respects reduced motion',async()=>{
   const navigation=await read('../js/shared/navigation.js');
   assert.ok(navigation.includes('document.startViewTransition'));
-  assert.ok(navigation.includes('420ms cubic-bezier(.2,.75,.25,1)'));
+  assert.ok(navigation.includes('260ms cubic-bezier(.2,.7,.2,1)'));
   assert.ok(navigation.includes('oleiro-page-leave'));
-  assert.ok(navigation.includes('setTimeout(()=>{'));
+  assert.ok(navigation.includes('window.setTimeout(()=>next.classList.remove'));
   assert.ok(navigation.includes('transitionContentRoot'));
   assert.ok(navigation.includes('prefers-reduced-motion:reduce'));
   assert.ok(navigation.includes('renderWithPageTransition()'));
@@ -274,7 +274,7 @@ test('Admin Projects uses the Planning empty-state frame and skeleton loading',a
 });
 
 
-test('Admin refinements include inactive volunteers, consistent empty states and delayed skeletons',async()=>{
+test('Admin refinements include inactive volunteers, consistent empty states and immediate project skeletons',async()=>{
   const planning=await read('../js/admin/planning-page.js');
   const board=await read('../js/admin/planning-board.js');
   const mobileFilters=await read('../js/admin/planning-mobile-filters.js');
@@ -288,7 +288,8 @@ test('Admin refinements include inactive volunteers, consistent empty states and
   assert.ok(board.includes('},220)'));
   assert.ok(!mobileFilters.includes("String(state.planningBoardView||'day')!=='day'"));
   assert.ok(!mobileFilters.includes("person?.status==='rejected'||person?.inactive"));
-  assert.ok(projects.includes('projects-loading-placeholder'));
+  assert.ok(projects.includes('state.projectLoading=true;state.projectShowSkeleton=true'));
+  assert.ok(!projects.includes('projects-loading-placeholder'));
   assert.ok(boardCss.includes('.planning-board-empty,.project-ui-empty'));
 });
 
