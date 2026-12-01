@@ -52,11 +52,11 @@ test('Planning preview does not replace production helpers with simplified local
   ]) {
     assert.doesNotMatch(preview, new RegExp('function\\s+' + helper + '\\s*\\('), 'preview must not define a substitute for ' + helper);
   }
-  assert.match(home, /function volunteerActivities\\(\\)\\s*\\{return state\\.activities\\|\\|\\[\\]\\}/);
-  assert.match(agenda, /function sessionCardVolunteer\\(s,editable\\)/);
-  assert.match(days, /volunteerAgendaContent=function\\(editable=false\\)/);
-  assert.match(stay, /function volunteerStayDates\\(\\)/);
-  assert.match(planning, /function volunteerPlan\\(\\)/);
+  assert.ok(home.includes('function volunteerActivities(){return state.activities||[]}'));
+  assert.ok(agenda.includes('function sessionCardVolunteer(s,editable)'));
+  assert.ok(days.includes('volunteerAgendaContent=function(editable=false)'));
+  assert.ok(stay.includes('function volunteerStayDates(){'));
+  assert.ok(planning.includes('function volunteerPlan(){'));
 });
 
 test('Planning preview uses the Portal production stylesheets', () => {
