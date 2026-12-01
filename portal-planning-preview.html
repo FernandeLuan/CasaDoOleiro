@@ -214,6 +214,9 @@
     // A demonstração não grava informações e não acessa Firebase.
     window.submitPlan=function(){showPlanningPreviewAction('Enviar planejamento')};
     window.sharePortalPlanningWhatsApp=function(){showPlanningPreviewAction('Compartilhar no WhatsApp')};
+    window.openActivityModal=function(date){showPlanningPreviewAction('Adicionar atividade em '+fmtDate(date,true))};
+    window.moveSessionById=function(){showPlanningPreviewAction('Mover atividade')};
+    window.requestDeletePlanningSession=function(){showPlanningPreviewAction('Excluir atividade')};
     render();
   </script>
 </body>
