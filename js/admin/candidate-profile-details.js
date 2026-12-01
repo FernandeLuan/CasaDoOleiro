@@ -11,12 +11,13 @@
   }
   function ensureParticipantWhatsapp(row,phoneValue){
     if(!row||row.querySelector('.account-whatsapp-icon-r74'))return;
-    const phone=whatsappPhone(phoneValue);if(!phone)return;
+    const rawPhone=String(phoneValue||''),phone=whatsappPhone(rawPhone);if(!phone)return;
     const walker=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);
     let node;
     while((node=walker.nextNode())){
       const display=String(node.nodeValue||'').trim(),digits=display.replace(/\D/g,'');
-      if(digits.length<8||!(digits===phoneValue.replace(/\D/g,'')||digits.endsWith(phoneValue.replace(/\D/g,''))||phoneValue.replace(/\D/g,'').endsWith(digits)))continue;
+      const expected=rawPhone.replace(/\D/g,'');
+      if(digits.length<8||!(digits===expected||digits.endsWith(expected)||expected.endsWith(digits)))continue;
       const parent=node.parentElement;
       if(!parent||parent.closest('a,button,script,style'))continue;
       const line=document.createElement('span');line.className='emergency-phone-line';
