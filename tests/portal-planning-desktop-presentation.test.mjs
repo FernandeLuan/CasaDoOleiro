@@ -17,6 +17,9 @@ test('desktop candidate action menu reuses existing Portal action buttons and ha
   assert.ok(module.includes('closeCandidatePlanningActions();'));
   assert.ok(module.includes('planning-activity-trigger'));
   assert.ok(module.includes('planning-activity-menu'));
+  assert.ok(module.includes("trigger.setAttribute('onclick','toggleCandidatePlanningActions(this,event)')"));
+  assert.ok(!module.includes('trigger.addEventListener'));
+  assert.ok(!module.includes('add.addEventListener'));
   assert.ok(module.includes('fa-plus'));
   assert.ok(module.includes('fa-arrows-up-down-left-right'));
   assert.ok(module.includes('fa-trash'));
