@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [home, styles, entry] = await Promise.all([
+const [home, styles, entry, productStyles] = await Promise.all([
   readFile(new URL('../js/portal/home.js', import.meta.url), 'utf8'),
   readFile(new URL('../css/portal-home-layout.css', import.meta.url), 'utf8'),
-  readFile(new URL('../portal/index.html', import.meta.url), 'utf8')
+  readFile(new URL('../portal/index.html', import.meta.url), 'utf8'),
+  readFile(new URL('../css/product-current.css', import.meta.url), 'utf8')
 ]);
 
 test('volunteer home has separate mobile and desktop compositions', () => {
@@ -51,7 +52,7 @@ test('desktop uses a two-column layout while mobile keeps a single-column flow',
 });
 
 test('portal entry point loads the dedicated home layout stylesheet', () => {
-  assert.ok(entry.includes('../css/portal-home-layout.css?v=equal-home-cards-5'));
+  assert.ok(entry.includes('../css/portal-home-layout.css?v=production-whatsapp-model-6'));
 });
 
 
@@ -65,7 +66,7 @@ test('WhatsApp support card stays within the mobile viewport without breaking it
     '.home-unit-link-copy',
     'overflow-wrap:anywhere',
     '.home-unit-chevron',
-    'flex:none',
+    'flex:0 0 36px',
     '@media(max-width:760px)'
   ]) assert.ok(styles.includes(token), `missing mobile support-card constraint: ${token}`);
   assert.ok(home.includes('home-unit-support-link'));
@@ -73,57 +74,36 @@ test('WhatsApp support card stays within the mobile viewport without breaking it
 });
 
 
-test('candidate and approved states share the production support-card visual pattern', () => {
+test('candidate and approved states share the production WhatsApp card markup', () => {
   assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
   assert.ok(home.includes("approved?'':infoSection"));
-  for (const token of [
-    'grid-template-columns:44px minmax(0,1fr) 14px',
-    'background:var(--primary-soft)',
-    'width:44px',
-    'height:44px',
-    'font-size:.85rem',
-    'font-size:.62rem'
-  ]) assert.ok(styles.includes(token), `missing production card treatment: ${token}`);
+  assert.ok(home.includes('class="home-unit-support home-unit-support-link"'));
+  assert.ok(home.includes('class="home-unit-copy"'));
+  assert.ok(home.includes('class="home-unit-icon"'));
+  assert.ok(home.includes('class="home-unit-link-copy"'));
+  assert.ok(home.includes('wa.me/5547999504753'));
 });
 
-test('mobile home uses one consistent vertical gap between its main blocks', () => {
-  assert.ok(styles.includes('.volunteer-home-mobile{'));
+test('WhatsApp card restores the original production size, icon and typography', () => {
+  for (const token of [
+    'padding:12px 14px!important',
+    'width:36px',
+    'height:36px',
+    'flex:0 0 36px',
+    'font-size:.73rem',
+    'font-size:.58rem'
+  ]) assert.ok(productStyles.includes(token), `missing production WhatsApp style: ${token}`);
+  assert.ok(styles.includes('font-size:.73rem'));
+  assert.ok(styles.includes('font-size:.58rem'));
+  assert.ok(!styles.includes('height:112px'));
+  assert.ok(!styles.includes('font-size:.85rem'));
+});
+
+test('the Home keeps equal section gaps while the WhatsApp card retains natural production height', () => {
   assert.ok(styles.includes('flex-direction:column'));
   assert.ok(styles.includes('gap:18px'));
-  assert.ok(styles.includes('.volunteer-home-mobile>.section'));
   assert.ok(styles.includes('margin:0!important'));
-});
-
-
-test('candidate and approved mobile homes use equal stay and WhatsApp card heights and consistent gaps', () => {
-  assert.ok(styles.includes('.volunteer-home-layout .volunteer-home-stay .grid-2>.card,\n.volunteer-home-layout .home-unit-support-link{'));
-  assert.ok(styles.includes('min-height:112px'));
-  assert.ok(styles.includes('height:112px'));
-  assert.ok(styles.includes('gap:18px'));
-  assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
-});
-
-
-test('arrival, departure and WhatsApp cards have equal dimensions in candidate and approved layouts', () => {
-  for (const token of [
-    '.volunteer-home-stay .grid-2>.card,',
-    '.home-unit-support-link{',
-    'height:112px;',
-    'min-height:112px;',
-    'max-height:112px;',
-    'padding:16px!important;',
-    'border-radius:24px;',
-    'gap:18px'
-  ]) assert.ok(styles.includes(token), `missing equal-card rule: ${token}`);
-  assert.ok(home.includes('const supportCard=volunteerHomeSupportCard(unit)'));
-  assert.ok(home.includes("approved?'':infoSection"));
-});
-
-test('WhatsApp card keeps its icon, text and chevron in a fixed three-column layout', () => {
-  assert.ok(styles.includes('grid-template-columns:44px minmax(0,1fr) 14px'));
-  assert.ok(styles.includes('width:44px'));
-  assert.ok(styles.includes('height:44px'));
-  assert.ok(styles.includes('overflow-wrap:anywhere'));
-  assert.ok(styles.includes('justify-self:end'));
-  assert.ok(home.includes('wa.me/5547999504753'));
+  assert.ok(!styles.includes('min-height:112px'));
+  assert.ok(!styles.includes('max-height:112px'));
+  assert.ok(!styles.includes('grid-template-columns:44px minmax(0,1fr) 14px'));
 });
