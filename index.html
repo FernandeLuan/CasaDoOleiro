@@ -82,7 +82,7 @@
           <button id="emailLoginToggle" class="email-toggle" type="button" aria-expanded="false" aria-controls="emailLoginForm">Continuar com e-mail</button>
         </div>
         <div class="separator"><span></span>ou<span></span></div>
-        <div id="emailLoginForm" class="form-grid login-form email-form" hidden>
+        <form id="emailLoginForm" class="form-grid login-form email-form" hidden novalidate>
           <div class="field">
             <label for="email">Email</label>
             <div class="login-input-shell">
@@ -99,11 +99,11 @@
             </div>
           </div>
 
-          <button id="loginButton" class="btn btn-primary btn-block login-submit" type="button" onclick="handleLogin()">
+          <button id="loginButton" class="btn btn-primary btn-block login-submit" type="submit">
             <span>Entrar</span><i class="fa-solid fa-arrow-right"></i>
           </button>
           <button id="forgotPasswordButton" class="login-forgot" type="button" onclick="handleForgotPassword()">Esqueci minha senha</button>
-        </div>
+        </form>
         <div id="loginMessage" class="notice" hidden></div>
 
         <div class="login-trust">
@@ -125,6 +125,6 @@
   <script src="js/firebase/firebase-config.js?v=20260904-login-clay2"></script>
   <script src="js/firebase/firebase-client.js?v=auth-deadline-1"></script>
   <script src="js/services/auth-service.js?v=last-login-refresh-3"></script>
-  <script src="js/login.js?v=google-login-2"></script>
+  <script src="js/login.js?v=ios-login-submit-1"></script>
 </body>
 </html>
