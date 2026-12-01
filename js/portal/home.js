@@ -34,7 +34,7 @@ function volunteerHome(){
     </div>`;
   }
 
-  return `<div class="volunteer-home-layout volunteer-home-mobile">${hero}${releaseNotice}${activitySection}${planSection}${meetingCard}${staySection}${infoSection}${supportCard}</div>`;
+  return `<div class="volunteer-home-layout volunteer-home-mobile">${hero}${releaseNotice}${activitySection}${planSection}${meetingCard}${staySection}${approved?'':infoSection}${supportCard}</div>`;
 }
 
 (function bindVolunteerHomeResponsiveLayout(){
