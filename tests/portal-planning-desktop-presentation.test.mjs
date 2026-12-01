@@ -2,15 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [module, styles, portal, preview] = await Promise.all([
+const [module, styles, planning, portal, preview] = await Promise.all([
   readFile(new URL('../js/portal/desktop-planning-enhancements.js', import.meta.url), 'utf8'),
   readFile(new URL('../css/ui-foundation.css', import.meta.url), 'utf8'),
+  readFile(new URL('../js/portal/planejamento.js', import.meta.url), 'utf8'),
   readFile(new URL('../portal/index.html', import.meta.url), 'utf8'),
   readFile(new URL('../portal-planning-preview.html', import.meta.url), 'utf8')
 ]);
 
 test('desktop candidate action menu reuses existing Portal action buttons and handlers', () => {
-  assert.ok(module.includes("card.querySelector('.candidate-session-actions')"));
+  assert.ok(module.includes("card.querySelector(':scope > .candidate-session-actions')"));
+  assert.ok(module.includes("state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null"));
+  assert.ok(module.includes("const candidateMode=()=>state?.role==='volunteer';"));
   assert.ok(module.includes('sourceButtons'));
   assert.ok(module.includes('source.cloneNode(true)'));
   assert.ok(module.includes("source.getAttribute('onclick')"));
@@ -26,12 +29,12 @@ test('desktop candidate action menu reuses existing Portal action buttons and ha
   assert.ok(module.includes('candidateMode()'));
 });
 
-test('desktop activity actions preserve the original mobile action row', () => {
-  assert.ok(module.includes('actionRow'));
+test('mobile and desktop use the same plus menu instead of visible edit, move and delete buttons', () => {
+  assert.ok(module.includes("actionRow.classList.add('candidate-session-actions')"));
   assert.ok(module.includes('menu.appendChild(action)'));
   assert.ok(styles.includes('.candidate-plan-refactor .candidate-session-actions{display:none!important}'));
-  assert.ok(styles.includes('.candidate-plan-refactor .candidate-session-desktop-tools{display:none}'));
-  assert.ok(styles.includes('display:flex;'));
+  assert.match(styles, /\.candidate-plan-refactor \.candidate-session-desktop-tools\{[\s\S]*?display:flex/);
+  assert.match(styles, /\.candidate-plan-refactor \.planning-activity-menu\.is-open/);
 });
 
 test('desktop Planning uses two activity columns only at the desktop breakpoint', () => {
@@ -41,12 +44,13 @@ test('desktop Planning uses two activity columns only at the desktop breakpoint'
   assert.ok(styles.includes('gap:10px;'));
 });
 
-test('desktop add-activity uses the Admin-style plus in each day header while mobile keeps its full-width button', () => {
+test('the Admin-style add-activity plus replaces the full-width button on mobile and desktop', () => {
   assert.ok(module.includes('candidate-plan-add-desktop'));
   assert.ok(module.includes('planning-person-add'));
   assert.ok(module.includes('candidate-plan-add-mobile'));
-  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-add-desktop{display:none!important}'));
-  assert.ok(styles.includes('.candidate-plan-refactor .candidate-plan-add-mobile{display:none!important}'));
+  assert.ok(module.includes('if(mobileAdd){'));
+  assert.match(styles, /\.candidate-plan-refactor \.candidate-plan-add-desktop\{[\s\S]*?display:grid!important/);
+  assert.match(styles, /\.candidate-plan-refactor \.candidate-plan-add-mobile\{display:none!important\}/);
 });
 
 test('candidate action menu follows the Admin open-close behavior and accessibility contract', () => {
@@ -74,4 +78,20 @@ test('the desktop presentation module is loaded after the Portal workflows and i
   const previewLastModule = preview.indexOf('js/portal/meeting-activity.js?v=20260902-r51');
   assert.ok(productionIndex > lastWorkflow);
   assert.ok(previewIndex > previewLastModule);
+});
+
+test('candidate review status moves above the agenda and WhatsApp shares a responsive footer with send or resend', () => {
+  assert.ok(planning.includes('candidate-plan-sync-state'));
+  assert.ok(planning.includes('reviewNotice'));
+  assert.ok(planning.indexOf('reviewNotice') < planning.indexOf('volunteerAgendaContent(editable)'));
+  assert.ok(planning.includes('candidate-plan-footer-actions'));
+  assert.ok(planning.includes("hasTwoActions?'has-two-actions':'is-single'"));
+  assert.ok(planning.includes('portalPlanningShareBar()'));
+  assert.ok(styles.includes('.candidate-plan-footer-actions.is-single{grid-template-columns:minmax(0,1fr)}'));
+  assert.ok(styles.includes('.candidate-plan-footer-actions .portal-planning-share-bar'));
+});
+
+test('approved volunteers receive the same responsive activity action menu without a day-level add button', () => {
+  assert.ok(planning.includes('volunteer-plan-page candidate-plan-refactor'));
+  assert.ok(module.includes("state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null"));
 });

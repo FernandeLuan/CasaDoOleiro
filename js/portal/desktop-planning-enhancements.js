@@ -1,10 +1,10 @@
-/* Desktop presentation for candidate planning.
-   Reuses the Portal's existing session-card markup and handlers; no persistence rules live here. */
+/* Responsive presentation for Portal planning.
+   Reuses the existing session-card markup and handlers; no persistence rules live here. */
 (function portalDesktopPlanningEnhancements(){
   if(window.__portalDesktopPlanningEnhancementsInstalled)return;
   window.__portalDesktopPlanningEnhancementsInstalled=true;
 
-  const candidateMode=()=>state?.role==='volunteer'&&state?.volunteerMode!=='approved';
+  const candidateMode=()=>state?.role==='volunteer';
   const safe=value=>encodeURIComponent(String(value??''));
 
   function actionIcon(label){
@@ -16,8 +16,10 @@
   }
 
   function actionMenuFromExistingButtons(card){
-    const actionRow=card.querySelector('.candidate-session-actions');
+    const actionRow=card.querySelector(':scope > .candidate-session-actions')
+      ||(state?.volunteerMode==='approved'?card.querySelector(':scope > .activity-actions'):null);
     if(!actionRow||card.querySelector('.candidate-session-desktop-tools'))return;
+    actionRow.classList.add('candidate-session-actions');
     const sourceButtons=[...actionRow.querySelectorAll('button')];
     if(!sourceButtons.length)return;
 
@@ -68,7 +70,7 @@
   }
 
   function enhanceSessionCard(html){
-    if(!candidateMode()||typeof html!=='string'||!html.includes('candidate-session-actions'))return html;
+    if(!candidateMode()||typeof html!=='string'||!html.includes('activity-actions'))return html;
     const template=document.createElement('template');
     template.innerHTML=html.trim();
     const card=template.content.firstElementChild;
@@ -102,18 +104,19 @@
       }
 
       const mobileAdd=[...day.children].find(node=>node.matches?.('button.btn-block'));
-      if(mobileAdd)mobileAdd.classList.add('candidate-plan-add-mobile');
-
-      const titleActions=day.querySelector(':scope > .day-title .day-title-actions');
-      if(titleActions&&!titleActions.querySelector('.candidate-plan-add-desktop')){
-        const add=document.createElement('button');
-        add.type='button';
-        add.className='planning-person-add candidate-plan-add-desktop';
-        add.title='Adicionar atividade em '+date;
-        add.setAttribute('aria-label',add.title);
-        add.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i>';
-        add.setAttribute('onclick',"event.preventDefault();event.stopPropagation();closeCandidatePlanningActions();openActivityModal('"+safe(date)+"')");
-        titleActions.appendChild(add);
+      if(mobileAdd){
+        mobileAdd.classList.add('candidate-plan-add-mobile');
+        const titleActions=day.querySelector(':scope > .day-title .day-title-actions');
+        if(titleActions&&!titleActions.querySelector('.candidate-plan-add-desktop')){
+          const add=document.createElement('button');
+          add.type='button';
+          add.className='planning-person-add candidate-plan-add-desktop';
+          add.title='Adicionar atividade em '+date;
+          add.setAttribute('aria-label',add.title);
+          add.innerHTML='<i class="fa-solid fa-plus" aria-hidden="true"></i>';
+          add.setAttribute('onclick',"event.preventDefault();event.stopPropagation();closeCandidatePlanningActions();openActivityModal('"+safe(date)+"')");
+          titleActions.appendChild(add);
+        }
       }
     });
     return template.innerHTML;
