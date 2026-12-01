@@ -4,9 +4,11 @@ function renderManager(){
 }
 function render(){renderManager()}
 async function bootManager(){
+  try{
   const session=await window.OleiroAuthGuard?.requireRole('manager');if(!session)return;
   state.role='manager';state.currentSession=session;state.managerPage='home';state.groupsLoaded=false;state.groupsLoading=false;state.groupsUnitId=null;state.groupUnitId=state.groupUnitId||'';state.sessions=[];state.managerTodaySessions=[];state.managerTodayLoaded=false;state.managerDashboardLoaded=false;state.pendingChangeRequests=[];state.candidates=[];state.scheduleFrom=null;state.scheduleTo=null;state.dashboardCounts={analysis:0,adjustments:0};state.dashboardArrivals=[];state.dashboardDepartures=[];state.candidateHasMore=false;state.candidateCursor=null;state.candidateLoading=false;
   const restored=restoreManagerBrowserCache();state.managerTodayLoading=!restored.schedule;state.managerDashboardLoading=!restored.dashboard;render();
+  window.OleiroLoading?.releaseStartup?.();
   try{
     await hydrateManagerBaseData({includeCandidates:false});
   }catch(error){
@@ -22,6 +24,7 @@ async function bootManager(){
   state.managerTodayLoading=false;state.managerDashboardLoading=false;
   if(state.managerPage==='home')render();
   scheduleManagerBackgroundWarmup();
+  }finally{window.OleiroLoading?.releaseStartup?.()}
 }
 
 document.addEventListener('visibilitychange',()=>{

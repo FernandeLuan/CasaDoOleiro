@@ -22,7 +22,7 @@ test('admin and portal load the shared theme and skeleton components', () => {
     const html = read(path);
     assert.match(html, /theme-preference\.js/);
     assert.match(html, /skeleton\.js/);
-    assert.match(html, /loading\.css\?v=skeleton-system-1/);
+    assert.match(html, /loading\.css\?v=full-startup-skeleton-1/);
   }
 });
 
@@ -41,9 +41,9 @@ test('volunteer account exposes System, Light and Dark appearance controls', () 
   const theme = read('../js/shared/theme-preference.js');
   const portalCss = read('../css/portal.css');
   assert.match(profile, /setPortalTheme/);
-  assert.ok(profile.includes("setPortalTheme('system')"));
-  assert.ok(profile.includes("setPortalTheme('light')"));
-  assert.ok(profile.includes("setPortalTheme('dark')"));
+  assert.match(profile, /onclick="window\.setPortalTheme\('system'\)"/);
+  assert.match(profile, /onclick="window\.setPortalTheme\('light'\)"/);
+  assert.match(profile, /onclick="window\.setPortalTheme\('dark'\)"/);
   assert.match(theme, /prefers-color-scheme: dark/);
   assert.ok(portalCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
 });

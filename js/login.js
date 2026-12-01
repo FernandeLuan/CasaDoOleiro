@@ -285,6 +285,7 @@ function prepareGoogleLinkFallback(email){
   const googleButton=document.getElementById('googleLoginButton');
   const emailToggle=document.getElementById('emailLoginToggle');
   const emailForm=document.getElementById('emailLoginForm');
+  emailForm?.addEventListener('submit',event=>{event.preventDefault();handleLogin()});
   if(emailToggle&&emailForm){
     emailToggle.addEventListener('click',()=>{
       const opening=emailForm.hidden;
