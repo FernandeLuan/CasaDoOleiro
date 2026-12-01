@@ -4,30 +4,27 @@
   function httpUrl(value){try{const url=new URL(String(value||'').trim());return ['http:','https:'].includes(url.protocol)?url.toString():''}catch{return ''}}
   function whatsappPhone(value){
     const raw=String(value||'').trim();if(!raw)return null;
-    const explicitInternational=raw.startsWith('+')||raw.startsWith('00');
-    if(!explicitInternational)return null;
     const digits=raw.replace(/\D/g,'').replace(/^00/,'');
-    if(digits.length<8||digits.length>15)return null;
-    const display=raw.startsWith('00')?'+'+digits:raw;
-    return {digits,display}
+    if(digits.length<10||digits.length>15)return null;
+    return {digits,display:raw}
   }
   function ensureParticipantWhatsapp(row){
-    if(!row||row.querySelector('.account-whatsapp-pill-r74'))return;
+    if(!row||row.querySelector('.account-whatsapp-icon-r74'))return;
     const walker=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);
     let node;
     while((node=walker.nextNode())){
       const raw=String(node.nodeValue||''),display=raw.trim();
       if(!/^\+\d[\d\s().-]{6,}\d$/.test(display))continue;
-      const digits=display.replace(/\\D/g,'');
+      const digits=display.replace(/\D/g,'').replace(/^00/,'');
       if(digits.length<8||digits.length>15)continue;
       const parent=node.parentElement;
       if(!parent||parent.closest('a,button,script,style'))continue;
       const link=document.createElement('a');
-      link.className='account-whatsapp-pill-r74';
+      link.className='account-whatsapp-icon-r74';
       link.href='https://wa.me/'+digits;
       link.target='_blank';link.rel='noopener noreferrer';
       link.setAttribute('aria-label','Conversar com '+(row.querySelector('strong')?.textContent||'voluntário')+' pelo WhatsApp');
-      link.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>'+escapeHtml(display)+'</span>';
+      link.innerHTML='<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
       node.parentNode.replaceChild(link,node);
       row.classList.add('account-person-main-r74');
       return;
@@ -35,7 +32,7 @@
   }
   function genderLabel(value){return value==='female'?'Feminino':value==='male'?'Masculino':'Não informado'}
   function participantGender(p,index){const genders=Array.isArray(p?.participantGenders)?p.participantGenders:[];return genders[index]||(index===0?p?.gender:'')||''}
-  if(!document.getElementById('accountWhatsappLinkStyles')){const style=document.createElement('style');style.id='accountWhatsappLinkStyles';style.textContent='.account-whatsapp-pill-r74{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:7px;width:max-content;max-width:100%;margin:4px 0 0;padding:5px 8px;border:1px solid #25D366;border-radius:10px;color:#168A45;background:color-mix(in srgb,#25D366 9%,var(--surface));font-size:.62rem;font-weight:700;text-decoration:none;white-space:nowrap}.account-whatsapp-pill-r74 i{font-size:.88rem}.account-whatsapp-pill-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px}.account-person-main-r74{display:grid!important;justify-items:start;gap:3px}.account-phone-pill-row-r74{display:grid;justify-items:start;gap:2px}';document.head.appendChild(style)}
+  if(!document.getElementById('accountWhatsappLinkStyles')){const style=document.createElement('style');style.id='accountWhatsappLinkStyles';style.textContent='.account-whatsapp-icon-r74{display:inline-flex!important;align-items:center;justify-content:center;margin-left:7px;color:#168A45!important;font-size:1.05em;text-decoration:none!important;vertical-align:middle}.account-whatsapp-icon-r74 i{font-size:1.05em}.account-whatsapp-icon-r74:focus-visible{outline:2px solid #168A45;outline-offset:2px;border-radius:4px}.account-person-main-r74{display:grid!important;justify-items:start;gap:3px}';document.head.appendChild(style)}
 
   /* Cadastro: gênero por participante e link administrativo do perfil no Worldpackers. */
   const baseCandidateParticipantFields=candidateParticipantFields;
@@ -108,7 +105,7 @@
         {
           const phones=Array.isArray(p.participantPhones)&&p.participantPhones.length?p.participantPhones:String(p.phone||'').split('/').map(v=>v.trim()).filter(Boolean);
           const phone=whatsappPhone(phones[index]);
-          if(phone&&!detail.querySelector('.account-whatsapp-pill-r74')){
+          if(phone&&!detail.querySelector('.account-whatsapp-icon-r74')){
             const phoneDigits=phone.digits;
             const phoneText=[...detail.querySelectorAll('span,p,div')].find(node=>{
               if(node.children.length>0)return false;
