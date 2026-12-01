@@ -118,7 +118,9 @@ function setLanguage(lang){const next=normalizeOleiroLanguage(lang)||'pt';oleiro
 let oleiroLanguageFocusTarget=null;
 
 function openLanguageModal(){
-  if(document.getElementById('oleiroLanguageLayer'))return;
+  const existing=document.getElementById('oleiroLanguageLayer');
+  if(existing&&!existing.classList.contains('is-closing'))return;
+  if(existing)existing.remove();
   const lang=currentLanguage();
   const title=translateText('Idioma',lang);
   const subtitle=translateText('Escolha o idioma da interface.',lang);
